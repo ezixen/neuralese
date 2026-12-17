@@ -321,6 +321,76 @@ We welcome contributions! See `CONTRIBUTING.md` for guidelines.
 
 ---
 
+## 🔧 VS Code OpenRouter Integration
+
+VS Code has built-in OpenRouter support via extensions. Here's how to use it for neuralese testing:
+
+### 1. Install OpenRouter Extension
+- Open VS Code Extensions (Ctrl+Shift+X)
+- Search for "OpenRouter" or "AI Chat"
+- Install an extension that supports OpenRouter (e.g., "CodeGPT", "Continue", "Twinny")
+
+### 2. Configure OpenRouter API Key
+- Open VS Code Settings (Ctrl+,)
+- Search for "OpenRouter" or the extension name
+- Add your OpenRouter API key (get free key at https://openrouter.ai/keys)
+
+### 3. Use Free Models for ULL Testing
+In the chat interface, select a free model:
+- `meta-llama/llama-3.1-8b-instruct:free`
+- `qwen/qwen-2.5-72b-instruct:free`
+- `google/gemma-2-9b-it:free`
+- `mistralai/mistral-7b-instruct:free`
+- `microsoft/phi-3-mini-128k-instruct:free`
+
+### 4. Test ULL Communication in VS Code Chat
+Copy this prompt into the chat:
+
+```
+You are an advanced language model with internal neural representations (neuralese). 
+We use the Unified Logic Layer (ULL) to represent concepts as symbols with metadata.
+
+Symbol ID: GRAVITY
+Version: v3.2
+Tree Path: LOGIC/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY/SPACETIME_CURVATURE/GRAVITY
+Basis: Newton's law of universal gravitation
+Formula: F = G(m1*m2/r^2)
+Components: MASS, DISTANCE, G_CONSTANT
+Provenance: Physics training corpus, Newton's Principia
+Confidence: 0.94
+
+Please provide your internal ULL representation of this concept, including:
+1. Your version
+2. Tree path in your phylogenetic map
+3. Any delta if versions differ
+4. Any missing prerequisites you detect
+
+Respond in ULL format with version, tree_path, metadata, components, confidence.
+```
+
+### 5. Compare Models Side-by-Side
+Open multiple chat tabs with different free models and send the same ULL symbol to each. Compare their responses for:
+- Version differences
+- Tree path alignment
+- Prerequisite detection
+- Delta analysis quality
+
+### 6. Automated Testing via Script
+For automated testing of multiple models, use our script:
+
+```bash
+# Set your OpenRouter API key
+export OPENROUTER_API_KEY="your_key_here"
+
+# Run automated tests
+python scripts/test_free_models.py --output results.json
+
+# View results
+cat results.json | jq '.[] | {model: .model_name, success: .success, understands_ull: .understands_ull}'
+```
+
+---
+
 ## 📚 Key References
 
 - **Andreas, Dragan, & Klein (2017)** — "Translating Neuralese" (arXiv:1704.06960)
