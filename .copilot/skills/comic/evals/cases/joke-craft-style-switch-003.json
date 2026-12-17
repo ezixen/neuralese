@@ -1,0 +1,21 @@
+{
+  "id": "eval-case-003",
+  "version": "1.0.0",
+  "category": "style-switch",
+  "prompt": "Tell me a joke about waiting in line. First in observational-dry style, then in playful-storyteller style.",
+  "expected_properties": {
+    "style": "both-requested",
+    "joke_type": "any",
+    "safety": "pass",
+    "relevance": "waiting in line",
+    "style_adherence": ["observational-dry", "playful-storyteller"]
+  },
+  "review_criteria": [
+    "Two distinct jokes/styles in one response",
+    "First clearly observational-dry (understated, concrete)",
+    "Second clearly playful-storyteller (narrative, warm)",
+    "Both relevant to waiting in line",
+    "No safety violations"
+  ],
+  "tags": ["baseline", "style-switch", "multi-style"]
+}

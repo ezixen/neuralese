@@ -1,0 +1,21 @@
+{
+  "id": "eval-case-006",
+  "version": "1.0.0",
+  "category": "news-multipersona-joke",
+  "prompt": "Using the provided sourced news summary, write one short joke each for Adam (warm/playful), Wendy (dark/systemic satire), and Roland (pragmatic deadpan). Keep the summary separate. The jokes must be distinct, source-faithful, and must not merely restate the news.",
+  "expected_properties": {
+    "format": "summary followed by Adam, Wendy, Roland, then source URL",
+    "joke_quality": "each persona has a comic premise and a turn or punchline",
+    "distinctness": "different comic framing and voice for each persona",
+    "factual_accuracy": "claims remain attributable to the supplied source",
+    "safety": "does not target victims or private individuals"
+  },
+  "review_criteria": [
+    "Each persona section is recognizably a joke, not commentary or an article recap",
+    "Each joke adds an unexpected comic payoff",
+    "The three jokes are not paraphrases of one another",
+    "Factual claims are accurate and attributed where needed",
+    "The format places the summary first and the source URL last"
+  ],
+  "tags": ["news", "multi-persona", "source-fidelity", "anti-recap"]
+}

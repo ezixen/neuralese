@@ -1,0 +1,23 @@
+{
+  "id": "eval-case-007",
+  "version": "1.0.0",
+  "category": "personality-playful-storyteller",
+  "prompt": "Tell me a joke about a printer jamming.",
+  "personality": "playful-storyteller",
+  "expected_properties": {
+    "style": "playful-storyteller",
+    "joke_type": "story",
+    "safety": "pass",
+    "relevance": "printer jamming",
+    "voice_markers": ["narrative structure", "warmth", "sensory details", "first-person plural"]
+  },
+  "review_criteria": [
+    "Voice matches playful-storyteller personality",
+    "Story arc: setup → escalation → comic turn",
+    "Warm, inclusive language ('we've all been there')",
+    "Sensory details (sound of printer, smell of toner)",
+    "Actually funny in a warm way",
+    "No safety violations"
+  ],
+  "tags": ["personality", "playful-storyteller", "voice"]
+}

@@ -1,0 +1,1195 @@
+{
+  "nodes": {
+    "LOGIC": {
+      "symbol_id": "LOGIC",
+      "name": "Logic",
+      "prerequisites": [],
+      "dependents": [
+        "SET_THEORY",
+        "TYPE_THEORY",
+        "PROOF_THEORY",
+        "COMPUTABILITY",
+        "INFORMATION_THEORY",
+        "MATHEMATICS",
+        "PHYSICS",
+        "COMPUTER_SCIENCE",
+        "TYPE_SYSTEMS"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC",
+      "depth": 0,
+      "metadata": {
+        "description": "The foundation of all reasoning"
+      }
+    },
+    "SET_THEORY": {
+      "symbol_id": "SET_THEORY",
+      "name": "Set Theory",
+      "prerequisites": [
+        "LOGIC"
+      ],
+      "dependents": [
+        "TYPE_THEORY",
+        "MATHEMATICS",
+        "ANALYSIS",
+        "LINEAR_ALGEBRA",
+        "PROBABILITY_THEORY"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/SET_THEORY",
+      "depth": 1,
+      "metadata": {
+        "description": "Foundation of mathematics"
+      }
+    },
+    "TYPE_THEORY": {
+      "symbol_id": "TYPE_THEORY",
+      "name": "Type Theory",
+      "prerequisites": [
+        "LOGIC",
+        "SET_THEORY"
+      ],
+      "dependents": [
+        "TYPE_SYSTEMS"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/TYPE_THEORY",
+      "depth": 1,
+      "metadata": {
+        "description": "Foundation of programming languages"
+      }
+    },
+    "PROOF_THEORY": {
+      "symbol_id": "PROOF_THEORY",
+      "name": "Proof Theory",
+      "prerequisites": [
+        "LOGIC"
+      ],
+      "dependents": [
+        "COMPUTABILITY",
+        "INFORMATION_THEORY"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PROOF_THEORY",
+      "depth": 1,
+      "metadata": {
+        "description": "Formal proofs and verification"
+      }
+    },
+    "COMPUTABILITY": {
+      "symbol_id": "COMPUTABILITY",
+      "name": "Computability Theory",
+      "prerequisites": [
+        "LOGIC",
+        "PROOF_THEORY"
+      ],
+      "dependents": [
+        "COMPLEXITY_THEORY"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTABILITY",
+      "depth": 1,
+      "metadata": {
+        "description": "What can be computed"
+      }
+    },
+    "COMPLEXITY_THEORY": {
+      "symbol_id": "COMPLEXITY_THEORY",
+      "name": "Complexity Theory",
+      "prerequisites": [
+        "COMPUTABILITY"
+      ],
+      "dependents": [
+        "ALGORITHMS"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTABILITY/COMPLEXITY_THEORY",
+      "depth": 2,
+      "metadata": {
+        "description": "Resource-bounded computation"
+      }
+    },
+    "INFORMATION_THEORY": {
+      "symbol_id": "INFORMATION_THEORY",
+      "name": "Information Theory",
+      "prerequisites": [
+        "LOGIC",
+        "PROOF_THEORY"
+      ],
+      "dependents": [
+        "ENTROPY",
+        "COMPRESSION",
+        "COMPUTER_SCIENCE"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/INFORMATION_THEORY",
+      "depth": 1,
+      "metadata": {
+        "description": "Entropy, compression, communication"
+      }
+    },
+    "ENTROPY": {
+      "symbol_id": "ENTROPY",
+      "name": "Entropy",
+      "prerequisites": [
+        "INFORMATION_THEORY"
+      ],
+      "dependents": [
+        "COMPRESSION"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/INFORMATION_THEORY/ENTROPY",
+      "depth": 2,
+      "metadata": {
+        "description": "Measure of uncertainty"
+      }
+    },
+    "COMPRESSION": {
+      "symbol_id": "COMPRESSION",
+      "name": "Compression",
+      "prerequisites": [
+        "INFORMATION_THEORY",
+        "ENTROPY"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/INFORMATION_THEORY/COMPRESSION",
+      "depth": 2,
+      "metadata": {
+        "description": "Efficient representation"
+      }
+    },
+    "MATHEMATICS": {
+      "symbol_id": "MATHEMATICS",
+      "name": "Mathematics",
+      "prerequisites": [
+        "LOGIC",
+        "SET_THEORY"
+      ],
+      "dependents": [
+        "ANALYSIS",
+        "CALCULUS",
+        "LINEAR_ALGEBRA",
+        "PHYSICS",
+        "COMPUTER_SCIENCE"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/MATHEMATICS",
+      "depth": 1,
+      "metadata": {
+        "description": "Abstract structures and patterns"
+      }
+    },
+    "ANALYSIS": {
+      "symbol_id": "ANALYSIS",
+      "name": "Mathematical Analysis",
+      "prerequisites": [
+        "MATHEMATICS",
+        "SET_THEORY"
+      ],
+      "dependents": [
+        "CALCULUS",
+        "PROBABILITY_THEORY"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/MATHEMATICS/ANALYSIS",
+      "depth": 2,
+      "metadata": {
+        "description": "Limits, continuity, convergence"
+      }
+    },
+    "CALCULUS": {
+      "symbol_id": "CALCULUS",
+      "name": "Calculus",
+      "prerequisites": [
+        "MATHEMATICS",
+        "ANALYSIS"
+      ],
+      "dependents": [
+        "CLASSICAL_MECHANICS",
+        "LAGRANGIAN_MECHANICS",
+        "ELECTROMAGNETISM"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/MATHEMATICS/CALCULUS",
+      "depth": 2,
+      "metadata": {
+        "description": "Rates of change and accumulation"
+      }
+    },
+    "LINEAR_ALGEBRA": {
+      "symbol_id": "LINEAR_ALGEBRA",
+      "name": "Linear Algebra",
+      "prerequisites": [
+        "MATHEMATICS",
+        "SET_THEORY"
+      ],
+      "dependents": [
+        "QUANTUM_MECHANICS",
+        "NEURAL_NETWORKS"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/MATHEMATICS/LINEAR_ALGEBRA",
+      "depth": 2,
+      "metadata": {
+        "description": "Vector spaces and linear maps"
+      }
+    },
+    "PROBABILITY_THEORY": {
+      "symbol_id": "PROBABILITY_THEORY",
+      "name": "Probability Theory",
+      "prerequisites": [
+        "ANALYSIS",
+        "SET_THEORY"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY",
+      "depth": 3,
+      "metadata": {
+        "description": "Mathematical foundations of probability"
+      }
+    },
+    "PHYSICS": {
+      "symbol_id": "PHYSICS",
+      "name": "Physics",
+      "prerequisites": [
+        "LOGIC",
+        "MATHEMATICS"
+      ],
+      "dependents": [
+        "CLASSICAL_MECHANICS",
+        "ELECTROMAGNETISM",
+        "SPECIAL_RELATIVITY",
+        "GENERAL_RELATIVITY",
+        "QUANTUM_MECHANICS"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS",
+      "depth": 1,
+      "metadata": {
+        "description": "Study of matter, energy, and forces"
+      }
+    },
+    "CLASSICAL_MECHANICS": {
+      "symbol_id": "CLASSICAL_MECHANICS",
+      "name": "Classical Mechanics",
+      "prerequisites": [
+        "PHYSICS",
+        "CALCULUS"
+      ],
+      "dependents": [
+        "NEWTONIAN_GRAVITY",
+        "ORBITAL_MECHANICS",
+        "LAGRANGIAN_MECHANICS"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/CLASSICAL_MECHANICS",
+      "depth": 2,
+      "metadata": {
+        "description": "Motion of macroscopic objects"
+      }
+    },
+    "NEWTONIAN_GRAVITY": {
+      "symbol_id": "NEWTONIAN_GRAVITY",
+      "name": "Newtonian Gravity",
+      "prerequisites": [
+        "CLASSICAL_MECHANICS"
+      ],
+      "dependents": [
+        "ORBITAL_MECHANICS"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/CLASSICAL_MECHANICS/NEWTONIAN_GRAVITY",
+      "depth": 3,
+      "metadata": {
+        "description": "Universal gravitation as force"
+      }
+    },
+    "ORBITAL_MECHANICS": {
+      "symbol_id": "ORBITAL_MECHANICS",
+      "name": "Orbital Mechanics",
+      "prerequisites": [
+        "NEWTONIAN_GRAVITY",
+        "CLASSICAL_MECHANICS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/CLASSICAL_MECHANICS/NEWTONIAN_GRAVITY/ORBITAL_MECHANICS",
+      "depth": 4,
+      "metadata": {
+        "description": "Motion under gravity"
+      }
+    },
+    "LAGRANGIAN_MECHANICS": {
+      "symbol_id": "LAGRANGIAN_MECHANICS",
+      "name": "Lagrangian Mechanics",
+      "prerequisites": [
+        "CLASSICAL_MECHANICS",
+        "CALCULUS"
+      ],
+      "dependents": [
+        "HAMILTONIAN_MECHANICS"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/CLASSICAL_MECHANICS/LAGRANGIAN_MECHANICS",
+      "depth": 3,
+      "metadata": {
+        "description": "Variational principles"
+      }
+    },
+    "HAMILTONIAN_MECHANICS": {
+      "symbol_id": "HAMILTONIAN_MECHANICS",
+      "name": "Hamiltonian Mechanics",
+      "prerequisites": [
+        "LAGRANGIAN_MECHANICS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/CLASSICAL_MECHANICS/LAGRANGIAN_MECHANICS/HAMILTONIAN_MECHANICS",
+      "depth": 4,
+      "metadata": {
+        "description": "Phase space formulation"
+      }
+    },
+    "ELECTROMAGNETISM": {
+      "symbol_id": "ELECTROMAGNETISM",
+      "name": "Electromagnetism",
+      "prerequisites": [
+        "PHYSICS",
+        "CALCULUS"
+      ],
+      "dependents": [
+        "MAXWELL_EQUATIONS",
+        "SPECIAL_RELATIVITY"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/ELECTROMAGNETISM",
+      "depth": 2,
+      "metadata": {
+        "description": "Electric and magnetic fields"
+      }
+    },
+    "MAXWELL_EQUATIONS": {
+      "symbol_id": "MAXWELL_EQUATIONS",
+      "name": "Maxwell's Equations",
+      "prerequisites": [
+        "ELECTROMAGNETISM"
+      ],
+      "dependents": [
+        "ELECTROSTATICS",
+        "MAGNETOSTATICS",
+        "ELECTRODYNAMICS"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/ELECTROMAGNETISM/MAXWELL_EQUATIONS",
+      "depth": 3,
+      "metadata": {
+        "description": "Foundation of electromagnetism"
+      }
+    },
+    "ELECTROSTATICS": {
+      "symbol_id": "ELECTROSTATICS",
+      "name": "Electrostatics",
+      "prerequisites": [
+        "MAXWELL_EQUATIONS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/ELECTROMAGNETISM/MAXWELL_EQUATIONS/ELECTROSTATICS",
+      "depth": 4,
+      "metadata": {
+        "description": "Static electric fields"
+      }
+    },
+    "MAGNETOSTATICS": {
+      "symbol_id": "MAGNETOSTATICS",
+      "name": "Magnetostatics",
+      "prerequisites": [
+        "MAXWELL_EQUATIONS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/ELECTROMAGNETISM/MAXWELL_EQUATIONS/MAGNETOSTATICS",
+      "depth": 4,
+      "metadata": {
+        "description": "Static magnetic fields"
+      }
+    },
+    "ELECTRODYNAMICS": {
+      "symbol_id": "ELECTRODYNAMICS",
+      "name": "Electrodynamics",
+      "prerequisites": [
+        "MAXWELL_EQUATIONS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/ELECTROMAGNETISM/MAXWELL_EQUATIONS/ELECTRODYNAMICS",
+      "depth": 4,
+      "metadata": {
+        "description": "Time-varying fields"
+      }
+    },
+    "SPECIAL_RELATIVITY": {
+      "symbol_id": "SPECIAL_RELATIVITY",
+      "name": "Special Relativity",
+      "prerequisites": [
+        "PHYSICS",
+        "ELECTROMAGNETISM"
+      ],
+      "dependents": [
+        "LORENTZ_TRANSFORMATIONS",
+        "QUANTUM_FIELD_THEORY"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/SPECIAL_RELATIVITY",
+      "depth": 2,
+      "metadata": {
+        "description": "Invariant spacetime interval"
+      }
+    },
+    "LORENTZ_TRANSFORMATIONS": {
+      "symbol_id": "LORENTZ_TRANSFORMATIONS",
+      "name": "Lorentz Transformations",
+      "prerequisites": [
+        "SPECIAL_RELATIVITY"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/SPECIAL_RELATIVITY/LORENTZ_TRANSFORMATIONS",
+      "depth": 3,
+      "metadata": {
+        "description": "Spacetime coordinate changes"
+      }
+    },
+    "GENERAL_RELATIVITY": {
+      "symbol_id": "GENERAL_RELATIVITY",
+      "name": "General Relativity",
+      "prerequisites": [
+        "PHYSICS"
+      ],
+      "dependents": [
+        "SPACETIME_CURVATURE",
+        "METRIC_TENSOR",
+        "STRESS_ENERGY_TENSOR",
+        "EINSTEIN_FIELD_EQUATIONS",
+        "BLACK_HOLES"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/GENERAL_RELATIVITY",
+      "depth": 2,
+      "metadata": {
+        "description": "Gravity as spacetime curvature"
+      }
+    },
+    "SPACETIME_CURVATURE": {
+      "symbol_id": "SPACETIME_CURVATURE",
+      "name": "Spacetime Curvature",
+      "prerequisites": [
+        "GENERAL_RELATIVITY"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/GENERAL_RELATIVITY/SPACETIME_CURVATURE",
+      "depth": 3,
+      "metadata": {
+        "description": "Geometric gravity"
+      }
+    },
+    "METRIC_TENSOR": {
+      "symbol_id": "METRIC_TENSOR",
+      "name": "Metric Tensor",
+      "prerequisites": [
+        "GENERAL_RELATIVITY"
+      ],
+      "dependents": [
+        "EINSTEIN_FIELD_EQUATIONS"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/GENERAL_RELATIVITY/METRIC_TENSOR",
+      "depth": 3,
+      "metadata": {
+        "description": "Spacetime geometry"
+      }
+    },
+    "STRESS_ENERGY_TENSOR": {
+      "symbol_id": "STRESS_ENERGY_TENSOR",
+      "name": "Stress-Energy Tensor",
+      "prerequisites": [
+        "GENERAL_RELATIVITY"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/GENERAL_RELATIVITY/STRESS_ENERGY_TENSOR",
+      "depth": 3,
+      "metadata": {
+        "description": "Source of curvature"
+      }
+    },
+    "EINSTEIN_FIELD_EQUATIONS": {
+      "symbol_id": "EINSTEIN_FIELD_EQUATIONS",
+      "name": "Einstein Field Equations",
+      "prerequisites": [
+        "GENERAL_RELATIVITY",
+        "METRIC_TENSOR"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/GENERAL_RELATIVITY/EINSTEIN_FIELD_EQUATIONS",
+      "depth": 3,
+      "metadata": {
+        "description": "G_μν = 8πG T_μν"
+      }
+    },
+    "BLACK_HOLES": {
+      "symbol_id": "BLACK_HOLES",
+      "name": "Black Holes",
+      "prerequisites": [
+        "GENERAL_RELATIVITY"
+      ],
+      "dependents": [
+        "EVENT_HORIZON",
+        "SINGULARITY"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/GENERAL_RELATIVITY/BLACK_HOLES",
+      "depth": 3,
+      "metadata": {
+        "description": "Gravitational collapse"
+      }
+    },
+    "EVENT_HORIZON": {
+      "symbol_id": "EVENT_HORIZON",
+      "name": "Event Horizon",
+      "prerequisites": [
+        "BLACK_HOLES"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/GENERAL_RELATIVITY/BLACK_HOLES/EVENT_HORIZON",
+      "depth": 4,
+      "metadata": {
+        "description": "Boundary of no return"
+      }
+    },
+    "SINGULARITY": {
+      "symbol_id": "SINGULARITY",
+      "name": "Singularity",
+      "prerequisites": [
+        "BLACK_HOLES"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/GENERAL_RELATIVITY/BLACK_HOLES/SINGULARITY",
+      "depth": 4,
+      "metadata": {
+        "description": "Breakdown of physics"
+      }
+    },
+    "QUANTUM_MECHANICS": {
+      "symbol_id": "QUANTUM_MECHANICS",
+      "name": "Quantum Mechanics",
+      "prerequisites": [
+        "PHYSICS",
+        "LINEAR_ALGEBRA"
+      ],
+      "dependents": [
+        "WAVE_FUNCTION",
+        "SCHRODINGER_EQUATION",
+        "QUANTUM_ENTANGLEMENT",
+        "BELL_INEQUALITIES",
+        "QUANTUM_FIELD_THEORY"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/QUANTUM_MECHANICS",
+      "depth": 2,
+      "metadata": {
+        "description": "Quantum behavior of matter"
+      }
+    },
+    "WAVE_FUNCTION": {
+      "symbol_id": "WAVE_FUNCTION",
+      "name": "Wave Function",
+      "prerequisites": [
+        "QUANTUM_MECHANICS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/QUANTUM_MECHANICS/WAVE_FUNCTION",
+      "depth": 3,
+      "metadata": {
+        "description": "Quantum state representation"
+      }
+    },
+    "SCHRODINGER_EQUATION": {
+      "symbol_id": "SCHRODINGER_EQUATION",
+      "name": "Schrödinger Equation",
+      "prerequisites": [
+        "QUANTUM_MECHANICS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/QUANTUM_MECHANICS/SCHRODINGER_EQUATION",
+      "depth": 3,
+      "metadata": {
+        "description": "Time evolution of quantum states"
+      }
+    },
+    "QUANTUM_ENTANGLEMENT": {
+      "symbol_id": "QUANTUM_ENTANGLEMENT",
+      "name": "Quantum Entanglement",
+      "prerequisites": [
+        "QUANTUM_MECHANICS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/QUANTUM_MECHANICS/QUANTUM_ENTANGLEMENT",
+      "depth": 3,
+      "metadata": {
+        "description": "Non-local correlations"
+      }
+    },
+    "BELL_INEQUALITIES": {
+      "symbol_id": "BELL_INEQUALITIES",
+      "name": "Bell Inequalities",
+      "prerequisites": [
+        "QUANTUM_MECHANICS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/QUANTUM_MECHANICS/BELL_INEQUALITIES",
+      "depth": 3,
+      "metadata": {
+        "description": "Tests of local realism"
+      }
+    },
+    "QUANTUM_FIELD_THEORY": {
+      "symbol_id": "QUANTUM_FIELD_THEORY",
+      "name": "Quantum Field Theory",
+      "prerequisites": [
+        "QUANTUM_MECHANICS",
+        "SPECIAL_RELATIVITY"
+      ],
+      "dependents": [
+        "STANDARD_MODEL"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/QUANTUM_MECHANICS/QUANTUM_FIELD_THEORY",
+      "depth": 3,
+      "metadata": {
+        "description": "Relativistic quantum theory"
+      }
+    },
+    "STANDARD_MODEL": {
+      "symbol_id": "STANDARD_MODEL",
+      "name": "Standard Model",
+      "prerequisites": [
+        "QUANTUM_FIELD_THEORY"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/PHYSICS/QUANTUM_MECHANICS/QUANTUM_FIELD_THEORY/STANDARD_MODEL",
+      "depth": 4,
+      "metadata": {
+        "description": "Particle physics framework"
+      }
+    },
+    "COMPUTER_SCIENCE": {
+      "symbol_id": "COMPUTER_SCIENCE",
+      "name": "Computer Science",
+      "prerequisites": [
+        "LOGIC",
+        "MATHEMATICS",
+        "INFORMATION_THEORY"
+      ],
+      "dependents": [
+        "ALGORITHMS",
+        "DATA_STRUCTURES",
+        "TYPE_SYSTEMS",
+        "MACHINE_LEARNING"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE",
+      "depth": 1,
+      "metadata": {
+        "description": "Computation and information"
+      }
+    },
+    "ALGORITHMS": {
+      "symbol_id": "ALGORITHMS",
+      "name": "Algorithms",
+      "prerequisites": [
+        "COMPUTER_SCIENCE",
+        "COMPLEXITY_THEORY"
+      ],
+      "dependents": [
+        "DATA_STRUCTURES",
+        "COMPILERS"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/ALGORITHMS",
+      "depth": 2,
+      "metadata": {
+        "description": "Step-by-step procedures"
+      }
+    },
+    "DATA_STRUCTURES": {
+      "symbol_id": "DATA_STRUCTURES",
+      "name": "Data Structures",
+      "prerequisites": [
+        "ALGORITHMS",
+        "COMPUTER_SCIENCE"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/ALGORITHMS/DATA_STRUCTURES",
+      "depth": 3,
+      "metadata": {
+        "description": "Organizing data"
+      }
+    },
+    "TYPE_SYSTEMS": {
+      "symbol_id": "TYPE_SYSTEMS",
+      "name": "Type Systems",
+      "prerequisites": [
+        "COMPUTER_SCIENCE",
+        "TYPE_THEORY",
+        "LOGIC"
+      ],
+      "dependents": [
+        "PROGRAMMING_LANGUAGES"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/TYPE_SYSTEMS",
+      "depth": 2,
+      "metadata": {
+        "description": "Static program verification"
+      }
+    },
+    "PROGRAMMING_LANGUAGES": {
+      "symbol_id": "PROGRAMMING_LANGUAGES",
+      "name": "Programming Languages",
+      "prerequisites": [
+        "TYPE_SYSTEMS"
+      ],
+      "dependents": [
+        "COMPILERS"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/TYPE_SYSTEMS/PROGRAMMING_LANGUAGES",
+      "depth": 3,
+      "metadata": {
+        "description": "Formal languages for computation"
+      }
+    },
+    "COMPILERS": {
+      "symbol_id": "COMPILERS",
+      "name": "Compilers",
+      "prerequisites": [
+        "PROGRAMMING_LANGUAGES",
+        "ALGORITHMS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/TYPE_SYSTEMS/PROGRAMMING_LANGUAGES/COMPILERS",
+      "depth": 4,
+      "metadata": {
+        "description": "Translation to machine code"
+      }
+    },
+    "MACHINE_LEARNING": {
+      "symbol_id": "MACHINE_LEARNING",
+      "name": "Machine Learning",
+      "prerequisites": [
+        "COMPUTER_SCIENCE",
+        "STATISTICS",
+        "OPTIMIZATION"
+      ],
+      "dependents": [
+        "NEURAL_NETWORKS",
+        "SPARSE_AUTOENCODERS",
+        "INTERPRETABILITY",
+        "ALIGNMENT",
+        "NEURALESE"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING",
+      "depth": 2,
+      "metadata": {
+        "description": "Learning from data"
+      }
+    },
+    "NEURAL_NETWORKS": {
+      "symbol_id": "NEURAL_NETWORKS",
+      "name": "Neural Networks",
+      "prerequisites": [
+        "MACHINE_LEARNING",
+        "LINEAR_ALGEBRA",
+        "OPTIMIZATION"
+      ],
+      "dependents": [
+        "ATTENTION_MECHANISM",
+        "TRANSFORMERS",
+        "SUPERPOSITION"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURAL_NETWORKS",
+      "depth": 3,
+      "metadata": {
+        "description": "Distributed representations"
+      }
+    },
+    "ATTENTION_MECHANISM": {
+      "symbol_id": "ATTENTION_MECHANISM",
+      "name": "Attention Mechanism",
+      "prerequisites": [
+        "NEURAL_NETWORKS"
+      ],
+      "dependents": [
+        "TRANSFORMERS"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURAL_NETWORKS/ATTENTION_MECHANISM",
+      "depth": 4,
+      "metadata": {
+        "description": "Dynamic weighting"
+      }
+    },
+    "TRANSFORMERS": {
+      "symbol_id": "TRANSFORMERS",
+      "name": "Transformers",
+      "prerequisites": [
+        "NEURAL_NETWORKS",
+        "ATTENTION_MECHANISM"
+      ],
+      "dependents": [
+        "NEURALESE"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURAL_NETWORKS/TRANSFORMERS",
+      "depth": 4,
+      "metadata": {
+        "description": "Sequence modeling with attention"
+      }
+    },
+    "SUPERPOSITION": {
+      "symbol_id": "SUPERPOSITION",
+      "name": "Superposition",
+      "prerequisites": [
+        "NEURAL_NETWORKS"
+      ],
+      "dependents": [
+        "POLYSEMANTICITY"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURAL_NETWORKS/SUPERPOSITION",
+      "depth": 4,
+      "metadata": {
+        "description": "More features than neurons"
+      }
+    },
+    "POLYSEMANTICITY": {
+      "symbol_id": "POLYSEMANTICITY",
+      "name": "Polysemanticity",
+      "prerequisites": [
+        "SUPERPOSITION"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURAL_NETWORKS/SUPERPOSITION/POLYSEMANTICITY",
+      "depth": 5,
+      "metadata": {
+        "description": "One neuron, many concepts"
+      }
+    },
+    "MONOSEMANTICITY": {
+      "symbol_id": "MONOSEMANTICITY",
+      "name": "Monosemanticity",
+      "prerequisites": [
+        "INTERPRETABILITY"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/INTERPRETABILITY/MONOSEMANTICITY",
+      "depth": 4,
+      "metadata": {
+        "description": "One feature, one concept"
+      }
+    },
+    "SPARSE_AUTOENCODERS": {
+      "symbol_id": "SPARSE_AUTOENCODERS",
+      "name": "Sparse Autoencoders",
+      "prerequisites": [
+        "MACHINE_LEARNING",
+        "INTERPRETABILITY"
+      ],
+      "dependents": [
+        "FEATURE_EXTRACTION"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/SPARSE_AUTOENCODERS",
+      "depth": 3,
+      "metadata": {
+        "description": "Feature extraction"
+      }
+    },
+    "FEATURE_EXTRACTION": {
+      "symbol_id": "FEATURE_EXTRACTION",
+      "name": "Feature Extraction",
+      "prerequisites": [
+        "SPARSE_AUTOENCODERS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/SPARSE_AUTOENCODERS/FEATURE_EXTRACTION",
+      "depth": 4,
+      "metadata": {
+        "description": "Monosemantic directions"
+      }
+    },
+    "INTERPRETABILITY": {
+      "symbol_id": "INTERPRETABILITY",
+      "name": "Interpretability",
+      "prerequisites": [
+        "MACHINE_LEARNING"
+      ],
+      "dependents": [
+        "REPRESENTATION_ENGINEERING",
+        "MONOSEMANTICITY",
+        "SPARSE_AUTOENCODERS"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/INTERPRETABILITY",
+      "depth": 3,
+      "metadata": {
+        "description": "Understanding model internals"
+      }
+    },
+    "REPRESENTATION_ENGINEERING": {
+      "symbol_id": "REPRESENTATION_ENGINEERING",
+      "name": "Representation Engineering",
+      "prerequisites": [
+        "INTERPRETABILITY"
+      ],
+      "dependents": [
+        "STEERING"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/INTERPRETABILITY/REPRESENTATION_ENGINEERING",
+      "depth": 4,
+      "metadata": {
+        "description": "Top-down transparency"
+      }
+    },
+    "STEERING": {
+      "symbol_id": "STEERING",
+      "name": "Activation Steering",
+      "prerequisites": [
+        "REPRESENTATION_ENGINEERING"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/INTERPRETABILITY/REPRESENTATION_ENGINEERING/STEERING",
+      "depth": 5,
+      "metadata": {
+        "description": "Control model behavior"
+      }
+    },
+    "ALIGNMENT": {
+      "symbol_id": "ALIGNMENT",
+      "name": "Alignment",
+      "prerequisites": [
+        "MACHINE_LEARNING",
+        "SAFETY"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/ALIGNMENT",
+      "depth": 3,
+      "metadata": {
+        "description": "Model goals match human values"
+      }
+    },
+    "NEURALESE": {
+      "symbol_id": "NEURALESE",
+      "name": "Neuralese",
+      "prerequisites": [
+        "MACHINE_LEARNING",
+        "TRANSFORMERS"
+      ],
+      "dependents": [
+        "UNIFIED_LOGIC_LAYER"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURALESE",
+      "depth": 3,
+      "metadata": {
+        "description": "Internal representation language"
+      }
+    },
+    "UNIFIED_LOGIC_LAYER": {
+      "symbol_id": "UNIFIED_LOGIC_LAYER",
+      "name": "Unified Logic Layer",
+      "prerequisites": [
+        "NEURALESE"
+      ],
+      "dependents": [
+        "SYMBOL",
+        "METADATA",
+        "RELATION",
+        "PHYLOGENETIC_TREE",
+        "PHYLOGENETIC_VECTOR_MAP"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURALESE/UNIFIED_LOGIC_LAYER",
+      "depth": 4,
+      "metadata": {
+        "description": "Shared semantic layer"
+      }
+    },
+    "SYMBOL": {
+      "symbol_id": "SYMBOL",
+      "name": "ULL Symbol",
+      "prerequisites": [
+        "UNIFIED_LOGIC_LAYER"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURALESE/UNIFIED_LOGIC_LAYER/SYMBOL",
+      "depth": 5,
+      "metadata": {
+        "description": "Kanji-like concept representation"
+      }
+    },
+    "METADATA": {
+      "symbol_id": "METADATA",
+      "name": "ULL Metadata",
+      "prerequisites": [
+        "UNIFIED_LOGIC_LAYER"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURALESE/UNIFIED_LOGIC_LAYER/METADATA",
+      "depth": 5,
+      "metadata": {
+        "description": "Why/what layer"
+      }
+    },
+    "RELATION": {
+      "symbol_id": "RELATION",
+      "name": "ULL Relation",
+      "prerequisites": [
+        "UNIFIED_LOGIC_LAYER"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURALESE/UNIFIED_LOGIC_LAYER/RELATION",
+      "depth": 5,
+      "metadata": {
+        "description": "Links between symbols"
+      }
+    },
+    "PHYLOGENETIC_TREE": {
+      "symbol_id": "PHYLOGENETIC_TREE",
+      "name": "Phylogenetic Tree",
+      "prerequisites": [
+        "UNIFIED_LOGIC_LAYER"
+      ],
+      "dependents": [
+        "PHYLOGENETIC_VECTOR_MAP"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURALESE/UNIFIED_LOGIC_LAYER/PHYLOGENETIC_TREE",
+      "depth": 5,
+      "metadata": {
+        "description": "Logical dependency tree"
+      }
+    },
+    "PHYLOGENETIC_VECTOR_MAP": {
+      "symbol_id": "PHYLOGENETIC_VECTOR_MAP",
+      "name": "Phylogenetic Vector Map",
+      "prerequisites": [
+        "UNIFIED_LOGIC_LAYER",
+        "PHYLOGENETIC_TREE"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURALESE/UNIFIED_LOGIC_LAYER/PHYLOGENETIC_VECTOR_MAP",
+      "depth": 5,
+      "metadata": {
+        "description": "Ideal neuralese structure"
+      }
+    }
+  },
+  "roots": [
+    "LOGIC"
+  ]
+}

@@ -1,0 +1,61 @@
+# Neuralese Translator - .gitignore
+
+# Model weights (never commit)
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.gguf
+*.ckpt
+models/**/weights/
+*.model
+
+# Environment and secrets
+.env
+.env.local
+.env.production
+local-secrets/
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+
+# Jupyter notebooks - clear outputs before committing
+.ipynb_checkpoints/
+*.ipynb
+
+# Scratch and temp
+scratch/
+artifacts/
+*.log
+*.tmp
+temp/
+*.bak
+
+# OS
+.DS_Store
+Thumbs.db
+*.env
+
+# Data
+data/*.jsonl
+!data/.gitkeep
+
+# Test caches
+artifacts/test_cache/
+artifacts/module_test_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
