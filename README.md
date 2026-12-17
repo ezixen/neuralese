@@ -120,15 +120,80 @@ Model B → Model A:  📚 EXPLAIN 🜨 GRAVITY @v3.2 {adds: GR_correction, Kerr
 
 Instead of exchanging 4096-dimensional vectors, models exchange **symbols with metadata** — orders of magnitude more efficient, and humans can read the exchange log!
 
-### Disagreement Resolution Protocol
+### Vector Sharing Metadata Mapping
 
-When models disagree (e.g., on `QUANTUM_GRAVITY`):
+Each symbol carries rich metadata that enables precise vector sharing:
 
-1. **Symbol Exchange** — Both share their representations
-2. **Version Comparison** — Identify divergence points
-3. **Resolution Protocol** — CONSENSUS_BENCHMARK + EVIDENCE_WEIGHTING
-4. **Unified Symbol** — Merged representation with evidence weights
-5. **Both Update** — Both models update their neuralese-to-ULL mappings
+```json
+{
+  "symbol_id": "GRAVITY",
+  "version": "v3.5",
+  "tree_path": "LOGIC/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY/SPACETIME_CURVATURE/GRAVITY",
+  "vector_signature": {
+    "mean_activation": 0.72,
+    "std_activation": 0.15,
+    "sparsity": 0.87,
+    "top_dimensions": [1847, 3201, 4112, 987, 2341],
+    "cosine_similarity_ref": [0.94, 0.91, 0.89],
+    "layer_range": [8, 24],
+    "position_pattern": "physics_concept_token"
+  },
+  "components": ["STRESS_ENERGY_TENSOR", "METRIC_TENSOR", "G_CONSTANT", "SPEED_OF_LIGHT"],
+  "provenance": "Physics training corpus, Einstein 1915 GR papers, modern GR textbooks",
+  "confidence": 0.97,
+  "regimes": ["NEWTONIAN", "POST_NEWTONIAN", "STRONG_FIELD", "QUANTUM_GRAVITY_BOUNDARY"]
+}
+```
+
+This metadata allows models to:
+- **Align vectors** across architectures via cosine similarity references
+- **Share only relevant dimensions** (top_dimensions) instead of full vectors
+- **Negotiate regimes** (Newtonian, post-Newtonian, strong-field, quantum boundary)
+- **Track provenance** for audit trails
+
+### Kanji-Style Shorthand Building
+
+Like Japanese kanji, ULL symbols compose into complex concepts:
+
+```
+GRAVITY + FORCE = GRAVITATIONAL_FORCE
+QUANTUM_MECHANICS + GENERAL_RELATIVITY = QUANTUM_GRAVITY
+ENTROPY + INFORMATION_THEORY = BLACK_HOLE_THERMODYNAMICS
+MASS + ENERGY = MASS_ENERGY_EQUIVALENCE
+```
+
+Each compound symbol inherits metadata from its components, with version tracking:
+
+```
+GRAVITATIONAL_FORCE@v1.0 = GRAVITY@v3.5 + FORCE@v2.0
+  → components: [GRAVITY@v3.5, FORCE@v2.0]
+  → confidence: min(0.97, 0.99) * 0.95 = 0.92
+```
+
+This mirrors how Japanese kanji compose: `学` (learn) + `校` (school) = `学校` (school), `学` + `生` (life) = `学生` (student).
+
+### Why This Matters: Preventing Accidental Neuralese
+
+**Current state**: Neuralese evolves accidentally during training — random, opaque, model-specific.
+
+**Our approach**: Design the ideal neuralese *first* (the Phylogenetic Vector Map), then guide models toward it.
+
+Benefits:
+- **No accidental drift** — Models converge to the Phylogenetic Vector Map
+- **Instant interoperability** — New models can use the map immediately
+- **Human oversight** — Every symbol is auditable, versioned, grounded in science
+- **Gap detection** — Missing concepts are explicitly mapped, not silently absent
+- **Reverse engineering** — We can decode existing models' neuralese by mapping to ULL
+
+### Reverse Understanding: Decoding Existing Models
+
+Even without white-box access, we can:
+1. **Probe models** with calibrated prompts to elicit neuralese patterns
+2. **Map activations** to ULL symbols via SAE features
+3. **Build translation layers** from model-specific neuralese → ULL
+4. **Compare across models** to find universal vs. model-specific concepts
+
+This lets us "reverse understand" what models already developed, then guide them toward the Phylogenetic Vector Map.
 
 ---
 
