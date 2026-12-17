@@ -18,6 +18,12 @@ local-secrets/
 *.key
 *.pem
 
+# Local agent rules (never commit)
+AGENTS.md
+AGENTS.local.md
+.github/copilot-instructions.md
+.copilot/
+
 # Python
 __pycache__/
 *.py[cod]
