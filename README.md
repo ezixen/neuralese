@@ -25,7 +25,7 @@ When large language models "think," they don't use English. They use **neuralese
 
 ### The Opportunity: Design the Ideal Neuralese
 
-Natural languages evolved over millennia with quirks, irregularities, and historical accidents (English spelling, anyone?). **Neuralese doesn't have to repeat this.**
+Natural languages evolved over millennia with quirks, irregularities, and historical accidents (French spelling, anyone? :) ). **Neuralese doesn't have to repeat this.**
 
 We can **design the ideal representation language from first principles** — a **Phylogenetic Vector Map** where every concept has a logical position derived from its scientific dependencies. Like Japanese kanji, each symbol represents a logical concept group, composable and versioned.
 
@@ -183,7 +183,8 @@ Benefits:
 - **Instant interoperability** — New models can use the map immediately
 - **Human oversight** — Every symbol is auditable, versioned, grounded in science
 - **Gap detection** — Missing concepts are explicitly mapped, not silently absent
-- **Reverse engineering** — We can decode existing models' neuralese by mapping to ULL
+- **Reverse engineering** — We can possibly decode existing models' neuralese by mapping to ULL,
+  or at least have chance to figured, since they used human science to do it somewhere down the line, if it's anything similar to this.
 
 ### Reverse Understanding: Decoding Existing Models
 
@@ -197,7 +198,7 @@ This lets us "reverse understand" what models already developed, then guide them
 
 ---
 
-## 🔬 What We've Built (And It Works!)
+## 🔬 What We've Built (And It Works, but only a simple, test version.)
 
 ### ✅ Core ULL Framework
 - **Symbol system** with versioning, compositionality, tree paths
@@ -210,7 +211,7 @@ This lets us "reverse understand" what models already developed, then guide them
 - **AttentionAnalyzer** — Maps attention patterns → ULL relation types
 - **SteeringGuide** — ULL-guided activation steering interventions
 
-### ✅ Cross-Model Communication Test (Verified!)
+### ✅ Cross-Model Communication Test
 We ran a full ULL communication test between two "models" (simulated):
 
 | Round | Test | Result |
@@ -227,7 +228,7 @@ We ran a full ULL communication test between two "models" (simulated):
 ### Prerequisites
 - Python 3.10+
 - `torch`, `transformers`, `numpy`
-- OpenRouter API key (for Nemotron models) — add to `local-secrets/.env`
+- OpenRouter API key (for Free models) — add to `local-secrets/.env`
 
 ### Installation
 ```bash
@@ -317,7 +318,19 @@ We welcome contributions! See `CONTRIBUTING.md` for guidelines.
 1. **Expand phylogenetic tree** — Add more scientific concepts with logical dependencies
 2. **Improve skills** — Better feature detection, attention analysis, steering
 3. **Cross-model benchmarks** — Test alignment across more model families
-4. **UI/Visualization** — Interactive phylogenetic tree explorer
+4. **UI/Visualization** — Interactive phylogenetic tree explorer (Streamlit + 3D Unity / Unreal Engine model)
+
+---
+
+## 🎮 Next Step: 3D ULL Model in Unity (or Unreal Engine)
+
+Right now, the Unified Logic Layer (ULL) and Phylogenetic Vector Map live primarily in Markdown and JSON files. Our next major step is to build an **interactive 3D model of the ULL and its neuralese connections in Unity (or Unreal Engine)** so the optimal representation isn't just trapped in an `.md` file:
+
+- **See the Most Optimal Connections in 3D**: Visualize concepts, logical prerequisites, and typed relations as an explorable 3D network so humans and researchers can inspect the cleanest, most optimal connection topology directly.
+- **Model-Specific Versions & Visual Comparison**: Any AI model can project **its own version** of the ULL onto this shared 3D structure. We can **save, load, and visually compare** different models' ULL maps side-by-side or overlaid — making it obvious how each model thinks, where concepts cluster, and where gaps or conflicting connections exist.
+- **Collaborative Optimal Basis for Shared Learning**: Instead of each model operating in an isolated dialect, models can **collaborate on refining the most optimal 3D ULL version** together — and then **learn from that shared optimal baseline** as a common visual and structural foundation for both humans and AIs.
+
+For the full codebase audit, bug fixes, and 3D implementation roadmap, see [`plans/AUDIT_AND_REMEDIATION_PLAN.md`](plans/AUDIT_AND_REMEDIATION_PLAN.md).
 
 ---
 
@@ -336,12 +349,7 @@ VS Code has built-in OpenRouter support via extensions. Here's how to use it for
 - Add your OpenRouter API key (get free key at https://openrouter.ai/keys)
 
 ### 3. Use Free Models for ULL Testing
-In the chat interface, select a free model:
-- `meta-llama/llama-3.1-8b-instruct:free`
-- `qwen/qwen-2.5-72b-instruct:free`
-- `google/gemma-2-9b-it:free`
-- `mistralai/mistral-7b-instruct:free`
-- `microsoft/phi-3-mini-128k-instruct:free`
+In the chat interface, select a free model.
 
 ### 4. Test ULL Communication in VS Code Chat
 Copy this prompt into the chat:
@@ -406,12 +414,12 @@ cat results.json | jq '.[] | {model: .model_name, success: .success, understands
 
 > **We're not just translating neuralese. We're inventing the neuralese that should exist — then guiding models toward it.**
 
-The goal isn't just to understand what AIs are thinking. It's to give them (and us) a **better language for thinking** — one that's logical, compositional, universal, and grounded in human knowledge.
+The goal isn't just to understand what AIs are thinking. It's to give them (and us) a **better language for thinking** — one that's logical, compositional, universal, and grounded in human knowledge, and AI discovered as well for humans and AIs alike.
 
-When the day comes that AIs develop their own internal languages, let's make sure those languages are ones we can read, audit, and trust.
+The day has come when AIs develop their own internal languages, so let's make sure those languages are ones we can read, audit, and trust.
 
 ---
 
-**Built with curiosity** by the Neuralese ULL team.  
+**Built with curiosity** by ezixen.  
 **Repository**: https://github.com/ezixen/neuralese  
 **License**: MIT
