@@ -330,8 +330,6 @@ Right now, the Unified Logic Layer (ULL) and Phylogenetic Vector Map live primar
 - **Model-Specific Versions & Visual Comparison**: Any AI model can project **its own version** of the ULL onto this shared 3D structure. We can **save, load, and visually compare** different models' ULL maps side-by-side or overlaid — making it obvious how each model thinks, where concepts cluster, and where gaps or conflicting connections exist.
 - **Collaborative Optimal Basis for Shared Learning**: Instead of each model operating in an isolated dialect, models can **collaborate on refining the most optimal 3D ULL version** together — and then **learn from that shared optimal baseline** as a common visual and structural foundation for both humans and AIs.
 
-For the full codebase audit, bug fixes, and 3D implementation roadmap, see [`plans/AUDIT_AND_REMEDIATION_PLAN.md`](plans/AUDIT_AND_REMEDIATION_PLAN.md).
-
 ---
 
 ## 🔧 VS Code OpenRouter Integration
