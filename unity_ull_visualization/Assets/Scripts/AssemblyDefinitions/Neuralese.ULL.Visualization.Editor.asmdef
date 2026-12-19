@@ -1,0 +1,16 @@
+{
+    "name": "Neuralese.ULL.Visualization.Editor",
+    "references": [
+        "Neuralese.ULL.Visualization",
+        "UnityEditor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": []
+}

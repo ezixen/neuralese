@@ -1,74 +1,76 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using Cysharp.Threading.Tasks;
 
 /// <summary>
 /// UI panel for displaying detailed information about a ULL symbol/node
+/// Uses modern Unity 6 patterns with async/await
 /// </summary>
 public class NodeInfoPanel : MonoBehaviour
 {
     [Header("UI References")]
-    public GameObject panelRoot;
-    public TextMeshProUGUI symbolNameText;
-    public TextMeshProUGUI symbolIdText;
-    public TextMeshProUGUI versionText;
-    public TextMeshProUGUI treePathText;
-    public TextMeshProUGUI confidenceText;
-    public TextMeshProUGUI descriptionText;
-    public TextMeshProUGUI categoryText;
-    public TextMeshProUGUI statusText;
-    public TextMeshProUGUI prerequisitesText;
-    public TextMeshProUGUI dependentsText;
-    public TextMeshProUGUI formulaText;
-    public TextMeshProUGUI basisText;
-    public TextMeshProUGUI provenanceText;
-    public TextMeshProUGUI confidenceText;
-    public TextMeshProUGUI metadataText;
+    [SerializeField] private GameObject panelRoot;
+    [SerializeField] private TextMeshProUGUI symbolNameText;
+    [SerializeField] private TextMeshProUGUI symbolIdText;
+    [SerializeField] private TextMeshProUGUI versionText;
+    [SerializeField] private TextMeshProUGUI treePathText;
+    [SerializeField] private TextMeshProUGUI confidenceText;
+    [SerializeField] private TextMeshProUGUI descriptionText;
+    [SerializeField] private TextMeshProUGUI categoryText;
+    [SerializeField] private TextMeshProUGUI statusText;
+    [SerializeField] private TextMeshProUGUI prerequisitesText;
+    [SerializeField] private TextMeshProUGUI dependentsText;
+    [SerializeField] private TextMeshProUGUI formulaText;
+    [SerializeField] private TextMeshProUGUI basisText;
+    [SerializeField] private TextMeshProUGUI provenanceText;
+    [SerializeField] private TextMeshProUGUI confidenceText;
+    [SerializeField] private TextMeshProUGUI metadataText;
     
     [Header("Metadata Sections")]
-    public GameObject scientificBasisSection;
-    public TextMeshProUGUI theoryText;
-    public TextMeshProUGUI formulaText;
-    public TextMeshProUGUI referencesText;
-    public TextMeshProUGUI evidenceLevelText;
-    public TextMeshProUGUI domainText;
-    public TextMeshProUGUI assumptionsText;
-    public TextMeshProUGUI limitationsText;
+    [SerializeField] private GameObject scientificBasisSection;
+    [SerializeField] private TextMeshProUGUI theoryText;
+    [SerializeField] private TextMeshProUGUI formulaText;
+    [SerializeField] private TextMeshProUGUI referencesText;
+    [SerializeField] private TextMeshProUGUI evidenceLevelText;
+    [SerializeField] private TextMeshProUGUI domainText;
+    [SerializeField] private TextMeshProUGUI assumptionsText;
+    [SerializeField] private TextMeshProUGUI limitationsText;
     
-    public GameObject vectorSignatureSection;
-    public TextMeshProUGUI meanActivationText;
-    public TextMeshProUGUI stdActivationText;
-    public TextMeshProUGUI sparsityText;
-    public TextMeshProUGUI topDimensionsText;
-    public TextMeshProUGUI cosineSimilarityText;
-    public TextMeshProUGUI layerRangeText;
-    public TextMeshProUGUI positionPatternText;
+    [SerializeField] private GameObject vectorSignatureSection;
+    [SerializeField] private TextMeshProUGUI meanActivationText;
+    [SerializeField] private TextMeshProUGUI stdActivationText;
+    [SerializeField] private TextMeshProUGUI sparsityText;
+    [SerializeField] private TextMeshProUGUI topDimensionsText;
+    [SerializeField] private TextMeshProUGUI cosineSimilarityText;
+    [SerializeField] private TextMeshProUGUI layerRangeText;
+    [SerializeField] private TextMeshProUGUI positionPatternText;
     
-    public GameObject versionHistorySection;
-    public Transform versionHistoryContainer;
-    public GameObject versionHistoryEntryPrefab;
+    [SerializeField] private GameObject versionHistorySection;
+    [SerializeField] private Transform versionHistoryContainer;
+    [SerializeField] private GameObject versionHistoryEntryPrefab;
     
-    public GameObject dependenciesSection;
-    public TextMeshProUGUI dependenciesText;
-    public TextMeshProUGUI relatedSymbolsText;
-    public TextMeshProUGUI tagsText;
+    [SerializeField] private GameObject dependenciesSection;
+    [SerializeField] private TextMeshProUGUI dependenciesText;
+    [SerializeField] private TextMeshProUGUI relatedSymbolsText;
+    [SerializeField] private TextMeshProUGUI tagsText;
     
-    public GameObject versionHistoryContainer;
-    public GameObject versionEntryPrefab;
+    [SerializeField] private GameObject versionHistoryContainer;
+    [SerializeField] private GameObject versionEntryPrefab;
     
-    private PhylogeneticTreeLoader treeLoader;
+    private PhylogeneticDataLoader treeLoader;
     
     void Start()
     {
         // Find the tree loader in the scene
-        treeLoader = FindObjectOfType<PhylogeneticTreeLoader>();
+        treeLoader = FindObjectOfType<PhylogeneticDataLoader>();
         
         // Initially hide the panel
         if (panelRoot != null)
             panelRoot.SetActive(false);
     }
     
-    public void ShowNodeInfo(string nodeId, PhylogeneticTreeLoader loader)
+    public async UniTaskVoid ShowNodeInfoAsync(string nodeId, PhylogeneticDataLoader loader = null)
     {
         if (loader == null) loader = treeLoader;
         if (loader == null) return;

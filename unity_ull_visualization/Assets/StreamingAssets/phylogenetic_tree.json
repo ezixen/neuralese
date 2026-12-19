@@ -1,0 +1,1341 @@
+{
+  "nodes": [
+    {
+      "symbol_id": "LOGIC",
+      "name": "Logic",
+      "version": "v1.0",
+      "tree_path": "LOGIC",
+      "depth": 0,
+      "category": "LOGIC",
+      "description": "The foundation of all reasoning",
+      "prerequisites": [],
+      "dependents": ["SET_THEORY", "TYPE_THEORY", "PROOF_THEORY", "COMPUTABILITY", "INFORMATION_THEORY"],
+      "status": "ESTABLISHED",
+      "confidence": 1.0,
+      "metadata": {
+        "description": "The foundation of all reasoning",
+        "scientific_basis": {
+          "theory": "Formal logic",
+          "formula": "∀x(P(x)→Q(x))",
+          "references": ["Frege 1879", "Russell & Whitehead 1910", "Gödel 1931"],
+          "evidence_level": "ESTABLISHED",
+          "domain": "LOGIC",
+          "assumptions": ["Law of excluded middle", "Law of non-contradiction"],
+          "limitations": ["Gödel's incompleteness theorems"]
+        },
+        "vector_signature": {
+          "mean_activation": 0.85,
+          "std_activation": 0.12,
+          "sparsity": 0.92,
+          "top_dimensions": [1, 5, 12, 47, 89],
+          "cosine_similarity_ref": [0.94, 0.91, 0.89],
+          "layer_range": [0, 2],
+          "position_pattern": "root_concept"
+        },
+        "provenance": "Formal logic foundations",
+        "confidence": 1.0,
+        "dependencies": [],
+        "related_symbols": ["SET_THEORY", "TYPE_THEORY", "PROOF_THEORY"],
+        "tags": ["foundational", "formal", "axiomatic"],
+        "version_history": [
+          {
+            "version": "v1.0",
+            "changes": "Initial formalization",
+            "author": "Frege",
+            "timestamp": "1879-01-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "symbol_id": "SET_THEORY",
+      "name": "Set Theory",
+      "version": "v1.0",
+      "tree_path": "LOGIC/SET_THEORY",
+      "depth": 1,
+      "category": "MATHEMATICS",
+      "description": "Foundation of mathematics",
+      "prerequisites": ["LOGIC"],
+      "dependents": ["TYPE_THEORY", "CATEGORY_THEORY", "ANALYSIS", "TOPOLOGY"],
+      "status": "ESTABLISHED",
+      "confidence": 1.0,
+      "metadata": {
+        "description": "Foundation of mathematics",
+        "scientific_basis": {
+          "theory": "ZFC Set Theory",
+          "formula": "∀x∃y∀z(z∈y ↔ z∈x ∧ φ(z))",
+          "references": ["Zermelo 1908", "Fraenkel 1922", "Cohen 1963"],
+          "evidence_level": "ESTABLISHED",
+          "domain": "MATHEMATICS",
+          "assumptions": ["Axiom of choice", "Axiom of infinity"],
+          "limitations": ["Russell's paradox", "Continuum hypothesis independence"]
+        },
+        "vector_signature": {
+          "mean_activation": 0.78,
+          "std_activation": 0.15,
+          "sparsity": 0.88,
+          "top_dimensions": [2, 8, 15, 34, 67],
+          "cosine_similarity_ref": [0.92, 0.89, 0.87],
+          "layer_range": [1, 3],
+          "position_pattern": "foundational"
+        },
+        "provenance": "Zermelo-Fraenkel set theory with Choice",
+        "confidence": 1.0,
+        "dependencies": ["LOGIC"],
+        "related_symbols": ["TYPE_THEORY", "CATEGORY_THEORY", "ANALYSIS"],
+        "tags": ["foundational", "axiomatic", "mathematical"],
+        "version_history": [
+          {
+            "version": "v1.0",
+            "changes": "Initial ZFC formalization",
+            "author": "Zermelo",
+            "timestamp": "1908-01-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "symbol_id": "PHYSICS",
+      "name": "Physics",
+      "version": "v1.0",
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS",
+      "depth": 2,
+      "category": "PHYSICS",
+      "description": "Study of matter, energy, and forces",
+      "prerequisites": ["LOGIC", "MATHEMATICS"],
+      "dependents": ["CLASSICAL_MECHANICS", "ELECTROMAGNETISM", "QUANTUM_MECHANICS", "RELATIVITY"],
+      "status": "ESTABLISHED",
+      "confidence": 1.0,
+      "metadata": {
+        "description": "Study of matter, energy, and forces",
+        "scientific_basis": {
+          "theory": "Physics",
+          "formula": "F = ma",
+          "references": ["Newton 1687", "Einstein 1905", "Feynman 1965"],
+          "evidence_level": "ESTABLISHED",
+          "domain": "PHYSICS",
+          "assumptions": ["Principle of relativity", "Conservation laws"],
+          "limitations": ["Quantum gravity", "Dark matter/energy"]
+        },
+        "vector_signature": {
+          "mean_activation": 0.82,
+          "std_activation": 0.18,
+          "sparsity": 0.75,
+          "top_dimensions": [5, 12, 23, 45, 78],
+          "cosine_similarity_ref": [0.91, 0.88, 0.85],
+          "layer_range": [2, 4],
+          "position_pattern": "domain_root"
+        },
+        "provenance": "Physics training corpus",
+        "confidence": 1.0,
+        "dependencies": ["LOGIC", "MATHEMATICS"],
+        "related_symbols": ["CLASSICAL_MECHANICS", "ELECTROMAGNETISM", "QUANTUM_MECHANICS", "RELATIVITY"],
+        "tags": ["fundamental", "natural_science", "empirical"],
+        "version_history": [
+          {
+            "version": "v1.0",
+            "changes": "Initial physics framework",
+            "author": "Newton",
+            "timestamp": "1687-01-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "symbol_id": "CLASSICAL_MECHANICS",
+      "name": "Classical Mechanics",
+      "version": "v1.0",
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/CLASSICAL_MECHANICS",
+      "depth": 3,
+      "category": "PHYSICS",
+      "description": "Motion of macroscopic objects",
+      "prerequisites": ["PHYSICS", "CALCULUS"],
+      "dependents": ["NEWTONIAN_GRAVITY", "ORBITAL_MECHANICS", "LAGRANGIAN_MECHANICS", "HAMILTONIAN_MECHANICS"],
+      "status": "ESTABLISHED",
+      "confidence": 1.0,
+      "metadata": {
+        "description": "Motion of macroscopic objects",
+        "scientific_basis": {
+          "theory": "Newtonian mechanics",
+          "formula": "F = ma",
+          "references": ["Newton 1687", "Lagrange 1788", "Hamilton 1834"],
+          "evidence_level": "ESTABLISHED",
+          "domain": "PHYSICS",
+          "assumptions": ["Absolute space and time", "Deterministic evolution"],
+          "limitations": ["Relativistic speeds", "Quantum scales"]
+        },
+        "vector_signature": {
+          "mean_activation": 0.75,
+          "std_activation": 0.22,
+          "sparsity": 0.82,
+          "top_dimensions": [3, 11, 28, 56, 89],
+          "cosine_similarity_ref": [0.89, 0.86, 0.83],
+          "layer_range": [3, 4],
+          "position_pattern": "mechanical"
+        },
+        "provenance": "Newton's Principia",
+        "confidence": 1.0,
+        "dependencies": ["PHYSICS", "CALCULUS"],
+        "related_symbols": ["NEWTONIAN_GRAVITY", "LAGRANGIAN_MECHANICS", "HAMILTONIAN_MECHANICS"],
+        "tags": ["mechanics", "deterministic", "macroscopic"],
+        "version_history": [
+          {
+            "version": "v1.0",
+            "changes": "Newton's laws formalized",
+            "author": "Newton",
+            "timestamp": "1687-01-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "symbol_id": "NEWTONIAN_GRAVITY",
+      "name": "Newtonian Gravity",
+      "version": "v2.0",
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/CLASSICAL_MECHANICS/NEWTONIAN_GRAVITY",
+      "depth": 4,
+      "category": "PHYSICS",
+      "description": "Universal gravitation as force",
+      "prerequisites": ["CLASSICAL_MECHANICS"],
+      "dependents": ["ORBITAL_MECHANICS"],
+      "status": "ESTABLISHED",
+      "confidence": 0.98,
+      "metadata": {
+        "description": "Universal gravitation as force",
+        "scientific_basis": {
+          "theory": "Newton's law of universal gravitation",
+          "formula": "F = G(m₁m₂/r²)",
+          "references": ["Newton 1687", "Cavendish 1798"],
+          "evidence_level": "ESTABLISHED",
+          "domain": "PHYSICS",
+          "assumptions": ["Point masses or spherical symmetry", "Instantaneous action at a distance"],
+          "limitations": ["Mercury's perihelion precession", "Gravitational lensing"]
+        },
+        "vector_signature": {
+          "mean_activation": 0.82,
+          "std_activation": 0.18,
+          "sparsity": 0.78,
+          "top_dimensions": [4, 14, 27, 52, 81],
+          "cosine_similarity_ref": [0.88, 0.85, 0.82],
+          "layer_range": [4, 5],
+          "position_pattern": "force_law"
+        },
+        "provenance": "Newton's Principia",
+        "confidence": 0.98,
+        "dependencies": ["CLASSICAL_MECHANICS"],
+        "related_symbols": ["ORBITAL_MECHANICS", "GENERAL_RELATIVITY"],
+        "tags": ["force", "inverse-square", "classical"],
+        "version_history": [
+          {
+            "version": "v1.0",
+            "changes": "Newton's law formalized",
+            "author": "Newton",
+            "timestamp": "1687-01-01T00:00:00Z"
+          },
+          {
+            "version": "v2.0",
+            "changes": "Cavendish experiment confirms G",
+            "author": "Cavendish",
+            "timestamp": "1798-01-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "symbol_id": "GENERAL_RELATIVITY",
+      "name": "General Relativity",
+      "version": "v3.0",
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/RELATIVITY/GENERAL_RELATIVITY",
+      "depth": 4,
+      "category": "PHYSICS",
+      "description": "Gravity as spacetime curvature",
+      "prerequisites": ["SPECIAL_RELATIVITY", "DIFFERENTIAL_GEOMETRY"],
+      "dependents": ["SPACETIME_CURVATURE", "BLACK_HOLES", "COSMOLOGY"],
+      "status": "ESTABLISHED",
+      "confidence": 0.98,
+      "metadata": {
+        "description": "Gravity as spacetime curvature",
+        "scientific_basis": {
+          "theory": "Einstein's General Relativity",
+          "formula": "G_μν = 8πG/c⁴ T_μν",
+          "references": ["Einstein 1915", "Hilbert 1915", "Eddington 1919"],
+          "evidence_level": "ESTABLISHED",
+          "domain": "PHYSICS",
+          "assumptions": ["Equivalence principle", "General covariance"],
+          "limitations": ["Singularities", "Quantum gravity", "Dark energy"]
+        },
+        "vector_signature": {
+          "mean_activation": 0.88,
+          "std_activation": 0.15,
+          "sparsity": 0.72,
+          "top_dimensions": [7, 19, 34, 61, 92],
+          "cosine_similarity_ref": [0.93, 0.91, 0.89],
+          "layer_range": [4, 6],
+          "position_pattern": "geometric"
+        },
+        "provenance": "Einstein 1915, modern GR textbooks",
+        "confidence": 0.98,
+        "dependencies": ["SPECIAL_RELATIVITY", "DIFFERENTIAL_GEOMETRY"],
+        "related_symbols": ["SPACETIME_CURVATURE", "BLACK_HOLES", "COSMOLOGY"],
+        "tags": ["relativistic", "geometric", "spacetime"],
+        "version_history": [
+          {
+            "version": "v1.0",
+            "changes": "Einstein's field equations",
+            "author": "Einstein",
+            "timestamp": "1915-01-01T00:00:00Z"
+          },
+          {
+            "version": "v3.0",
+            "changes": "Gravitational waves detected",
+            "author": "LIGO",
+            "timestamp": "2015-09-14T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "symbol_id": "GRAVITY",
+      "name": "Gravity",
+      "version": "v3.5",
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY/SPACETIME_CURVATURE/GRAVITY",
+      "depth": 5,
+      "category": "PHYSICS",
+      "description": "Universal attractive force between masses",
+      "prerequisites": ["GENERAL_RELATIVITY"],
+      "dependents": ["ORBITAL_MECHANICS", "BLACK_HOLES"],
+      "status": "ESTABLISHED",
+      "confidence": 0.95,
+      "metadata": {
+        "description": "Universal attractive force between masses",
+        "scientific_basis": {
+          "theory": "General Relativity + Newtonian limit",
+          "formula": "G_μν = 8πG/c⁴ T_μν  →  F = G(m₁m₂/r²) (weak-field limit)",
+          "references": ["Einstein 1915", "Carroll 2004", "Misner/Thorne/Wheeler 1973"],
+          "evidence_level": "ESTABLISHED",
+          "domain": "PHYSICS",
+          "assumptions": ["Weak equivalence principle", "Energy conditions"],
+          "limitations": ["Quantum gravity regime", "Dark matter/energy"]
+        },
+        "vector_signature": {
+          "mean_activation": 0.91,
+          "std_activation": 0.12,
+          "sparsity": 0.68,
+          "top_dimensions": [8, 21, 38, 67, 94],
+          "cosine_similarity_ref": [0.95, 0.92, 0.89],
+          "layer_range": [5, 6],
+          "position_pattern": "fundamental_force"
+        },
+        "provenance": "Einstein 1915, modern GR textbooks",
+        "confidence": 0.95,
+        "dependencies": ["GENERAL_RELATIVITY"],
+        "related_symbols": ["SPACETIME_CURVATURE", "ORBITAL_MECHANICS", "BLACK_HOLES"],
+        "tags": ["fundamental_force", "geometric", "universal"],
+        "version_history": [
+          {
+            "version": "v1.0",
+            "changes": "Newtonian gravity",
+            "author": "Newton",
+            "timestamp": "1687-01-01T00:00:00Z"
+          },
+          {
+            "version": "v3.5",
+            "changes": "GR + quantum corrections",
+            "author": "Modern physics",
+            "timestamp": "2024-01-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "symbol_id": "QUANTUM_MECHANICS",
+      "name": "Quantum Mechanics",
+      "version": "v1.0",
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/QUANTUM_MECHANICS",
+      "depth": 3,
+      "category": "PHYSICS",
+      "description": "Quantum behavior of matter and energy",
+      "prerequisites": ["PHYSICS", "LINEAR_ALGEBRA", "HILBERT_SPACE"],
+      "dependents": ["WAVE_FUNCTION", "SCHRODINGER_EQUATION", "QUANTUM_ENTANGLEMENT", "QUANTUM_FIELD_THEORY"],
+      "status": "ESTABLISHED",
+      "confidence": 1.0,
+      "metadata": {
+        "description": "Quantum behavior of matter and energy",
+        "scientific_basis": {
+          "theory": "Quantum Mechanics",
+          "formula": "iℏ∂ψ/∂t = Hψ",
+          "references": ["Schrödinger 1926", "Heisenberg 1925", "Dirac 1928"],
+          "evidence_level": "ESTABLISHED",
+          "domain": "PHYSICS",
+          "assumptions": ["Superposition principle", "Born rule", "Unitarity"],
+          "limitations": ["Measurement problem", "Quantum gravity", "Non-locality"]
+        },
+        "vector_signature": {
+          "mean_activation": 0.85,
+          "std_activation": 0.18,
+          "sparsity": 0.72,
+          "top_dimensions": [6, 18, 31, 54, 87],
+          "cosine_similarity_ref": [0.92, 0.89, 0.86],
+          "layer_range": [3, 5],
+          "position_pattern": "quantum"
+        },
+        "provenance": "Quantum mechanics textbooks, Copenhagen interpretation",
+        "confidence": 1.0,
+        "dependencies": ["PHYSICS", "LINEAR_ALGEBRA", "HILBERT_SPACE"],
+        "related_symbols": ["WAVE_FUNCTION", "SCHRODINGER_EQUATION", "QUANTUM_ENTANGLEMENT", "QUANTUM_FIELD_THEORY"],
+        "tags": ["quantum", "probabilistic", "fundamental"],
+        "version_history": [
+          {
+            "version": "v1.0",
+            "changes": "Schrödinger equation formulated",
+            "author": "Schrödinger",
+            "timestamp": "1926-01-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "symbol_id": "QUANTUM_ENTANGLEMENT",
+      "name": "Quantum Entanglement",
+      "version": "v3.1",
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/QUANTUM_MECHANICS/QUANTUM_ENTANGLEMENT",
+      "depth": 4,
+      "category": "PHYSICS",
+      "description": "Non-local quantum correlations",
+      "prerequisites": ["QUANTUM_MECHANICS", "HILBERT_SPACE", "BELL_INEQUALITIES"],
+      "dependents": ["QUANTUM_TELEPORTATION", "QUANTUM_CRYPTOGRAPHY", "QUANTUM_COMPUTING"],
+      "status": "ESTABLISHED",
+      "confidence": 0.92,
+      "metadata": {
+        "description": "Non-local quantum correlations",
+        "scientific_basis": {
+          "theory": "Quantum entanglement",
+          "formula": "|ψ⟩ = (|00⟩ + |11⟩)/√2",
+          "references": ["EPR 1935", "Bell 1964", "Aspect 1982", "Nobel 2022"],
+          "evidence_level": "ESTABLISHED",
+          "domain": "PHYSICS",
+          "assumptions": ["Local realism violation", "No-signaling"],
+          "limitations": ["Measurement problem", "Decoherence", "Loopholes"]
+        },
+        "vector_signature": {
+          "mean_activation": 0.88,
+          "std_activation": 0.14,
+          "sparsity": 0.75,
+          "top_dimensions": [9, 22, 41, 63, 88],
+          "cosine_similarity_ref": [0.91, 0.88, 0.85],
+          "layer_range": [4, 5],
+          "position_pattern": "nonlocal"
+        },
+        "provenance": "Bell's theorem, Aspect experiments, Nobel 2022",
+        "confidence": 0.92,
+        "dependencies": ["QUANTUM_MECHANICS", "HILBERT_SPACE", "BELL_INEQUALITIES"],
+        "related_symbols": ["QUANTUM_TELEPORTATION", "QUANTUM_CRYPTOGRAPHY", "ER=EPR"],
+        "tags": ["quantum", "nonlocal", "foundational"],
+        "version_history": [
+          {
+            "version": "v1.0",
+            "changes": "EPR paradox",
+            "author": "Einstein/Podolsky/Rosen",
+            "timestamp": "1935-01-01T00:00:00Z"
+          },
+          {
+            "version": "v3.1",
+            "changes": "Nobel Prize for entanglement experiments",
+            "author": "Aspect/Clauser/Zeilinge",
+            "timestamp": "2022-10-04T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "symbol_id": "NEURAL_NETWORKS",
+      "name": "Neural Networks",
+      "version": "v1.0",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURAL_NETWORKS",
+      "depth": 4,
+      "category": "COMPUTER_SCIENCE",
+      "description": "Distributed representations",
+      "prerequisites": ["MACHINE_LEARNING", "LINEAR_ALGEBRA", "OPTIMIZATION"],
+      "dependents": ["ATTENTION_MECHANISM", "TRANSFORMERS", "SUPERPOSITION"],
+      "status": "ESTABLISHED",
+      "confidence": 0.95,
+      "metadata": {
+        "description": "Distributed representations",
+        "scientific_basis": {
+          "theory": "Neural Networks",
+          "formula": "y = σ(Wx + b)",
+          "references": ["McCulloch/Pitts 1943", "Rosenblatt 1958", "Rumelhart 1986", "LeCun 2015"],
+          "evidence_level": "ESTABLISHED",
+          "domain": "COMPUTER_SCIENCE",
+          "assumptions": ["Universal approximation", "Gradient descent"],
+          "limitations": ["Interpretability", "Data hunger", "Adversarial examples"]
+        },
+        "vector_signature": {
+          "mean_activation": 0.78,
+          "std_activation": 0.21,
+          "sparsity": 0.81,
+          "top_dimensions": [11, 27, 48, 73, 96],
+          "cosine_similarity_ref": [0.88, 0.84, 0.81],
+          "layer_range": [4, 6],
+          "position_pattern": "distributed"
+        },
+        "provenance": "Deep learning literature",
+        "confidence": 0.95,
+        "dependencies": ["MACHINE_LEARNING", "LINEAR_ALGEBRA", "OPTIMIZATION"],
+        "related_symbols": ["ATTENTION_MECHANISM", "TRANSFORMERS", "SUPERPOSITION"],
+        "tags": ["deep_learning", "connectionist", "representation_learning"],
+        "version_history": [
+          {
+            "version": "v1.0",
+            "changes": "Perceptron invented",
+            "author": "Rosenblatt",
+            "timestamp": "1958-01-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "symbol_id": "ATTENTION_MECHANISM",
+      "name": "Attention Mechanism",
+      "version": "v2.0",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURAL_NETWORKS/ATTENTION_MECHANISM",
+      "depth": 5,
+      "category": "COMPUTER_SCIENCE",
+      "description": "Dynamic weighting of input elements",
+      "prerequisites": ["NEURAL_NETWORKS"],
+      "dependents": ["TRANSFORMERS"],
+      "status": "ESTABLISHED",
+      "confidence": 0.96,
+      "metadata": {
+        "description": "Dynamic weighting of input elements",
+        "scientific_basis": {
+          "theory": "Attention mechanism",
+          "formula": "Attention(Q,K,V) = softmax(QK^T/√d_k)V",
+          "references": ["Bahdanau 2014", "Vaswani 2017"],
+          "evidence_level": "ESTABLISHED",
+          "domain": "COMPUTER_SCIENCE",
+          "assumptions": ["Differentiable", "Permutation equivariant"],
+          "limitations": ["Quadratic complexity", "Position encoding needed"]
+        },
+        "vector_signature": {
+          "mean_activation": 0.82,
+          "std_activation": 0.16,
+          "sparsity": 0.78,
+          "top_dimensions": [14, 31, 52, 76, 98],
+          "cosine_similarity_ref": [0.93, 0.90, 0.87],
+          "layer_range": [5, 6],
+          "position_pattern": "attentional"
+        },
+        "provenance": "Bahdanau 2014, Vaswani 2017",
+        "confidence": 0.96,
+        "dependencies": ["NEURAL_NETWORKS"],
+        "related_symbols": ["TRANSFORMERS"],
+        "tags": ["attention", "sequence_modeling", "transformer"],
+        "version_history": [
+          {
+            "version": "v1.0",
+            "changes": "Bahdanau attention",
+            "author": "Bahdanau",
+            "timestamp": "2014-01-01T00:00:00Z"
+          },
+          {
+            "version": "v2.0",
+            "changes": "Multi-head self-attention",
+            "author": "Vaswani et al.",
+            "timestamp": "2017-01-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "symbol_id": "TRANSFORMERS",
+      "name": "Transformers",
+      "version": "v2.0",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURAL_NETWORKS/ATTENTION_MECHANISM/TRANSFORMERS",
+      "depth": 6,
+      "category": "COMPUTER_SCIENCE",
+      "description": "Sequence modeling with self-attention",
+      "prerequisites": ["NEURAL_NETWORKS", "ATTENTION_MECHANISM"],
+      "dependents": ["NEURALESE", "UNIFIED_LOGIC_LAYER"],
+      "status": "ESTABLISHED",
+      "confidence": 0.94,
+      "metadata": {
+        "description": "Sequence modeling with self-attention",
+        "scientific_basis": {
+          "theory": "Transformer architecture",
+          "formula": "LayerNorm(x + Attention(x)) → FFN → LayerNorm",
+          "references": ["Vaswani 2017", "Devlin 2018", "Brown 2020"],
+          "evidence_level": "ESTABLISHED",
+          "domain": "COMPUTER_SCIENCE",
+          "assumptions": ["Parallelizable", "Scalable"],
+          "limitations": ["Quadratic attention", "Context window", "Hallucination"]
+        },
+        "vector_signature": {
+          "mean_activation": 0.79,
+          "std_activation": 0.19,
+          "sparsity": 0.77,
+          "top_dimensions": [17, 35, 58, 82, 99],
+          "cosine_similarity_ref": [0.91, 0.88, 0.85],
+          "layer_range": [6, 7],
+          "position_pattern": "transformer"
+        },
+        "provenance": "Vaswani 2017, BERT, GPT series",
+        "confidence": 0.94,
+        "dependencies": ["NEURAL_NETWORKS", "ATTENTION_MECHANISM"],
+        "related_symbols": ["NEURALESE", "UNIFIED_LOGIC_LAYER"],
+        "tags": ["transformer", "llm", "foundation_model"],
+        "version_history": [
+          {
+            "version": "v1.0",
+            "changes": "Original Transformer",
+            "author": "Vaswani et al.",
+            "timestamp": "2017-01-01T00:00:00Z"
+          },
+          {
+            "version": "v2.0",
+            "changes": "BERT, GPT, T5 variants",
+            "author": "Google/OpenAI",
+            "timestamp": "2018-01-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "symbol_id": "NEURALESE",
+      "name": "Neuralese",
+      "version": "v1.0",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURAL_NETWORKS/TRANSFORMERS/NEURALESE",
+      "depth": 7,
+      "category": "COMPUTER_SCIENCE",
+      "description": "Internal representation language of neural networks",
+      "prerequisites": ["MACHINE_LEARNING", "TRANSFORMERS"],
+      "dependents": ["UNIFIED_LOGIC_LAYER"],
+      "status": "ACTIVE_RESEARCH",
+      "confidence": 0.85,
+      "metadata": {
+        "description": "Internal representation language of neural networks",
+        "scientific_basis": {
+          "theory": "Neuralese hypothesis",
+          "formula": "h_i^(l+1) = h_i^(l) + Attention(h^(l))_i + MLP(h^(l))_i",
+          "references": ["Andreas 2017", "Templeton 2026", "Zou 2023"],
+          "evidence_level": "ACTIVE_RESEARCH",
+          "domain": "COMPUTER_SCIENCE",
+          "assumptions": ["Distributed representations", "Compositional"],
+          "limitations": ["Not directly observable", "Model-specific"]
+        },
+        "vector_signature": {
+          "mean_activation": 0.72,
+          "std_activation": 0.22,
+          "sparsity": 0.83,
+          "top_dimensions": [21, 42, 63, 84, 99],
+          "cosine_similarity_ref": [0.85, 0.81, 0.78],
+          "layer_range": [7, 8],
+          "position_pattern": "emergent"
+        },
+        "provenance": "Andreas 2017, Anthropic interpretability research",
+        "confidence": 0.85,
+        "dependencies": ["MACHINE_LEARNING", "TRANSFORMERS"],
+        "related_symbols": ["UNIFIED_LOGIC_LAYER", "PHYLOGENETIC_VECTOR_MAP"],
+        "tags": ["interpretability", "emergent", "internal_language"],
+        "version_history": [
+          {
+            "version": "v1.0",
+            "changes": "Neuralese hypothesis proposed",
+            "author": "Andreas et al.",
+            "timestamp": "2017-01-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "symbol_id": "UNIFIED_LOGIC_LAYER",
+      "name": "Unified Logic Layer",
+      "version": "v1.0",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURAL_NETWORKS/TRANSFORMERS/NEURALESE/UNIFIED_LOGIC_LAYER",
+      "depth": 8,
+      "category": "COMPUTER_SCIENCE",
+      "description": "Shared semantic layer above raw neuralese",
+      "prerequisites": ["NEURALESE"],
+      "dependents": ["SYMBOL", "METADATA", "RELATION", "PHYLOGENETIC_TREE", "PHYLOGENETIC_VECTOR_MAP"],
+      "status": "ACTIVE_DEVELOPMENT",
+      "confidence": 0.80,
+      "metadata": {
+        "description": "Shared semantic layer above raw neuralese",
+        "scientific_basis": {
+          "theory": "Unified Logic Layer hypothesis",
+          "formula": "ULL = {Symbols, Metadata, Relations, PhylogeneticMap}",
+          "references": ["This project", "Jay-Lens", "TransformerLens"],
+          "evidence_level": "ACTIVE_DEVELOPMENT",
+          "domain": "COMPUTER_SCIENCE",
+          "assumptions": ["Neuralese exists", "Cross-model alignment possible"],
+          "limitations": ["Not yet proven", "Model-specific variations"]
+        },
+        "vector_signature": {
+          "mean_activation": 0.68,
+          "std_activation": 0.25,
+          "sparsity": 0.88,
+          "top_dimensions": [24, 48, 72, 96, 99],
+          "cosine_similarity_ref": [0.82, 0.78, 0.74],
+          "layer_range": [8, 9],
+          "position_pattern": "meta_representation"
+        },
+        "provenance": "This project",
+        "confidence": 0.80,
+        "dependencies": ["NEURALESE"],
+        "related_symbols": ["SYMBOL", "METADATA", "RELATION", "PHYLOGENETIC_TREE", "PHYLOGENETIC_VECTOR_MAP"],
+        "tags": ["framework", "meta", "interoperability"],
+        "version_history": [
+          {
+            "version": "v1.0",
+            "changes": "Initial ULL proposal",
+            "author": "Neuralese project",
+            "timestamp": "2024-01-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "symbol_id": "SYMBOL",
+      "name": "ULL Symbol",
+      "version": "v1.0",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURAL_NETWORKS/TRANSFORMERS/NEURALESE/UNIFIED_LOGIC_LAYER/SYMBOL",
+      "depth": 9,
+      "category": "COMPUTER_SCIENCE",
+      "description": "Kanji-like concept representation",
+      "prerequisites": ["UNIFIED_LOGIC_LAYER"],
+      "dependents": [],
+      "status": "ACTIVE_DEVELOPMENT",
+      "confidence": 0.75,
+      "metadata": {
+        "description": "Kanji-like concept representation",
+        "scientific_basis": {
+          "theory": "Symbolic representation in ULL",
+          "formula": "Symbol = {id, name, version, tree_path, metadata, confidence}",
+          "references": ["This project", "Kanji analogy"],
+          "evidence_level": "ACTIVE_DEVELOPMENT",
+          "domain": "COMPUTER_SCIENCE",
+          "assumptions": ["Compositional", "Versioned"],
+          "limitations": ["Not yet standardized"]
+        },
+        "vector_signature": {
+          "mean_activation": 0.62,
+          "std_activation": 0.28,
+          "sparsity": 0.91,
+          "top_dimensions": [27, 51, 75, 93, 99],
+          "cosine_similarity_ref": [0.79, 0.74, 0.71],
+          "layer_range": [9, 10],
+          "position_pattern": "symbolic"
+        },
+        "provenance": "This project",
+        "confidence": 0.75,
+        "dependencies": ["UNIFIED_LOGIC_LAYER"],
+        "related_symbols": ["METADATA", "RELATION", "PHYLOGENETIC_TREE"],
+        "tags": ["symbolic", "kanji", "representation"],
+        "version_history": [
+          {
+            "version": "v1.0",
+            "changes": "Initial symbol design",
+            "author": "Neuralese project",
+            "timestamp": "2024-01-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "symbol_id": "METADATA",
+      "name": "ULL Metadata",
+      "version": "v1.0",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURAL_NETWORKS/TRANSFORMERS/NEURALESE/UNIFIED_LOGIC_LAYER/METADATA",
+      "depth": 9,
+      "category": "COMPUTER_SCIENCE",
+      "description": "Why/what layer: scientific basis, vector signature, provenance",
+      "prerequisites": ["UNIFIED_LOGIC_LAYER"],
+      "dependents": [],
+      "status": "ACTIVE_DEVELOPMENT",
+      "confidence": 0.75,
+      "metadata": {
+        "description": "Why/what layer: scientific basis, vector signature, provenance",
+        "scientific_basis": {
+          "theory": "Metadata layer in ULL",
+          "formula": "Metadata = {scientific_basis, vector_signature, provenance, confidence}",
+          "references": ["This project", "Templeton 2026"],
+          "evidence_level": "ACTIVE_DEVELOPMENT",
+          "domain": "COMPUTER_SCIENCE",
+          "assumptions": ["Grounded in science", "Traceable"],
+          "limitations": ["Schema evolving"]
+        },
+        "vector_signature": {
+          "mean_activation": 0.58,
+          "std_activation": 0.31,
+          "sparsity": 0.93,
+          "top_dimensions": [30, 54, 78, 96, 99],
+          "cosine_similarity_ref": [0.76, 0.71, 0.68],
+          "layer_range": [9, 10],
+          "position_pattern": "metadata"
+        },
+        "provenance": "This project",
+        "confidence": 0.75,
+        "dependencies": ["UNIFIED_LOGIC_LAYER"],
+        "related_symbols": ["SYMBOL", "RELATION", "PHYLOGENETIC_TREE"],
+        "tags": ["metadata", "documentation", "provenance"],
+        "version_history": [
+          {
+            "version": "v1.0",
+            "changes": "Initial metadata design",
+            "author": "Neuralese project",
+            "timestamp": "2024-01-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "symbol_id": "RELATION",
+      "name": "ULL Relation",
+      "version": "v1.0",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURAL_NETWORKS/TRANSFORMERS/NEURALESE/UNIFIED_LOGIC_LAYER/RELATION",
+      "depth": 9,
+      "category": "COMPUTER_SCIENCE",
+      "description": "Links between symbols: hierarchical, causal, compositional, analogical",
+      "prerequisites": ["UNIFIED_LOGIC_LAYER"],
+      "dependents": [],
+      "status": "ACTIVE_DEVELOPMENT",
+      "confidence": 0.75,
+      "metadata": {
+        "description": "Links between symbols: hierarchical, causal, compositional, analogical",
+        "scientific_basis": {
+          "theory": "Relation types in ULL",
+          "formula": "Relation = {source, target, type, confidence, evidence}",
+          "references": ["This project", "Knowledge graphs"],
+          "evidence_level": "ACTIVE_DEVELOPMENT",
+          "domain": "COMPUTER_SCIENCE",
+          "assumptions": ["Typed edges", "Weighted"],
+          "limitations": ["Type system evolving"]
+        },
+        "vector_signature": {
+          "mean_activation": 0.55,
+          "std_activation": 0.32,
+          "sparsity": 0.94,
+          "top_dimensions": [33, 57, 81, 96, 99],
+          "cosine_similarity_ref": [0.73, 0.68, 0.65],
+          "layer_range": [9, 10],
+          "position_pattern": "relational"
+        },
+        "provenance": "This project",
+        "confidence": 0.75,
+        "dependencies": ["UNIFIED_LOGIC_LAYER"],
+        "related_symbols": ["SYMBOL", "METADATA", "PHYLOGENETIC_TREE"],
+        "tags": ["relational", "graph", "typed"],
+        "version_history": [
+          {
+            "version": "v1.0",
+            "changes": "Initial relation types defined",
+            "author": "Neuralese project",
+            "timestamp": "2024-01-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "symbol_id": "PHYLOGENETIC_TREE",
+      "name": "Phylogenetic Tree",
+      "version": "v1.0",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURAL_NETWORKS/TRANSFORMERS/NEURALESE/UNIFIED_LOGIC_LAYER/PHYLOGENETIC_TREE",
+      "depth": 9,
+      "category": "COMPUTER_SCIENCE",
+      "description": "Logical dependency tree",
+      "prerequisites": ["UNIFIED_LOGIC_LAYER"],
+      "dependents": ["PHYLOGENETIC_VECTOR_MAP"],
+      "status": "ACTIVE_DEVELOPMENT",
+      "confidence": 0.80,
+      "metadata": {
+        "description": "Logical dependency tree",
+        "scientific_basis": {
+          "theory": "Phylogenetic tree for neuralese",
+          "formula": "Tree = (V, E) where V=Symbols, E=Relations",
+          "references": ["This project", "Phylogenetics"],
+          "evidence_level": "ACTIVE_DEVELOPMENT",
+          "domain": "COMPUTER_SCIENCE",
+          "assumptions": ["DAG structure", "Logical dependencies"],
+          "limitations": ["Cycles possible", "Incomplete"]
+        },
+        "vector_signature": {
+          "mean_activation": 0.48,
+          "std_activation": 0.35,
+          "sparsity": 0.96,
+          "top_dimensions": [36, 60, 84, 98, 99],
+          "cosine_similarity_ref": [0.70, 0.65, 0.62],
+          "layer_range": [9, 10],
+          "position_pattern": "hierarchical"
+        },
+        "provenance": "This project",
+        "confidence": 0.80,
+        "dependencies": ["UNIFIED_LOGIC_LAYER"],
+        "related_symbols": ["PHYLOGENETIC_VECTOR_MAP"],
+        "tags": ["tree", "hierarchy", "dependencies"],
+        "version_history": [
+          {
+            "version": "v1.0",
+            "changes": "Initial tree structure",
+            "author": "Neuralese project",
+            "timestamp": "2024-01-01T00:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "symbol_id": "PHYLOGENETIC_VECTOR_MAP",
+      "name": "Phylogenetic Vector Map",
+      "version": "v1.0",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURAL_NETWORKS/TRANSFORMERS/NEURALESE/UNIFIED_LOGIC_LAYER/PHYLOGENETIC_TREE/PHYLOGENETIC_VECTOR_MAP",
+      "depth": 10,
+      "category": "COMPUTER_SCIENCE",
+      "description": "Ideal neuralese: logical, compositional, universal",
+      "prerequisites": ["UNIFIED_LOGIC_LAYER", "PHYLOGENETIC_TREE"],
+      "dependents": [],
+      "status": "ACTIVE_DEVELOPMENT",
+      "confidence": 0.78,
+      "metadata": {
+        "description": "Ideal neuralese: logical, compositional, universal",
+        "scientific_basis": {
+          "theory": "Phylogenetic vector map hypothesis",
+          "formula": "PVM = argmin_φ D_KL(Neuralese_φ || Ideal_φ)",
+          "references": ["This project", "Phylogenetics", "Vector spaces"],
+          "evidence_level": "ACTIVE_DEVELOPMENT",
+          "domain": "COMPUTER_SCIENCE",
+          "assumptions": ["Convergent evolution", "Universal grammar"],
+          "limitations": ["Unproven", "Model-dependent"]
+        },
+        "vector_signature": {
+          "mean_activation": 0.42,
+          "std_activation": 0.38,
+          "sparsity": 0.98,
+          "top_dimensions": [39, 63, 87, 99, 99],
+          "cosine_similarity_ref": [0.67, 0.62, 0.59],
+          "layer_range": [10, 11],
+          "position_pattern": "ideal"
+        },
+        "provenance": "This project",
+        "confidence": 0.78,
+        "dependencies": ["UNIFIED_LOGIC_LAYER", "PHYLOGENETIC_TREE"],
+        "related_symbols": [],
+        "tags": ["ideal", "phylogenetic", "vector_map", "universal"],
+        "version_history": [
+          {
+            "version": "v1.0",
+            "changes": "Initial PVM concept",
+            "author": "Neuralese project",
+            "timestamp": "2024-01-01T00:00:00Z"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "LOGIC",
+      "target": "SET_THEORY",
+      "relation_type": "IS_A",
+      "confidence": 1.0,
+      "evidence": "Set theory formalized in first-order logic",
+      "provenance": "Mathematical foundations",
+      "bidirectional": false
+    },
+    {
+      "source": "LOGIC",
+      "target": "MATHEMATICS",
+      "relation_type": "IS_A",
+      "confidence": 1.0,
+      "evidence": "Mathematics formalized in logic",
+      "provenance": "Foundations of mathematics",
+      "bidirectional": false
+    },
+    {
+      "source": "MATHEMATICS",
+      "target": "PHYSICS",
+      "relation_type": "IS_A",
+      "confidence": 1.0,
+      "evidence": "Physics uses mathematical language",
+      "provenance": "Philosophy of physics",
+      "bidirectional": false
+    },
+    {
+      "source": "PHYSICS",
+      "target": "CLASSICAL_MECHANICS",
+      "relation_type": "IS_A",
+      "confidence": 1.0,
+      "evidence": "Classical mechanics is a branch of physics",
+      "provenance": "Physics taxonomy",
+      "bidirectional": false
+    },
+    {
+      "source": "CLASSICAL_MECHANICS",
+      "target": "NEWTONIAN_GRAVITY",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Newtonian gravity is part of classical mechanics",
+      "provenance": "Newton's Principia",
+      "bidirectional": false
+    },
+    {
+      "source": "NEWTONIAN_GRAVITY",
+      "target": "ORBITAL_MECHANICS",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Orbital mechanics derives from Newtonian gravity",
+      "provenance": "Celestial mechanics",
+      "bidirectional": false
+    },
+    {
+      "source": "PHYSICS",
+      "target": "ELECTROMAGNETISM",
+      "relation_type": "IS_A",
+      "confidence": 1.0,
+      "evidence": "Electromagnetism is a fundamental force",
+      "provenance": "Physics taxonomy",
+      "bidirectional": false
+    },
+    {
+      "source": "ELECTROMAGNETISM",
+      "target": "MAXWELL_EQUATIONS",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Maxwell's equations describe electromagnetism",
+      "provenance": "Maxwell 1865",
+      "bidirectional": false
+    },
+    {
+      "source": "MAXWELL_EQUATIONS",
+      "target": "ELECTROSTATICS",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Electrostatics is a special case",
+      "provenance": "Maxwell's equations",
+      "bidirectional": false
+    },
+    {
+      "source": "MAXWELL_EQUATIONS",
+      "target": "MAGNETOSTATICS",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Magnetostatics is a special case",
+      "provenance": "Maxwell's equations",
+      "bidirectional": false
+    },
+    {
+      "source": "MAXWELL_EQUATIONS",
+      "target": "ELECTRODYNAMICS",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Electrodynamics is time-varying case",
+      "provenance": "Maxwell's equations",
+      "bidirectional": false
+    },
+    {
+      "source": "ELECTRODYNAMICS",
+      "target": "RELATIVISTIC_EM",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Relativistic formulation of EM",
+      "provenance": "Special relativity + EM",
+      "bidirectional": false
+    },
+    {
+      "source": "PHYSICS",
+      "target": "QUANTUM_MECHANICS",
+      "relation_type": "IS_A",
+      "confidence": 1.0,
+      "evidence": "QM is a fundamental theory of physics",
+      "provenance": "Physics taxonomy",
+      "bidirectional": false
+    },
+    {
+      "source": "QUANTUM_MECHANICS",
+      "target": "WAVE_FUNCTION",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Wave function is central to QM",
+      "provenance": "QM postulates",
+      "bidirectional": false
+    },
+    {
+      "source": "QUANTUM_MECHANICS",
+      "target": "SCHRODINGER_EQUATION",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "SE is the dynamical equation of QM",
+      "provenance": "Schrödinger 1926",
+      "bidirectional": false
+    },
+    {
+      "source": "QUANTUM_MECHANICS",
+      "target": "QUANTUM_ENTANGLEMENT",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Entanglement is a QM phenomenon",
+      "provenance": "EPR 1935, Bell 1964",
+      "bidirectional": false
+    },
+    {
+      "source": "QUANTUM_MECHANICS",
+      "target": "BELL_INEQUALITIES",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Bell's theorem tests entanglement",
+      "provenance": "Bell 1964",
+      "bidirectional": false
+    },
+    {
+      "source": "QUANTUM_MECHANICS",
+      "target": "QUANTUM_FIELD_THEORY",
+      "relation_type": "EVOLVES_INTO",
+      "confidence": 1.0,
+      "evidence": "QFT extends QM to fields",
+      "provenance": "Weinberg, Peskin & Schroeder",
+      "bidirectional": false
+    },
+    {
+      "source": "QUANTUM_FIELD_THEORY",
+      "target": "STANDARD_MODEL",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "SM is a QFT",
+      "provenance": "Particle physics",
+      "bidirectional": false
+    },
+    {
+      "source": "PHYSICS",
+      "target": "RELATIVITY",
+      "relation_type": "IS_A",
+      "confidence": 1.0,
+      "evidence": "Relativity is a pillar of modern physics",
+      "provenance": "Physics taxonomy",
+      "bidirectional": false
+    },
+    {
+      "source": "RELATIVITY",
+      "target": "SPECIAL_RELATIVITY",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "SR is a component of relativity",
+      "provenance": "Einstein 1905",
+      "bidirectional": false
+    },
+    {
+      "source": "SPECIAL_RELATIVITY",
+      "target": "LORENTZ_TRANSFORMATIONS",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Lorentz transforms are the math of SR",
+      "provenance": "Einstein 1905",
+      "bidirectional": false
+    },
+    {
+      "source": "RELATIVITY",
+      "target": "GENERAL_RELATIVITY",
+      "relation_type": "EVOLVES_INTO",
+      "confidence": 1.0,
+      "evidence": "GR extends SR to gravity",
+      "provenance": "Einstein 1915",
+      "bidirectional": false
+    },
+    {
+      "source": "GENERAL_RELATIVITY",
+      "target": "SPACETIME_CURVATURE",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "GR describes gravity as curvature",
+      "provenance": "Einstein 1915",
+      "bidirectional": false
+    },
+    {
+      "source": "GENERAL_RELATIVITY",
+      "target": "METRIC_TENSOR",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Metric tensor is the fundamental field",
+      "provenance": "GR formalism",
+      "bidirectional": false
+    },
+    {
+      "source": "GENERAL_RELATIVITY",
+      "target": "STRESS_ENERGY_TENSOR",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Source of curvature",
+      "provenance": "Einstein field equations",
+      "bidirectional": false
+    },
+    {
+      "source": "GENERAL_RELATIVITY",
+      "target": "EINSTEIN_FIELD_EQUATIONS",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "EFE are the core equations",
+      "provenance": "Einstein 1915",
+      "bidirectional": false
+    },
+    {
+      "source": "GENERAL_RELATIVITY",
+      "target": "BLACK_HOLES",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "BH are solutions to EFE",
+      "provenance": "Schwarzschild 1916, Kerr 1963",
+      "bidirectional": false
+    },
+    {
+      "source": "BLACK_HOLES",
+      "target": "EVENT_HORIZON",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "EH is defining feature of BH",
+      "provenance": "BH physics",
+      "bidirectional": false
+    },
+    {
+      "source": "BLACK_HOLES",
+      "target": "SINGULARITY",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Singularity theorems",
+      "provenance": "Penrose 1965",
+      "bidirectional": false
+    },
+    {
+      "source": "QUANTUM_MECHANICS",
+      "target": "QUANTUM_ENTANGLEMENT",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Entanglement is a QM phenomenon",
+      "provenance": "EPR 1935, Bell 1964",
+      "bidirectional": false
+    },
+    {
+      "source": "QUANTUM_ENTANGLEMENT",
+      "target": "BELL_INEQUALITIES",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Bell's theorem tests entanglement",
+      "provenance": "Bell 1964",
+      "bidirectional": false
+    },
+    {
+      "source": "QUANTUM_MECHANICS",
+      "target": "QUANTUM_FIELD_THEORY",
+      "relation_type": "EVOLVES_INTO",
+      "confidence": 1.0,
+      "evidence": "QFT extends QM to fields",
+      "provenance": "Weinberg, Peskin & Schroeder",
+      "bidirectional": false
+    },
+    {
+      "source": "QUANTUM_FIELD_THEORY",
+      "target": "STANDARD_MODEL",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "SM is a QFT",
+      "provenance": "Particle physics",
+      "bidirectional": false
+    },
+    {
+      "source": "NEURAL_NETWORKS",
+      "target": "ATTENTION_MECHANISM",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Attention is a component of modern NNs",
+      "provenance": "Bahdanau 2014, Vaswani 2017",
+      "bidirectional": false
+    },
+    {
+      "source": "ATTENTION_MECHANISM",
+      "target": "TRANSFORMERS",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Transformers use attention",
+      "provenance": "Vaswani 2017",
+      "bidirectional": false
+    },
+    {
+      "source": "TRANSFORMERS",
+      "target": "NEURALESE",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Neuralese emerges in transformers",
+      "provenance": "Andreas 2017, Anthropic interpretability",
+      "bidirectional": false
+    },
+    {
+      "source": "NEURALESE",
+      "target": "UNIFIED_LOGIC_LAYER",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "ULL is proposed layer above neuralese",
+      "provenance": "This project",
+      "bidirectional": false
+    },
+    {
+      "source": "NEURALESE",
+      "target": "UNIFIED_LOGIC_LAYER",
+      "relation_type": "EVOLVES_INTO",
+      "confidence": 0.85,
+      "evidence": "ULL proposed as evolution of neuralese",
+      "provenance": "This project",
+      "bidirectional": false
+    },
+    {
+      "source": "UNIFIED_LOGIC_LAYER",
+      "target": "SYMBOL",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Symbols are ULL primitives",
+      "provenance": "This project",
+      "bidirectional": false
+    },
+    {
+      "source": "UNIFIED_LOGIC_LAYER",
+      "target": "METADATA",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Metadata is a ULL layer",
+      "provenance": "This project",
+      "bidirectional": false
+    },
+    {
+      "source": "UNIFIED_LOGIC_LAYER",
+      "target": "RELATION",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Relations are ULL primitives",
+      "provenance": "This project",
+      "bidirectional": false
+    },
+    {
+      "source": "UNIFIED_LOGIC_LAYER",
+      "target": "PHYLOGENETIC_TREE",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "Phylogenetic tree is a ULL structure",
+      "provenance": "This project",
+      "bidirectional": false
+    },
+    {
+      "source": "UNIFIED_LOGIC_LAYER",
+      "target": "PHYLOGENETIC_VECTOR_MAP",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "PVM is the ideal neuralese map",
+      "provenance": "This project",
+      "bidirectional": false
+    },
+    {
+      "source": "PHYLOGENETIC_TREE",
+      "target": "PHYLOGENETIC_VECTOR_MAP",
+      "relation_type": "HAS_COMPONENT",
+      "confidence": 1.0,
+      "evidence": "PVM builds on the tree",
+      "provenance": "This project",
+      "bidirectional": false
+    }
+  ],
+  "roots": ["LOGIC"]
+}

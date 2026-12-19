@@ -1,61 +1,85 @@
-using System.Collections;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Cysharp.Threading.Tasks;
 
 /// <summary>
 /// Main controller for the ULL Phylogenetic Tree Visualization application
+/// Uses modern Unity 6 patterns with async/await and UniTask
 /// </summary>
 public class ULLVisualizationManager : MonoBehaviour
 {
     [Header("Core Components")]
-    public PhylogeneticTreeLoader treeLoader;
-    public CameraController cameraController;
-    public NodeInfoPanel nodeInfoPanel;
+    [SerializeField] private PhylogeneticDataLoader treeLoader;
+    [SerializeField] private CameraController cameraController;
+    [SerializeField] private NodeInfoPanel nodeInfoPanel;
     
     [Header("UI References")]
-    public GameObject loadingScreen;
-    public Slider loadingProgressBar;
-    public TextMeshProUGUI loadingStatusText;
-    public GameObject mainMenuPanel;
-    public GameObject settingsPanel;
+    [SerializeField] private GameObject loadingScreen;
+    [SerializeField] private Slider loadingProgressBar;
+    [SerializeField] private TextMeshProUGUI loadingStatusText;
+    [SerializeField] private GameObject mainMenuPanel;
+    [SerializeField] private GameObject settingsPanel;
     
     [Header("Search UI")]
-    public TMP_InputField searchInputField;
-    public Button searchButton;
-    public Button clearSearchButton;
-    public Transform searchResultsContainer;
-    public GameObject searchResultItemPrefab;
+    [SerializeField] private TMP_InputField searchInputField;
+    [SerializeField] private Button searchButton;
+    [SerializeField] private Button clearSearchButton;
+    [SerializeField] private Transform searchResultsContainer;
+    [SerializeField] private GameObject searchResultItemPrefab;
     
     [Header("Settings")]
-    public Toggle showNodeLabelsToggle;
-    public Toggle showEdgesToggle;
-    public Toggle showNodeLabelsToggle;
-    public Slider nodeSizeSlider;
-    public Slider edgeWidthSlider;
-    public Dropdown colorSchemeDropdown;
+    [SerializeField] private Toggle showNodeLabelsToggle;
+    [SerializeField] private Toggle showEdgesToggle;
+    [SerializeField] private Toggle showNodeLabelsToggle;
+    [SerializeField] private Slider nodeSizeSlider;
+    [SerializeField] private Slider edgeWidthSlider;
+    [SerializeField] private TMP_Dropdown colorSchemeDropdown;
     
     [Header("Export/Import")]
-    public Button exportButton;
-    public Button importButton;
-    public Button reloadButton;
+    [SerializeField] private Button exportButton;
+    [SerializeField] private Button importButton;
+    [SerializeField] private Button reloadButton;
     
     [Header("Status")]
-    public TextMeshProUGUI statusText;
-    public TextMeshProUGUI nodeCountText;
-    public TextMeshProUGUI edgeCountText;
-    public TextMeshProUGUI selectedNodeText;
+    [SerializeField] private TextMeshProUGUI statusText;
+    [SerializeField] private TextMeshProUGUI nodeCountText;
+    [SerializeField] private TextMeshProUGUI edgeCountText;
+    [SerializeField] private TextMeshProUGUI selectedNodeText;
     
-    private PhylogeneticTreeLoader treeLoader;
+    private PhylogeneticDataLoader treeLoader;
     private CameraController cameraController;
     private NodeInfoPanel nodeInfoPanel;
     
+    public static ULLVisualizationManager Instance { get; private set; }
+    
     void Awake()
     {
-        // Get component references
-        treeLoader = GetComponent<PhylogeneticTreeLoader>();
-        if (treeLoader == null) treeLoader = FindObjectOfType<PhylogeneticTreeLoader>();
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+    
+    async void Start()
+    {
+        InitializeComponents();
+        await InitializeUIAsync();
+        await LoadTreeDataAsync();
+        SetupEventHandlers();
+    }
+    
+    private void InitializeComponents()
+    {
+        treeLoader = GetComponent<PhylogeneticDataLoader>();
+        if (treeLoader == null) treeLoader = FindObjectOfType<PhylogeneticDataLoader>();
         
         cameraController = GetComponent<CameraController>();
         if (cameraController == null) cameraController = FindObjectOfType<CameraController>();
@@ -63,14 +87,7 @@ public class ULLVisualizationManager : MonoBehaviour
         nodeInfoPanel = FindObjectOfType<NodeInfoPanel>();
     }
     
-    void Start()
-    {
-        InitializeUI();
-        LoadTreeData();
-        SetupEventHandlers();
-    }
-    
-    void InitializeUI()
+    async UniTask InitializeUIAsync()
     {
         // Setup loading screen
         if (loadingScreen != null)
@@ -93,7 +110,7 @@ public class ULLVisualizationManager : MonoBehaviour
             searchInputField.onValueChanged.AddListener(OnSearchTextChanged);
         
         if (reloadButton != null)
-            reloadButton.onClick.AddListener(ReloadTree);
+            reloadButton.onClick.AddListener(ReloadTreeAsync);
         
         if (exportButton != null)
             exportButton.onClick.AddListener(ExportTreeData);
@@ -102,7 +119,7 @@ public class ULLVisualizationManager : MonoBehaviour
             importButton.onClick.AddListener(ImportTreeData);
         
         if (reloadButton != null)
-            reloadButton.onClick.AddListener(ReloadTree);
+            reloadButton.onClick.AddListener(ReloadTreeAsync);
         
         // Settings toggles
         if (showNodeLabelsToggle != null)
@@ -130,22 +147,187 @@ public class ULLVisualizationManager : MonoBehaviour
         UpdateStatusText("Ready");
     }
     
-    void SetupEventHandlers()
+    async UniTask InitializeUIAsync()
     {
-        // Subscribe to tree loader events
-        if (treeLoader != null)
-        {
-            // treeLoader.OnNodeSelected += OnNodeSelected;
-            // treeLoader.OnTreeLoaded += OnTreeLoaded;
-        }
+        // Setup loading screen
+        if (loadingScreen != null)
+            loadingScreen.SetActive(true);
+        
+        if (loadingProgressBar != null)
+            loadingProgressBar.value = 0f;
+        
+        if (loadingStatusText != null)
+            loadingStatusText.text = "Initializing...";
+        
+        // Setup UI event handlers
+        if (searchButton != null)
+            searchButton.onClick.AddListener(OnSearchClicked);
+        
+        if (clearSearchButton != null)
+            clearSearchButton.onClick.AddListener(ClearSearch);
+        
+        if (searchInputField != null)
+            searchInputField.onValueChanged.AddListener(OnSearchTextChanged);
+        
+        if (reloadButton != null)
+            reloadButton.onClick.AddListener(ReloadTreeAsync);
+        
+        if (exportButton != null)
+            exportButton.onClick.AddListener(ExportTreeData);
+        
+        if (importButton != null)
+            importButton.onClick.AddListener(ImportTreeData);
+        
+        if (reloadButton != null)
+            reloadButton.onClick.AddListener(ReloadTreeAsync);
+        
+        // Settings toggles
+        if (showNodeLabelsToggle != null)
+            showNodeLabelsToggle.onValueChanged.AddListener(OnShowNodeLabelsChanged);
+        
+        if (showEdgesToggle != null)
+            showEdgesToggle.onValueChanged.AddListener(OnShowEdgesChanged);
+        
+        if (showNodeLabelsToggle != null)
+            showNodeLabelsToggle.onValueChanged.AddListener(OnShowNodeLabelsChanged);
+        
+        if (nodeSizeSlider != null)
+            nodeSizeSlider.onValueChanged.AddListener(OnNodeSizeChanged);
+        
+        if (edgeWidthSlider != null)
+            edgeWidthSlider.onValueChanged.AddListener(OnEdgeWidthChanged);
+        
+        if (colorSchemeDropdown != null)
+            colorSchemeDropdown.onValueChanged.AddListener(OnColorSchemeChanged);
+        
+        // Hide settings panel initially
+        if (settingsPanel != null)
+            settingsPanel.SetActive(false);
+        
+        UpdateStatusText("Ready");
     }
     
-    void LoadTreeData()
+    async UniTask InitializeUIAsync()
     {
-        StartCoroutine(LoadTreeDataCoroutine());
+        // Setup loading screen
+        if (loadingScreen != null)
+            loadingScreen.SetActive(true);
+        
+        if (loadingProgressBar != null)
+            loadingProgressBar.value = 0f;
+        
+        if (loadingStatusText != null)
+            loadingStatusText.text = "Initializing...";
+        
+        // Setup UI event handlers
+        if (searchButton != null)
+            searchButton.onClick.AddListener(OnSearchClicked);
+        
+        if (clearSearchButton != null)
+            clearSearchButton.onClick.AddListener(ClearSearch);
+        
+        if (searchInputField != null)
+            searchInputField.onValueChanged.AddListener(OnSearchTextChanged);
+        
+        if (reloadButton != null)
+            reloadButton.onClick.AddListener(ReloadTreeAsync);
+        
+        if (exportButton != null)
+            exportButton.onClick.AddListener(ExportTreeData);
+        
+        if (importButton != null)
+            importButton.onClick.AddListener(ImportTreeData);
+        
+        if (reloadButton != null)
+            reloadButton.onClick.AddListener(ReloadTreeAsync);
+        
+        // Settings toggles
+        if (showNodeLabelsToggle != null)
+            showNodeLabelsToggle.onValueChanged.AddListener(OnShowNodeLabelsChanged);
+        
+        if (showEdgesToggle != null)
+            showEdgesToggle.onValueChanged.AddListener(OnShowEdgesChanged);
+        
+        if (showNodeLabelsToggle != null)
+            showNodeLabelsToggle.onValueChanged.AddListener(OnShowNodeLabelsChanged);
+        
+        if (nodeSizeSlider != null)
+            nodeSizeSlider.onValueChanged.AddListener(OnNodeSizeChanged);
+        
+        if (edgeWidthSlider != null)
+            edgeWidthSlider.onValueChanged.AddListener(OnEdgeWidthChanged);
+        
+        if (colorSchemeDropdown != null)
+            colorSchemeDropdown.onValueChanged.AddListener(OnColorSchemeChanged);
+        
+        // Hide settings panel initially
+        if (settingsPanel != null)
+            settingsPanel.SetActive(false);
+        
+        UpdateStatusText("Ready");
     }
     
-    IEnumerator LoadTreeDataCoroutine()
+    async UniTask InitializeUIAsync()
+    {
+        // Setup loading screen
+        if (loadingScreen != null)
+            loadingScreen.SetActive(true);
+        
+        if (loadingProgressBar != null)
+            loadingProgressBar.value = 0f;
+        
+        if (loadingStatusText != null)
+            loadingStatusText.text = "Initializing...";
+        
+        // Setup UI event handlers
+        if (searchButton != null)
+            searchButton.onClick.AddListener(OnSearchClicked);
+        
+        if (clearSearchButton != null)
+            clearSearchButton.onClick.AddListener(ClearSearch);
+        
+        if (searchInputField != null)
+            searchInputField.onValueChanged.AddListener(OnSearchTextChanged);
+        
+        if (reloadButton != null)
+            reloadButton.onClick.AddListener(ReloadTreeAsync);
+        
+        if (exportButton != null)
+            exportButton.onClick.AddListener(ExportTreeData);
+        
+        if (importButton != null)
+            importButton.onClick.AddListener(ImportTreeData);
+        
+        if (reloadButton != null)
+            reloadButton.onClick.AddListener(ReloadTreeAsync);
+        
+        // Settings toggles
+        if (showNodeLabelsToggle != null)
+            showNodeLabelsToggle.onValueChanged.AddListener(OnShowNodeLabelsChanged);
+        
+        if (showEdgesToggle != null)
+            showEdgesToggle.onValueChanged.AddListener(OnShowEdgesChanged);
+        
+        if (showNodeLabelsToggle != null)
+            showNodeLabelsToggle.onValueChanged.AddListener(OnShowNodeLabelsChanged);
+        
+        if (nodeSizeSlider != null)
+            nodeSizeSlider.onValueChanged.AddListener(OnNodeSizeChanged);
+        
+        if (edgeWidthSlider != null)
+            edgeWidthSlider.onValueChanged.AddListener(OnEdgeWidthChanged);
+        
+        if (colorSchemeDropdown != null)
+            colorSchemeDropdown.onValueChanged.AddListener(OnColorSchemeChanged);
+        
+        // Hide settings panel initially
+        if (settingsPanel != null)
+            settingsPanel.SetActive(false);
+        
+        UpdateStatusText("Ready");
+    }
+    
+    async UniTask LoadTreeDataAsync()
     {
         if (loadingScreen != null)
             loadingScreen.SetActive(true);
@@ -163,12 +345,12 @@ public class ULLVisualizationManager : MonoBehaviour
                 loadingProgressBar.value = i / 100f;
             if (loadingStatusText != null)
                 loadingStatusText.text = $"Loading tree data... {i}%";
-            yield return null;
+            await UniTask.Yield();
         }
         
         // The tree loader will load data in its Start method
         // We just need to wait for it to complete
-        yield return new WaitUntil(() => treeLoader != null && treeLoader.IsDataLoaded());
+        await UniTask.WaitUntil(() => treeLoader != null && treeLoader.IsDataLoaded);
         
         if (loadingProgressBar != null)
             loadingProgressBar.value = 1f;
@@ -176,7 +358,7 @@ public class ULLVisualizationManager : MonoBehaviour
         if (loadingStatusText != null)
             loadingStatusText.text = "Tree loaded successfully!";
         
-        yield return new WaitForSeconds(0.5f);
+        await UniTask.Delay(500);
         
         if (loadingScreen != null)
             loadingScreen.SetActive(false);
@@ -193,24 +375,10 @@ public class ULLVisualizationManager : MonoBehaviour
     
     void UpdateSelectedNodeText()
     {
-        if (selectedNodeText != null && PhylogeneticTreeLoader.Instance != null)
+        if (selectedNodeText != null && PhylogeneticDataLoader.Instance != null)
         {
             // This would need a static instance or singleton pattern
             // For now, just update from the tree loader if available
-        }
-    }
-    
-    void UpdateStatsUI()
-    {
-        // Update stats text
-        if (nodeCountText != null && PhylogeneticTreeLoader.Instance != null)
-        {
-            // nodeCountText.text = $"Nodes: {PhylogeneticTreeLoader.Instance.GetNodeCount()}";
-        }
-        
-        if (edgeCountText != null && PhylogeneticTreeLoader.Instance != null)
-        {
-            // edgeCountText.text = $"Edges: {PhylogeneticTreeLoader.Instance.GetEdgeCount()}";
         }
     }
     
@@ -235,9 +403,9 @@ public class ULLVisualizationManager : MonoBehaviour
         if (string.IsNullOrEmpty(query)) return;
         
         // Search in tree loader
-        if (PhylogeneticTreeLoader.Instance != null)
+        if (PhylogeneticDataLoader.Instance != null)
         {
-            // PhylogeneticTreeLoader.Instance.SearchNodes(query);
+            // PhylogeneticDataLoader.Instance.SearchNodes(query);
         }
     }
     
@@ -252,25 +420,20 @@ public class ULLVisualizationManager : MonoBehaviour
             searchInputField.text = "";
         
         // Clear search highlights
-        // PhylogeneticTreeLoader.Instance?.ClearSearchHighlights();
+        // PhylogeneticDataLoader.Instance?.ClearSearchHighlights();
     }
     
-    public void ReloadTree()
-    {
-        StartCoroutine(ReloadTreeCoroutine());
-    }
-    
-    IEnumerator ReloadTreeCoroutine()
+    public async UniTaskVoid ReloadTreeAsync()
     {
         if (loadingScreen != null)
             loadingScreen.SetActive(true);
         
-        yield return new WaitForSeconds(0.5f);
+        await UniTask.Delay(500);
         
         // Reload tree data
-        // PhylogeneticTreeLoader.Instance?.ReloadTree();
+        // PhylogeneticDataLoader.Instance?.LoadTreeDataAsync();
         
-        yield return new WaitForSeconds(0.5f);
+        await UniTask.Delay(500);
         
         UpdateStatsUI();
         UpdateStatusText("Tree reloaded");
@@ -281,7 +444,7 @@ public class ULLVisualizationManager : MonoBehaviour
     
     public void ExportTreeData()
     {
-        // PhylogeneticTreeLoader.Instance?.ExportTreeData("phylogenetic_tree_export.json");
+        // PhylogeneticDataLoader.Instance?.ExportTreeData("phylogenetic_tree_export.json");
         UpdateStatusText("Tree data exported");
     }
     
@@ -291,42 +454,42 @@ public class ULLVisualizationManager : MonoBehaviour
         // string path = EditorUtility.OpenFilePanel("Import Tree Data", "", "json");
         // if (!string.IsNullOrEmpty(path))
         // {
-        //     PhylogeneticTreeLoader.Instance?.ImportTreeData(path);
+        //     PhylogeneticDataLoader.Instance?.ImportTreeData(path);
         // }
     }
     
     public void OnShowNodeLabelsChanged(bool value)
     {
         // Toggle node labels visibility
-        // PhylogeneticTreeLoader.Instance?.SetNodeLabelsVisible(value);
+        // PhylogeneticDataLoader.Instance?.SetNodeLabelsVisible(value);
     }
     
     public void OnShowEdgesChanged(bool value)
     {
         // Toggle edges visibility
-        // PhylogeneticTreeLoader.Instance?.SetEdgesVisible(value);
+        // PhylogeneticDataLoader.Instance?.SetEdgesVisible(value);
     }
     
     public void OnShowNodeLabelsChanged(bool value)
     {
         // Toggle node labels
-        // PhylogeneticTreeLoader.Instance?.SetNodeLabelsVisible(value);
+        // PhylogeneticDataLoader.Instance?.SetNodeLabelsVisible(value);
     }
     
     public void OnNodeSizeChanged(float value)
     {
-        // PhylogeneticTreeLoader.Instance?.SetNodeScale(value);
+        // PhylogeneticDataLoader.Instance?.SetNodeScale(value);
     }
     
     public void OnEdgeWidthChanged(float value)
     {
-        // PhylogeneticTreeLoader.Instance?.SetEdgeWidth(value);
+        // PhylogeneticDataLoader.Instance?.SetEdgeWidth(value);
     }
     
     public void OnColorSchemeChanged(int index)
     {
         // Apply color scheme
-        // PhylogeneticTreeLoader.Instance?.SetColorScheme(index);
+        // PhylogeneticDataLoader.Instance?.SetColorScheme(index);
     }
     
     public void UpdateStatusText(string message)
@@ -351,11 +514,11 @@ public class ULLVisualizationManager : MonoBehaviour
     
     public void QuitApplication()
     {
-        #if UNITY_EDITOR
+#if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
-        #else
+#else
         Application.Quit();
-        #endif
+#endif
     }
     
     // Static instance for easy access
