@@ -13,7 +13,7 @@ import os
 import json
 import asyncio
 import aiohttp
-from typing import Dict, List, Any, Optional
+from typing import Dict, List, Optional
 from dataclasses import dataclass, asdict
 from datetime import datetime
 
