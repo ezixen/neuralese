@@ -160,14 +160,15 @@ class Metadata:
 
     def add_version_entry(self, version: str, changes: str, author: str) -> None:
         """Add an entry to version history."""
-        from datetime import datetime
+        from datetime import datetime, timezone
+        now = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
         self.version_history.append({
             "version": version,
             "changes": changes,
             "author": author,
-            "timestamp": datetime.utcnow().isoformat() + "Z",
+            "timestamp": now,
         })
-        self.updated_at = datetime.utcnow().isoformat() + "Z"
+        self.updated_at = now
 
 
 # Example metadata for GRAVITY symbol

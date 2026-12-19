@@ -73,8 +73,12 @@ class SparseAutoencoder(nn.Module):
         return {"total": total, "mse": mse, "l1": l1}
 
     def get_feature_directions(self) -> torch.Tensor:
-        """Return the decoder weight columns — each is a feature direction in activation space."""
-        return self.decoder.weight.data  # (hidden_dim, input_dim)
+        """Return the decoder weight columns — each is a feature direction in activation space.
+
+        Returns:
+            Tensor of shape (hidden_dim, input_dim) where each row is a feature direction.
+        """
+        return self.decoder.weight.data.T.contiguous()  # (hidden_dim, input_dim)
 
 
 class SAETrainer:
@@ -134,9 +138,13 @@ class SAETrainer:
 
     def load(self, path: str) -> None:
         """Load SAE checkpoint."""
-        checkpoint = torch.load(path, map_location=self.device)
+        checkpoint = torch.load(path, map_location=self.device, weights_only=True)
         self.sae.load_state_dict(checkpoint["state_dict"])
         self.step = checkpoint.get("step", 0)
+        # Support both flat and nested "config" checkpoint schemas
+        config = checkpoint.get("config", checkpoint)
+        # No-op: config values already on the SAE instance; kept for backward compat
+        _ = config
 
 
 def quick_sae_demo(input_dim: int = 896, hidden_dim: int = 4096, device: str = "cpu") -> None:

@@ -43,22 +43,48 @@ class SymbolVersion:
         return base
 
     def __lt__(self, other: "SymbolVersion") -> bool:
-        return (self.major, self.minor, self.patch) < (other.major, other.minor, other.patch)
+        if not isinstance(other, SymbolVersion):
+            return NotImplemented
+        self_key = (self.major, self.minor, self.patch)
+        other_key = (other.major, other.minor, other.patch)
+        if self_key != other_key:
+            return self_key < other_key
+        # Same major.minor.patch: pre-release < release (no label)
+        if self.label is None and other.label is None:
+            return False
+        if self.label is None:
+            return False  # release is greater than pre-release
+        if other.label is None:
+            return True   # pre-release is less than release
+        return self.label < other.label
 
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, SymbolVersion):
             return NotImplemented
-        return (self.major, self.minor, self.patch) == (other.major, other.minor, other.patch)
+        return (
+            self.major, self.minor, self.patch, self.label
+        ) == (
+            other.major, other.minor, other.patch, other.label
+        )
 
     @classmethod
     def parse(cls, version_str: str) -> "SymbolVersion":
-        """Parse version string like 'v1.2.3' or 'v1.2.3-beta'."""
+        """Parse version string like 'v1.2.3' or 'v1.2.3-beta'.
+
+        Raises ValueError with a clear message on non-numeric parts.
+        """
         version_str = version_str.lstrip("vV")
         if "-" in version_str:
             version_part, label = version_str.split("-", 1)
         else:
             version_part, label = version_str, None
-        parts = list(map(int, version_part.split(".")))
+        parts_raw = version_part.split(".")
+        if len(parts_raw) > 3:
+            raise ValueError(f"Too many version components in '{version_str}'")
+        try:
+            parts = [int(p) for p in parts_raw]
+        except ValueError as exc:
+            raise ValueError(f"Non-numeric version part in '{version_str}': {exc}") from exc
         while len(parts) < 3:
             parts.append(0)
         return cls(parts[0], parts[1], parts[2], label)
@@ -86,6 +112,8 @@ class Symbol:
     confidence: float = 1.0    # Mapping confidence (0-1)
     provenance: str = ""       # Which model/data produced this mapping
     tags: list[str] = field(default_factory=list)         # Searchable tags
+    tree_path: str = ""        # Phylogenetic tree path, e.g. "LOGIC/PHYSICS/GRAVITY"
+    depth: int = 0             # Depth in phylogenetic tree
 
     def __post_init__(self):
         if isinstance(self.version, str):
@@ -125,6 +153,8 @@ class Symbol:
             "confidence": self.confidence,
             "provenance": self.provenance,
             "tags": self.tags,
+            "tree_path": self.tree_path,
+            "depth": self.depth,
         }
 
     @classmethod
@@ -141,6 +171,8 @@ class Symbol:
             confidence=data.get("confidence", 1.0),
             provenance=data.get("provenance", ""),
             tags=data.get("tags", []),
+            tree_path=data.get("tree_path", ""),
+            depth=data.get("depth", 0),
         )
 
 

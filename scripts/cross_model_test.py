@@ -15,7 +15,6 @@ import os
 import sys
 import time
 from dataclasses import dataclass, field
-from typing import Optional
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -201,13 +200,13 @@ def main():
         confidence=0.94,
     )
     
-    print(f"  [OK] Symbol exchange completed")
+    print("  [OK] Symbol exchange completed")
     print(f"  Model A latency: {result['latency_a_ms']:.0f}ms, tokens: {result['tokens_a']}")
     print(f"  Model B latency: {result['latency_b_ms']:.0f}ms, tokens: {result['tokens_b']}")
     
     # Test QUANTUM_GRAVITY disagreement resolution
-    print(f"\n[DISAGREEMENT] Testing QUANTUM_GRAVITY resolution...")
-    disagreement = tester.test_disagreement_resolution(
+    print("\n[DISAGREEMENT] Testing QUANTUM_GRAVITY resolution...")
+    tester.test_disagreement_resolution(
         model_a=args.model_a,
         model_b=args.model_b,
         symbol_id="QUANTUM_GRAVITY",
@@ -221,7 +220,7 @@ def main():
         confidence=0.15,
     )
     
-    print(f"  [OK] Disagreement resolution test completed")
+    print("  [OK] Disagreement resolution test completed")
     
     # Save results
     tester.save_results(args.output)

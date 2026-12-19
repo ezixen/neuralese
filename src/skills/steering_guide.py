@@ -9,10 +9,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Optional
-import torch
+from pathlib import Path
 import sys
+import torch
 
-sys.path.insert(0, r"D:\dev\neuralese")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from src.ull.symbol import Symbol
 
@@ -92,8 +93,30 @@ class SteeringGuide:
         target_confidence: float = 0.9,
     ) -> SteeringIntervention:
         """Create intervention using symbol ID (looks up symbol from registered symbols)."""
-        # This would need a symbol registry - for now require Symbol object
-        raise NotImplementedError("Use create_intervention with Symbol object")
+        # Look up symbol from symbol_directions keys or require Symbol object
+        # For now, create a minimal Symbol from the ID if we have a direction
+        if symbol_id not in self.symbol_directions:
+            raise ValueError(
+                f"No direction vector or symbol registered for {symbol_id}. "
+                "Call set_symbol_direction first or use create_intervention with Symbol object."
+            )
+        from src.ull.symbol import Symbol, SymbolVersion, SymbolCategory
+        symbol = Symbol(
+            id=symbol_id,
+            name=symbol_id,
+            version=SymbolVersion(1, 0, 0),
+            category=SymbolCategory.UNKNOWN,
+            description=f"Symbol {symbol_id}",
+        )
+        return self.create_intervention(
+            symbol=symbol,
+            direction=direction,
+            strength=strength,
+            layer_idx=layer_idx,
+            position=position,
+            description=description,
+            target_confidence=target_confidence,
+        )
 
     def apply_to_activations(
         self,
@@ -135,7 +158,8 @@ class SteeringGuide:
         interventions: Optional[list[SteeringIntervention]] = None,
     ) -> torch.Tensor:
         """Apply multiple interventions sequentially."""
-        interventions = interventions or self.interventions
+        if interventions is None:
+            interventions = self.interventions
         modified = activations.clone()
         for intervention in interventions:
             modified = self.apply_to_activations(modified, intervention)

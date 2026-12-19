@@ -8,9 +8,12 @@ Each node is a ULL symbol with metadata, versioned, and positioned by logical pr
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from collections import defaultdict
+from collections import defaultdict, deque
 from enum import Enum
 import json
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class NodeStatus(Enum):
@@ -134,47 +137,48 @@ class PhylogeneticTree:
         for node in self.nodes.values():
             for prereq in node.prerequisites:
                 if prereq not in all_ids:
-                    print(f"WARNING: Missing prerequisite {prereq} for {node.symbol_id}")
-        
+                    logger.warning("Missing prerequisite %s for %s", prereq, node.symbol_id)
+
         # Topological sort - only consider edges where both nodes exist
-        in_degree = defaultdict(int)
+        in_degree: dict[str, int] = defaultdict(int)
         for node in self.nodes.values():
             for prereq in node.prerequisites:
                 if prereq in self.nodes:  # Only count existing prerequisites
                     in_degree[node.symbol_id] += 1
-        
+
         # Initialize queue with nodes that have no prerequisites (or only missing ones)
-        queue = [nid for nid in self.nodes if in_degree[nid] == 0]
+        queue: deque[str] = deque([nid for nid in self.nodes if in_degree[nid] == 0])
         topo_order = []
-        
+
         while queue:
-            nid = queue.pop(0)
+            nid = queue.popleft()
             topo_order.append(nid)
             for child_id in self.nodes[nid].dependents:
                 if child_id in self.nodes and child_id in in_degree:
                     in_degree[child_id] -= 1
                     if in_degree[child_id] == 0:
                         queue.append(child_id)
-        
+
         if len(topo_order) != len(self.nodes):
             # Debug: find the cycle
             remaining = set(self.nodes.keys()) - set(topo_order)
-            print(f"DEBUG: Cycle detected! Remaining nodes: {remaining}")
+            logger.warning("Cycle detected! Remaining nodes: %s", remaining)
             for nid in remaining:
                 node = self.nodes[nid]
-                print(f"  {nid}: prereqs={node.prerequisites}, dependents={node.dependents}")
+                logger.warning("  %s: prereqs=%s, dependents=%s", nid, node.prerequisites, node.dependents)
             raise ValueError("Cycle detected in phylogenetic tree!")
-        
-        # Compute depths and paths
+
+        # Compute depths and paths using longest path from root
         for nid in topo_order:
             node = self.nodes[nid]
             if node.is_root():
                 node.depth = 0
                 node.tree_path = node.symbol_id
             else:
-                # Use first prerequisite for path (could be multiple)
-                parent_id = node.prerequisites[0]
-                if parent_id in self.nodes:
+                # Find the deepest existing parent for deterministic depth/path
+                existing_parents = [p for p in node.prerequisites if p in self.nodes]
+                if existing_parents:
+                    parent_id = max(existing_parents, key=lambda p: self.nodes[p].depth)
                     parent = self.nodes[parent_id]
                     node.depth = parent.depth + 1
                     node.tree_path = f"{parent.tree_path}/{node.symbol_id}"
@@ -199,7 +203,7 @@ class PhylogeneticTree:
                     issues.append(f"Missing prerequisite: {node.symbol_id} -> {prereq_id}")
         
         # Check for orphaned nodes (not connected to any root)
-        connected = set()
+        connected: set[str] = set()
         for root_id in self._roots:
             self._collect_connected(root_id, connected)
         
@@ -213,9 +217,12 @@ class PhylogeneticTree:
         """Collect all nodes reachable from nid."""
         if nid in connected:
             return
+        if nid not in self.nodes:
+            return
         connected.add(nid)
         for child_id in self.nodes[nid].dependents:
-            self._collect_connected(child_id, connected)
+            if child_id in self.nodes:
+                self._collect_connected(child_id, connected)
     
     def get_gaps(self, target_symbol_id: str) -> list[str]:
         """Find missing prerequisites for a target symbol."""
@@ -272,22 +279,33 @@ class PhylogeneticTree:
     
     def topological_order(self) -> list[str]:
         """Return nodes in topological order (prerequisites before dependents)."""
-        in_degree = defaultdict(int)
+        in_degree: dict[str, int] = defaultdict(int)
         for node in self.nodes.values():
             for prereq in node.prerequisites:
-                in_degree[node.symbol_id] += 1
-        
-        queue = [nid for nid in self.nodes if in_degree[nid] == 0]
+                if prereq in self.nodes:  # Only count existing prerequisites
+                    in_degree[node.symbol_id] += 1
+
+        # Validate missing prerequisites explicitly
+        missing_prereqs = []
+        for node in self.nodes.values():
+            for prereq in node.prerequisites:
+                if prereq not in self.nodes:
+                    missing_prereqs.append(f"{node.symbol_id} -> {prereq}")
+        if missing_prereqs:
+            logger.warning("Missing prerequisites: %s", ", ".join(missing_prereqs))
+
+        queue: deque[str] = deque([nid for nid in self.nodes if in_degree[nid] == 0])
         order = []
-        
+
         while queue:
-            nid = queue.pop(0)
+            nid = queue.popleft()
             order.append(nid)
             for child_id in self.nodes[nid].dependents:
-                in_degree[child_id] -= 1
-                if in_degree[child_id] == 0:
-                    queue.append(child_id)
-        
+                if child_id in self.nodes and child_id in in_degree:
+                    in_degree[child_id] -= 1
+                    if in_degree[child_id] == 0:
+                        queue.append(child_id)
+
         return order
     
     def to_dict(self) -> dict:
@@ -343,7 +361,9 @@ def build_core_phylogenetic_tree() -> PhylogeneticTree:
         "CALCULUS": ("Calculus", ["MATHEMATICS", "ANALYSIS"], "Rates of change and accumulation"),
         "LINEAR_ALGEBRA": ("Linear Algebra", ["MATHEMATICS", "SET_THEORY"], "Vector spaces and linear maps"),
         "PROBABILITY_THEORY": ("Probability Theory", ["ANALYSIS", "SET_THEORY"], "Mathematical foundations of probability"),
-        
+        "STATISTICS": ("Statistics", ["PROBABILITY_THEORY", "MATHEMATICS"], "Data analysis and inference"),
+        "OPTIMIZATION": ("Optimization", ["CALCULUS", "LINEAR_ALGEBRA"], "Finding optimal solutions"),
+
         # Physics
         "PHYSICS": ("Physics", ["LOGIC", "MATHEMATICS"], "Study of matter, energy, and forces"),
         "CLASSICAL_MECHANICS": ("Classical Mechanics", ["PHYSICS", "CALCULUS"], "Motion of macroscopic objects"),
@@ -381,8 +401,6 @@ def build_core_phylogenetic_tree() -> PhylogeneticTree:
         "COMPUTER_SCIENCE": ("Computer Science", ["LOGIC", "MATHEMATICS", "INFORMATION_THEORY"], "Computation and information"),
         "ALGORITHMS": ("Algorithms", ["COMPUTER_SCIENCE", "COMPLEXITY_THEORY"], "Step-by-step procedures"),
         "DATA_STRUCTURES": ("Data Structures", ["ALGORITHMS", "COMPUTER_SCIENCE"], "Organizing data"),
-        "COMPLEXITY_THEORY": ("Complexity Theory", ["COMPUTABILITY"], "Resource-bounded computation"),
-        "COMPUTABILITY": ("Computability Theory", ["LOGIC", "PROOF_THEORY"], "What can be computed"),
         
         "TYPE_SYSTEMS": ("Type Systems", ["COMPUTER_SCIENCE", "TYPE_THEORY", "LOGIC"], "Static program verification"),
         "PROGRAMMING_LANGUAGES": ("Programming Languages", ["TYPE_SYSTEMS"], "Formal languages for computation"),
@@ -400,6 +418,7 @@ def build_core_phylogenetic_tree() -> PhylogeneticTree:
         "INTERPRETABILITY": ("Interpretability", ["MACHINE_LEARNING"], "Understanding model internals"),
         "REPRESENTATION_ENGINEERING": ("Representation Engineering", ["INTERPRETABILITY"], "Top-down transparency"),
         "STEERING": ("Activation Steering", ["REPRESENTATION_ENGINEERING"], "Control model behavior"),
+        "SAFETY": ("Safety", ["LOGIC", "COMPUTER_SCIENCE"], "AI safety, alignment, and control"),
         "ALIGNMENT": ("Alignment", ["MACHINE_LEARNING", "SAFETY"], "Model goals match human values"),
         
         # Neuralese-specific

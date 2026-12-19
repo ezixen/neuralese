@@ -9,10 +9,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Optional
-import torch
+from pathlib import Path
 import sys
+import torch
 
-sys.path.insert(0, r"D:\dev\neuralese")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from src.ull.relations import Relation, RelationType, RelationGraph
 
@@ -145,6 +146,12 @@ class AttentionAnalyzer:
 
     def _pattern_to_relation_type(self, pattern_type: str) -> RelationType:
         """Map pattern type to ULL relation type."""
+        # First, try to interpret the pattern type as a RelationType value directly
+        try:
+            return RelationType(pattern_type)
+        except ValueError:
+            pass
+        # Fallback to heuristic mapping
         mapping = {
             "induction": RelationType.ANALOGOUS_TO,
             "previous_token": RelationType.COMPOSED_OF,
@@ -168,7 +175,7 @@ class AttentionAnalyzer:
         for p in head_patterns:
             type_counts[p.pattern_type] = type_counts.get(p.pattern_type, 0) + 1
 
-        top_type = max(type_counts, key=type_counts.get)
+        top_type = max(type_counts, key=lambda k: type_counts[k])
         return (
             f"Layer {layer_idx}, Head {head_idx}: primarily {top_type} "
             f"({type_counts[top_type]} connections, {len(head_patterns)} total)"

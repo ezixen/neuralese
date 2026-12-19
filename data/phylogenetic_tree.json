@@ -13,7 +13,8 @@
         "MATHEMATICS",
         "PHYSICS",
         "COMPUTER_SCIENCE",
-        "TYPE_SYSTEMS"
+        "TYPE_SYSTEMS",
+        "SAFETY"
       ],
       "status": "established",
       "confidence": 0.95,
@@ -56,8 +57,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/TYPE_THEORY",
-      "depth": 1,
+      "tree_path": "LOGIC/SET_THEORY/TYPE_THEORY",
+      "depth": 2,
       "metadata": {
         "description": "Foundation of programming languages"
       }
@@ -92,8 +93,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTABILITY",
-      "depth": 1,
+      "tree_path": "LOGIC/PROOF_THEORY/COMPUTABILITY",
+      "depth": 2,
       "metadata": {
         "description": "What can be computed"
       }
@@ -109,8 +110,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTABILITY/COMPLEXITY_THEORY",
-      "depth": 2,
+      "tree_path": "LOGIC/PROOF_THEORY/COMPUTABILITY/COMPLEXITY_THEORY",
+      "depth": 3,
       "metadata": {
         "description": "Resource-bounded computation"
       }
@@ -129,8 +130,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/INFORMATION_THEORY",
-      "depth": 1,
+      "tree_path": "LOGIC/PROOF_THEORY/INFORMATION_THEORY",
+      "depth": 2,
       "metadata": {
         "description": "Entropy, compression, communication"
       }
@@ -146,8 +147,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/INFORMATION_THEORY/ENTROPY",
-      "depth": 2,
+      "tree_path": "LOGIC/PROOF_THEORY/INFORMATION_THEORY/ENTROPY",
+      "depth": 3,
       "metadata": {
         "description": "Measure of uncertainty"
       }
@@ -162,8 +163,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/INFORMATION_THEORY/COMPRESSION",
-      "depth": 2,
+      "tree_path": "LOGIC/PROOF_THEORY/INFORMATION_THEORY/ENTROPY/COMPRESSION",
+      "depth": 4,
       "metadata": {
         "description": "Efficient representation"
       }
@@ -179,13 +180,14 @@
         "ANALYSIS",
         "CALCULUS",
         "LINEAR_ALGEBRA",
+        "STATISTICS",
         "PHYSICS",
         "COMPUTER_SCIENCE"
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/MATHEMATICS",
-      "depth": 1,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS",
+      "depth": 2,
       "metadata": {
         "description": "Abstract structures and patterns"
       }
@@ -203,8 +205,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/MATHEMATICS/ANALYSIS",
-      "depth": 2,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS",
+      "depth": 3,
       "metadata": {
         "description": "Limits, continuity, convergence"
       }
@@ -217,14 +219,15 @@
         "ANALYSIS"
       ],
       "dependents": [
+        "OPTIMIZATION",
         "CLASSICAL_MECHANICS",
         "LAGRANGIAN_MECHANICS",
         "ELECTROMAGNETISM"
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/MATHEMATICS/CALCULUS",
-      "depth": 2,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS",
+      "depth": 4,
       "metadata": {
         "description": "Rates of change and accumulation"
       }
@@ -237,13 +240,14 @@
         "SET_THEORY"
       ],
       "dependents": [
+        "OPTIMIZATION",
         "QUANTUM_MECHANICS",
         "NEURAL_NETWORKS"
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/MATHEMATICS/LINEAR_ALGEBRA",
-      "depth": 2,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/LINEAR_ALGEBRA",
+      "depth": 3,
       "metadata": {
         "description": "Vector spaces and linear maps"
       }
@@ -255,13 +259,52 @@
         "ANALYSIS",
         "SET_THEORY"
       ],
-      "dependents": [],
+      "dependents": [
+        "STATISTICS"
+      ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY",
-      "depth": 3,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY",
+      "depth": 4,
       "metadata": {
         "description": "Mathematical foundations of probability"
+      }
+    },
+    "STATISTICS": {
+      "symbol_id": "STATISTICS",
+      "name": "Statistics",
+      "prerequisites": [
+        "PROBABILITY_THEORY",
+        "MATHEMATICS"
+      ],
+      "dependents": [
+        "MACHINE_LEARNING"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS",
+      "depth": 5,
+      "metadata": {
+        "description": "Data analysis and inference"
+      }
+    },
+    "OPTIMIZATION": {
+      "symbol_id": "OPTIMIZATION",
+      "name": "Optimization",
+      "prerequisites": [
+        "CALCULUS",
+        "LINEAR_ALGEBRA"
+      ],
+      "dependents": [
+        "MACHINE_LEARNING",
+        "NEURAL_NETWORKS"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/OPTIMIZATION",
+      "depth": 5,
+      "metadata": {
+        "description": "Finding optimal solutions"
       }
     },
     "PHYSICS": {
@@ -280,8 +323,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS",
-      "depth": 1,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS",
+      "depth": 3,
       "metadata": {
         "description": "Study of matter, energy, and forces"
       }
@@ -300,8 +343,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/CLASSICAL_MECHANICS",
-      "depth": 2,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/CLASSICAL_MECHANICS",
+      "depth": 5,
       "metadata": {
         "description": "Motion of macroscopic objects"
       }
@@ -317,8 +360,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/CLASSICAL_MECHANICS/NEWTONIAN_GRAVITY",
-      "depth": 3,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/CLASSICAL_MECHANICS/NEWTONIAN_GRAVITY",
+      "depth": 6,
       "metadata": {
         "description": "Universal gravitation as force"
       }
@@ -333,8 +376,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/CLASSICAL_MECHANICS/NEWTONIAN_GRAVITY/ORBITAL_MECHANICS",
-      "depth": 4,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/CLASSICAL_MECHANICS/NEWTONIAN_GRAVITY/ORBITAL_MECHANICS",
+      "depth": 7,
       "metadata": {
         "description": "Motion under gravity"
       }
@@ -351,8 +394,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/CLASSICAL_MECHANICS/LAGRANGIAN_MECHANICS",
-      "depth": 3,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/CLASSICAL_MECHANICS/LAGRANGIAN_MECHANICS",
+      "depth": 6,
       "metadata": {
         "description": "Variational principles"
       }
@@ -366,8 +409,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/CLASSICAL_MECHANICS/LAGRANGIAN_MECHANICS/HAMILTONIAN_MECHANICS",
-      "depth": 4,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/CLASSICAL_MECHANICS/LAGRANGIAN_MECHANICS/HAMILTONIAN_MECHANICS",
+      "depth": 7,
       "metadata": {
         "description": "Phase space formulation"
       }
@@ -385,8 +428,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/ELECTROMAGNETISM",
-      "depth": 2,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/ELECTROMAGNETISM",
+      "depth": 5,
       "metadata": {
         "description": "Electric and magnetic fields"
       }
@@ -404,8 +447,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/ELECTROMAGNETISM/MAXWELL_EQUATIONS",
-      "depth": 3,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/ELECTROMAGNETISM/MAXWELL_EQUATIONS",
+      "depth": 6,
       "metadata": {
         "description": "Foundation of electromagnetism"
       }
@@ -419,8 +462,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/ELECTROMAGNETISM/MAXWELL_EQUATIONS/ELECTROSTATICS",
-      "depth": 4,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/ELECTROMAGNETISM/MAXWELL_EQUATIONS/ELECTROSTATICS",
+      "depth": 7,
       "metadata": {
         "description": "Static electric fields"
       }
@@ -434,8 +477,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/ELECTROMAGNETISM/MAXWELL_EQUATIONS/MAGNETOSTATICS",
-      "depth": 4,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/ELECTROMAGNETISM/MAXWELL_EQUATIONS/MAGNETOSTATICS",
+      "depth": 7,
       "metadata": {
         "description": "Static magnetic fields"
       }
@@ -449,8 +492,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/ELECTROMAGNETISM/MAXWELL_EQUATIONS/ELECTRODYNAMICS",
-      "depth": 4,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/ELECTROMAGNETISM/MAXWELL_EQUATIONS/ELECTRODYNAMICS",
+      "depth": 7,
       "metadata": {
         "description": "Time-varying fields"
       }
@@ -468,8 +511,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/SPECIAL_RELATIVITY",
-      "depth": 2,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/ELECTROMAGNETISM/SPECIAL_RELATIVITY",
+      "depth": 6,
       "metadata": {
         "description": "Invariant spacetime interval"
       }
@@ -483,8 +526,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/SPECIAL_RELATIVITY/LORENTZ_TRANSFORMATIONS",
-      "depth": 3,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/ELECTROMAGNETISM/SPECIAL_RELATIVITY/LORENTZ_TRANSFORMATIONS",
+      "depth": 7,
       "metadata": {
         "description": "Spacetime coordinate changes"
       }
@@ -504,8 +547,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/GENERAL_RELATIVITY",
-      "depth": 2,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY",
+      "depth": 4,
       "metadata": {
         "description": "Gravity as spacetime curvature"
       }
@@ -519,8 +562,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/GENERAL_RELATIVITY/SPACETIME_CURVATURE",
-      "depth": 3,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY/SPACETIME_CURVATURE",
+      "depth": 5,
       "metadata": {
         "description": "Geometric gravity"
       }
@@ -536,8 +579,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/GENERAL_RELATIVITY/METRIC_TENSOR",
-      "depth": 3,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY/METRIC_TENSOR",
+      "depth": 5,
       "metadata": {
         "description": "Spacetime geometry"
       }
@@ -551,8 +594,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/GENERAL_RELATIVITY/STRESS_ENERGY_TENSOR",
-      "depth": 3,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY/STRESS_ENERGY_TENSOR",
+      "depth": 5,
       "metadata": {
         "description": "Source of curvature"
       }
@@ -567,8 +610,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/GENERAL_RELATIVITY/EINSTEIN_FIELD_EQUATIONS",
-      "depth": 3,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY/METRIC_TENSOR/EINSTEIN_FIELD_EQUATIONS",
+      "depth": 6,
       "metadata": {
         "description": "G_μν = 8πG T_μν"
       }
@@ -585,8 +628,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/GENERAL_RELATIVITY/BLACK_HOLES",
-      "depth": 3,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY/BLACK_HOLES",
+      "depth": 5,
       "metadata": {
         "description": "Gravitational collapse"
       }
@@ -600,8 +643,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/GENERAL_RELATIVITY/BLACK_HOLES/EVENT_HORIZON",
-      "depth": 4,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY/BLACK_HOLES/EVENT_HORIZON",
+      "depth": 6,
       "metadata": {
         "description": "Boundary of no return"
       }
@@ -615,8 +658,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/GENERAL_RELATIVITY/BLACK_HOLES/SINGULARITY",
-      "depth": 4,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY/BLACK_HOLES/SINGULARITY",
+      "depth": 6,
       "metadata": {
         "description": "Breakdown of physics"
       }
@@ -637,8 +680,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/QUANTUM_MECHANICS",
-      "depth": 2,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/QUANTUM_MECHANICS",
+      "depth": 4,
       "metadata": {
         "description": "Quantum behavior of matter"
       }
@@ -652,8 +695,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/QUANTUM_MECHANICS/WAVE_FUNCTION",
-      "depth": 3,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/QUANTUM_MECHANICS/WAVE_FUNCTION",
+      "depth": 5,
       "metadata": {
         "description": "Quantum state representation"
       }
@@ -667,8 +710,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/QUANTUM_MECHANICS/SCHRODINGER_EQUATION",
-      "depth": 3,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/QUANTUM_MECHANICS/SCHRODINGER_EQUATION",
+      "depth": 5,
       "metadata": {
         "description": "Time evolution of quantum states"
       }
@@ -682,8 +725,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/QUANTUM_MECHANICS/QUANTUM_ENTANGLEMENT",
-      "depth": 3,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/QUANTUM_MECHANICS/QUANTUM_ENTANGLEMENT",
+      "depth": 5,
       "metadata": {
         "description": "Non-local correlations"
       }
@@ -697,8 +740,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/QUANTUM_MECHANICS/BELL_INEQUALITIES",
-      "depth": 3,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/QUANTUM_MECHANICS/BELL_INEQUALITIES",
+      "depth": 5,
       "metadata": {
         "description": "Tests of local realism"
       }
@@ -715,8 +758,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/QUANTUM_MECHANICS/QUANTUM_FIELD_THEORY",
-      "depth": 3,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/ELECTROMAGNETISM/SPECIAL_RELATIVITY/QUANTUM_FIELD_THEORY",
+      "depth": 7,
       "metadata": {
         "description": "Relativistic quantum theory"
       }
@@ -730,8 +773,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/PHYSICS/QUANTUM_MECHANICS/QUANTUM_FIELD_THEORY/STANDARD_MODEL",
-      "depth": 4,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/ELECTROMAGNETISM/SPECIAL_RELATIVITY/QUANTUM_FIELD_THEORY/STANDARD_MODEL",
+      "depth": 8,
       "metadata": {
         "description": "Particle physics framework"
       }
@@ -748,12 +791,13 @@
         "ALGORITHMS",
         "DATA_STRUCTURES",
         "TYPE_SYSTEMS",
-        "MACHINE_LEARNING"
+        "MACHINE_LEARNING",
+        "SAFETY"
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE",
-      "depth": 1,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/COMPUTER_SCIENCE",
+      "depth": 3,
       "metadata": {
         "description": "Computation and information"
       }
@@ -771,8 +815,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/ALGORITHMS",
-      "depth": 2,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/COMPUTER_SCIENCE/ALGORITHMS",
+      "depth": 4,
       "metadata": {
         "description": "Step-by-step procedures"
       }
@@ -787,8 +831,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/ALGORITHMS/DATA_STRUCTURES",
-      "depth": 3,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/COMPUTER_SCIENCE/ALGORITHMS/DATA_STRUCTURES",
+      "depth": 5,
       "metadata": {
         "description": "Organizing data"
       }
@@ -806,8 +850,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/TYPE_SYSTEMS",
-      "depth": 2,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/COMPUTER_SCIENCE/TYPE_SYSTEMS",
+      "depth": 4,
       "metadata": {
         "description": "Static program verification"
       }
@@ -823,8 +867,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/TYPE_SYSTEMS/PROGRAMMING_LANGUAGES",
-      "depth": 3,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/COMPUTER_SCIENCE/TYPE_SYSTEMS/PROGRAMMING_LANGUAGES",
+      "depth": 5,
       "metadata": {
         "description": "Formal languages for computation"
       }
@@ -839,8 +883,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/TYPE_SYSTEMS/PROGRAMMING_LANGUAGES/COMPILERS",
-      "depth": 4,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/COMPUTER_SCIENCE/TYPE_SYSTEMS/PROGRAMMING_LANGUAGES/COMPILERS",
+      "depth": 6,
       "metadata": {
         "description": "Translation to machine code"
       }
@@ -862,8 +906,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING",
-      "depth": 2,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING",
+      "depth": 6,
       "metadata": {
         "description": "Learning from data"
       }
@@ -883,8 +927,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURAL_NETWORKS",
-      "depth": 3,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS",
+      "depth": 7,
       "metadata": {
         "description": "Distributed representations"
       }
@@ -900,8 +944,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURAL_NETWORKS/ATTENTION_MECHANISM",
-      "depth": 4,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS/ATTENTION_MECHANISM",
+      "depth": 8,
       "metadata": {
         "description": "Dynamic weighting"
       }
@@ -918,8 +962,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURAL_NETWORKS/TRANSFORMERS",
-      "depth": 4,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS/ATTENTION_MECHANISM/TRANSFORMERS",
+      "depth": 9,
       "metadata": {
         "description": "Sequence modeling with attention"
       }
@@ -935,8 +979,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURAL_NETWORKS/SUPERPOSITION",
-      "depth": 4,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS/SUPERPOSITION",
+      "depth": 8,
       "metadata": {
         "description": "More features than neurons"
       }
@@ -950,8 +994,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURAL_NETWORKS/SUPERPOSITION/POLYSEMANTICITY",
-      "depth": 5,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS/SUPERPOSITION/POLYSEMANTICITY",
+      "depth": 9,
       "metadata": {
         "description": "One neuron, many concepts"
       }
@@ -965,8 +1009,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/INTERPRETABILITY/MONOSEMANTICITY",
-      "depth": 4,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/INTERPRETABILITY/MONOSEMANTICITY",
+      "depth": 8,
       "metadata": {
         "description": "One feature, one concept"
       }
@@ -983,8 +1027,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/SPARSE_AUTOENCODERS",
-      "depth": 3,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/INTERPRETABILITY/SPARSE_AUTOENCODERS",
+      "depth": 8,
       "metadata": {
         "description": "Feature extraction"
       }
@@ -998,8 +1042,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/SPARSE_AUTOENCODERS/FEATURE_EXTRACTION",
-      "depth": 4,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/INTERPRETABILITY/SPARSE_AUTOENCODERS/FEATURE_EXTRACTION",
+      "depth": 9,
       "metadata": {
         "description": "Monosemantic directions"
       }
@@ -1017,8 +1061,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/INTERPRETABILITY",
-      "depth": 3,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/INTERPRETABILITY",
+      "depth": 7,
       "metadata": {
         "description": "Understanding model internals"
       }
@@ -1034,8 +1078,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/INTERPRETABILITY/REPRESENTATION_ENGINEERING",
-      "depth": 4,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/INTERPRETABILITY/REPRESENTATION_ENGINEERING",
+      "depth": 8,
       "metadata": {
         "description": "Top-down transparency"
       }
@@ -1049,10 +1093,28 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/INTERPRETABILITY/REPRESENTATION_ENGINEERING/STEERING",
-      "depth": 5,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/INTERPRETABILITY/REPRESENTATION_ENGINEERING/STEERING",
+      "depth": 9,
       "metadata": {
         "description": "Control model behavior"
+      }
+    },
+    "SAFETY": {
+      "symbol_id": "SAFETY",
+      "name": "Safety",
+      "prerequisites": [
+        "LOGIC",
+        "COMPUTER_SCIENCE"
+      ],
+      "dependents": [
+        "ALIGNMENT"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/COMPUTER_SCIENCE/SAFETY",
+      "depth": 4,
+      "metadata": {
+        "description": "AI safety, alignment, and control"
       }
     },
     "ALIGNMENT": {
@@ -1065,8 +1127,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/ALIGNMENT",
-      "depth": 3,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/ALIGNMENT",
+      "depth": 7,
       "metadata": {
         "description": "Model goals match human values"
       }
@@ -1083,8 +1145,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURALESE",
-      "depth": 3,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS/ATTENTION_MECHANISM/TRANSFORMERS/NEURALESE",
+      "depth": 10,
       "metadata": {
         "description": "Internal representation language"
       }
@@ -1104,8 +1166,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURALESE/UNIFIED_LOGIC_LAYER",
-      "depth": 4,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS/ATTENTION_MECHANISM/TRANSFORMERS/NEURALESE/UNIFIED_LOGIC_LAYER",
+      "depth": 11,
       "metadata": {
         "description": "Shared semantic layer"
       }
@@ -1119,8 +1181,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURALESE/UNIFIED_LOGIC_LAYER/SYMBOL",
-      "depth": 5,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS/ATTENTION_MECHANISM/TRANSFORMERS/NEURALESE/UNIFIED_LOGIC_LAYER/SYMBOL",
+      "depth": 12,
       "metadata": {
         "description": "Kanji-like concept representation"
       }
@@ -1134,8 +1196,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURALESE/UNIFIED_LOGIC_LAYER/METADATA",
-      "depth": 5,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS/ATTENTION_MECHANISM/TRANSFORMERS/NEURALESE/UNIFIED_LOGIC_LAYER/METADATA",
+      "depth": 12,
       "metadata": {
         "description": "Why/what layer"
       }
@@ -1149,8 +1211,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURALESE/UNIFIED_LOGIC_LAYER/RELATION",
-      "depth": 5,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS/ATTENTION_MECHANISM/TRANSFORMERS/NEURALESE/UNIFIED_LOGIC_LAYER/RELATION",
+      "depth": 12,
       "metadata": {
         "description": "Links between symbols"
       }
@@ -1166,8 +1228,8 @@
       ],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURALESE/UNIFIED_LOGIC_LAYER/PHYLOGENETIC_TREE",
-      "depth": 5,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS/ATTENTION_MECHANISM/TRANSFORMERS/NEURALESE/UNIFIED_LOGIC_LAYER/PHYLOGENETIC_TREE",
+      "depth": 12,
       "metadata": {
         "description": "Logical dependency tree"
       }
@@ -1182,8 +1244,8 @@
       "dependents": [],
       "status": "established",
       "confidence": 0.95,
-      "tree_path": "LOGIC/COMPUTER_SCIENCE/MACHINE_LEARNING/NEURALESE/UNIFIED_LOGIC_LAYER/PHYLOGENETIC_VECTOR_MAP",
-      "depth": 5,
+      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS/ATTENTION_MECHANISM/TRANSFORMERS/NEURALESE/UNIFIED_LOGIC_LAYER/PHYLOGENETIC_TREE/PHYLOGENETIC_VECTOR_MAP",
+      "depth": 13,
       "metadata": {
         "description": "Ideal neuralese structure"
       }

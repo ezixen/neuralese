@@ -53,6 +53,13 @@ temp/
 audit/
 audit_backups/
 
+# Generated experiment outputs (move to artifacts/experiments/)
+feature_mapping.json
+results.json
+cross_model_results.json
+sae_features.json
+sae_model.pt
+
 # OS
 .DS_Store
 Thumbs.db
@@ -61,6 +68,7 @@ Thumbs.db
 # Data
 data/*.jsonl
 !data/.gitkeep
+!data/ull_vocabulary.jsonl
 
 # Test caches
 artifacts/test_cache/

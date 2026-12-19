@@ -14,17 +14,13 @@ import json
 import os
 import sys
 from dataclasses import dataclass, field
-from typing import Optional
 
 import torch
-import torch.nn as nn
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.ull.symbol import Symbol, SymbolVersion, SymbolCategory
-from src.ull.metadata import Metadata, ScientificBasis, VectorSignature, EvidenceLevel, ProvenanceType
-from src.ull.relations import Relation, RelationType, RelationGraph, build_core_graph
-from scripts.train_sae import SparseAutoencoder
+from src.sae import SparseAutoencoder
 
 
 @dataclass
@@ -49,10 +45,10 @@ class FeatureMapper:
 
     def analyze_feature(self, feature_idx: int, activations: torch.Tensor) -> FeatureMapping:
         """Analyze a single SAE feature and map to best ULL symbol."""
-        # Get feature direction (decoder weight column) - decoder.weight is (input_dim, hidden_dim)
-        # We need the column for this feature_idx, which is decoder.weight[:, feature_idx]
-        decoder_weight = self.sae.get_feature_directions()  # Shape: (input_dim, hidden_dim)
-        
+        # Get feature directions: shape (hidden_dim, input_dim)
+        decoder_weight = self.sae.get_feature_directions()
+        device = self.sae.encoder.weight.device
+
         if feature_idx >= self.sae.hidden_dim:
             return FeatureMapping(
                 feature_index=feature_idx,
@@ -62,12 +58,13 @@ class FeatureMapper:
                 activation_strength=0.0,
                 metadata={"error": f"feature_idx {feature_idx} >= hidden_dim {self.sae.hidden_dim}"}
             )
-        
-        # Get feature direction (column of decoder weight)
-        feature_direction = decoder_weight[:, feature_idx]  # Shape: (input_dim,)
-        
-        # Compute activation statistics
-        feature_activations = self.sae.encoder.weight[feature_idx] @ activations.T
+
+        # Get feature direction (row of decoder directions matrix)
+        feature_direction = decoder_weight[feature_idx].to(device)  # Shape: (input_dim,)
+
+        # Compute activation statistics with ReLU and device alignment
+        activations = activations.to(device)
+        feature_activations = torch.relu(self.sae.encoder(activations.T))[feature_idx]
         mean_activation = feature_activations.mean().item()
         max_activation = feature_activations.max().item()
         sparsity = (feature_activations.abs() < 0.01).float().mean().item()
@@ -128,7 +125,7 @@ class FeatureMapper:
             SymbolCategory.SPECULATIVE: 0.2,
             SymbolCategory.UNKNOWN: 0.1,
         }
-        return category_scores.get(self.symbols[feature_idx].category, 0.1) if feature_idx < len(self.symbols) else 0.1
+        return category_scores.get(symbol.category, 0.1)
 
     def map_all_features(self, activations: torch.Tensor) -> list:
         """Map all SAE features to ULL symbols."""
@@ -163,63 +160,93 @@ class FeatureMapper:
 
 def load_sae_model(model_path: str, device: str = "cpu") -> tuple:
     """Load trained SAE model."""
-    checkpoint = torch.load(model_path, map_location=device)
-    config = checkpoint["config"]
-    
+    checkpoint = torch.load(model_path, map_location=device, weights_only=True)
+    # Support both flat and nested "config" checkpoint schemas
+    if "config" in checkpoint:
+        config = checkpoint["config"]
+        input_dim = config["input_dim"]
+        hidden_dim = config["hidden_dim"]
+        l1_coeff = config["l1_coeff"]
+    else:
+        input_dim = checkpoint["input_dim"]
+        hidden_dim = checkpoint["hidden_dim"]
+        l1_coeff = checkpoint["l1_coeff"]
+        config = checkpoint
+
     sae = SparseAutoencoder(
-        input_dim=config["input_dim"],
-        hidden_dim=config["hidden_dim"],
-        l1_coeff=config["l1_coeff"],
+        input_dim=input_dim,
+        hidden_dim=hidden_dim,
+        l1_coeff=l1_coeff,
     )
     sae.load_state_dict(checkpoint["state_dict"])
-    sae.to("cpu")
+    sae.to(device)
     sae.eval()
-    
+
     return sae, config
 
 
 def load_symbols_and_metadata() -> tuple:
-    """Load ULL symbols and metadata."""
-    from src.ull.symbol import Symbol, SymbolVersion, SymbolCategory, CORE_SYMBOLS
-    from src.ull.metadata import Metadata, ScientificBasis, VectorSignature, EvidenceLevel, ProvenanceType, GRAVITY_METADATA
-    from src.ull.relations import build_core_graph
-    
-    symbols = CORE_SYMBOLS
-    metadata = {"GRAVITY": {"description": "Newtonian Gravity"}}
-    
+    """Load ULL symbols and metadata from data/ull_vocabulary.jsonl."""
+    import json
+    from src.ull.symbol import Symbol, SymbolCategory
+
+    symbols = {}
+    vocab_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "ull_vocabulary.jsonl")
+    with open(vocab_path, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            entry = json.loads(line)
+            symbol = Symbol(
+                id=entry["id"],
+                name=entry["name"],
+                version=SymbolVersion.parse(entry["version"]),
+                category=SymbolCategory(entry["category"]),
+                description=entry["description"],
+                composition=entry.get("composition", []),
+                aliases=entry.get("aliases", []),
+                confidence=entry.get("confidence", 1.0),
+                provenance=entry.get("provenance", ""),
+                tags=entry.get("tags", []),
+                tree_path=entry.get("tree_path", ""),
+                depth=entry.get("depth", 0),
+            )
+            symbols[symbol.id] = symbol
+
+    metadata = {}
+    for sid in symbols:
+        metadata[sid] = {"description": symbols[sid].description}
+
     return symbols, metadata
 
 
 def main():
     parser = argparse.ArgumentParser(description="Map SAE features to ULL symbols")
-    parser.add_argument("--sae-model", default="sae_model.pt", help="Trained SAE model path")
-    parser.add_argument("--output", default="feature_mapping.json", help="Output mapping file")
+    parser.add_argument("--sae-model", default="artifacts/experiments/sae_model.pt", help="Trained SAE model path")
+    parser.add_argument("--output", default="artifacts/experiments/feature_mapping.json", help="Output mapping file")
     parser.add_argument("--device", default="cpu", help="Device to use (cpu/cuda)")
     args = parser.parse_args()
 
     print(f"[MAP] Loading SAE model from {args.sae_model}...")
     sae, config = load_sae_model(args.sae_model, args.device)
-    print(f"  Loaded SAE: input_dim={config['input_dim']}, hidden_dim={config['hidden_dim']}")
+    print(f"  Loaded SAE: input_dim={sae.input_dim}, hidden_dim={sae.hidden_dim}")
 
-    print(f"[MAP] Loading ULL symbols and metadata...")
+    print("[MAP] Loading ULL symbols and metadata...")
     symbols, metadata = load_symbols_and_metadata()
     print(f"  Loaded {len(symbols)} ULL symbols")
 
-    print(f"[MAP] Loading activations for feature analysis...")
-    # Load activations from extracted features
-    import json
-    with open("sae_features.json", "r", encoding="utf-8") as f:
-        sae_data = json.load(f)
-    
-    # Create dummy activations for feature analysis
+    print("[MAP] Creating dummy activations for feature analysis...")
+    # Create dummy activations matching SAE input_dim
     # In practice, you'd use actual hidden states from the model
-    activations = torch.randn(100, 4096)  # Placeholder
+    activations = torch.randn(100, sae.input_dim)
 
-    print(f"[MAP] Mapping {16384} features to ULL symbols...")
-    mapper = FeatureMapper(sae, {}, {})
-    mappings = mapper.map_all_features(torch.randn(100, 4096))
+    print(f"[MAP] Mapping {sae.hidden_dim} features to ULL symbols...")
+    mapper = FeatureMapper(sae, symbols, metadata)
+    mapper.map_all_features(activations)
 
     print(f"[MAP] Saving feature mappings to {args.output}...")
+    os.makedirs(os.path.dirname(args.output), exist_ok=True)
     mapper.save_mapping(args.output)
     print(f"[OK] Feature mapping saved to {args.output}")
 

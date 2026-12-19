@@ -9,11 +9,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Optional
-import torch
+from pathlib import Path
 import sys
 import json
+import torch
 
-sys.path.insert(0, r"D:\dev\neuralese")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from src.ull.symbol import Symbol
 from src.ull.metadata import Metadata
@@ -66,26 +67,29 @@ class FeatureDetector:
         detected = []
         seq_len, hidden_dim = features.shape
 
-        for pos in range(seq_len):
-            for feat_id in range(hidden_dim):
-                strength = features[pos, feat_id].item()
-                if strength > threshold:
-                    symbol_id = self.feature_to_symbol.get(feat_id)
-                    if symbol_id and symbol_id in self.symbols:
-                        symbol = self.symbols[symbol_id]
-                        meta = self.metadata.get(symbol_id)
-                        # Confidence = mapping confidence * activation strength (sigmoid-scaled)
-                        activation_confidence = min(strength / 2.0, 1.0)
-                        combined_confidence = symbol.confidence * activation_confidence
-                        detected.append(
-                            DetectedSymbol(
-                                symbol=symbol,
-                                position=pos,
-                                strength=strength,
-                                confidence=combined_confidence,
-                                metadata=meta,
-                            )
-                        )
+        # Vectorized: find all (pos, feat_id) pairs above threshold
+        active_mask = features > threshold
+        active_indices = torch.nonzero(active_mask, as_tuple=False)
+
+        for idx in active_indices:
+            pos = idx[0].item()
+            feat_id = idx[1].item()
+            strength = features[pos, feat_id].item()
+            symbol_id = self.feature_to_symbol.get(feat_id)
+            if symbol_id and symbol_id in self.symbols:
+                symbol = self.symbols[symbol_id]
+                meta = self.metadata.get(symbol_id)
+                activation_confidence = min(strength / 2.0, 1.0)
+                combined_confidence = symbol.confidence * activation_confidence
+                detected.append(
+                    DetectedSymbol(
+                        symbol=symbol,
+                        position=pos,
+                        strength=strength,
+                        confidence=combined_confidence,
+                        metadata=meta,
+                    )
+                )
 
         # Sort by strength descending
         detected.sort(key=lambda d: -d.strength)

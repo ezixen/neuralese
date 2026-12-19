@@ -9,9 +9,10 @@ Run with: C:/.venv/Scripts/python.exe scripts/test_pipeline.py
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 import torch
 
-sys.path.insert(0, r"D:\dev\neuralese")
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.ull.symbol import CORE_SYMBOLS
 from src.ull.relations import build_core_graph

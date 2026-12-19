@@ -2,7 +2,6 @@
 
 import streamlit as st
 import json
-import torch
 import networkx as nx
 import plotly.graph_objects as go
 from pathlib import Path
@@ -10,14 +9,14 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
+from locales.i18n import t
 from src.ull.phylogenetic import build_core_phylogenetic_tree, PhylogeneticTree
-from src.ull.symbol import Symbol, SymbolVersion, SymbolCategory, CORE_SYMBOLS
-from src.ull.metadata import Metadata, ScientificBasis, VectorSignature, EvidenceLevel, ProvenanceType, GRAVITY_METADATA
-from src.ull.relations import Relation, RelationType, RelationGraph, build_core_graph
+from src.ull.symbol import Symbol, SymbolVersion, SymbolCategory
+from src.ull.relations import RelationGraph, build_core_graph
 
 
 st.set_page_config(
-    page_title="Neuralese ULL Explorer",
+    page_title=t("neuralese.1"),
     page_icon="🧠",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -32,8 +31,33 @@ def load_phylogenetic_tree():
 
 @st.cache_resource
 def load_symbols():
-    """Load ULL symbols."""
-    return CORE_SYMBOLS
+    """Load ULL symbols from data/ull_vocabulary.jsonl."""
+    from src.ull.symbol import Symbol, SymbolVersion, SymbolCategory
+
+    vocab_path = Path(__file__).parent.parent / "data" / "ull_vocabulary.jsonl"
+    symbols = {}
+    with open(vocab_path, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            entry = json.loads(line)
+            symbol = Symbol(
+                id=entry["id"],
+                name=entry["name"],
+                version=SymbolVersion.parse(entry["version"]),
+                category=SymbolCategory(entry["category"]),
+                description=entry["description"],
+                composition=entry.get("composition", []),
+                aliases=entry.get("aliases", []),
+                confidence=entry.get("confidence", 1.0),
+                provenance=entry.get("provenance", ""),
+                tags=entry.get("tags", []),
+                tree_path=entry.get("tree_path", ""),
+                depth=entry.get("depth", 0),
+            )
+            symbols[symbol.id] = symbol
+    return symbols
 
 
 @st.cache_resource
@@ -42,7 +66,7 @@ def load_relation_graph():
     return build_core_graph()
 
 
-def render_tree_visualization(tree: PhylogeneticTree, highlight_path: str = None):
+def render_tree_visualization(tree: PhylogeneticTree, highlight_path: str | None = None):
     """Render phylogenetic tree as interactive Plotly graph."""
     G = nx.DiGraph()
     
@@ -114,7 +138,6 @@ def render_tree_visualization(tree: PhylogeneticTree, highlight_path: str = None
     
     # Highlight path if provided
     if highlight_path and highlight_path in tree.nodes:
-        highlight_node = tree.nodes[highlight_path]
         hx, hy = pos[highlight_path]
         highlight_trace = go.Scatter(
             x=[hx], y=[hy],
@@ -158,9 +181,9 @@ def render_symbol_detail(symbol_id: str, symbols: dict, metadata: dict):
         st.markdown(f"**ID:** `{symbol.id}`")
         st.markdown(f"**Version:** `{symbol.version}`")
         st.markdown(f"**Category:** {symbol.category.value}")
-        st.markdown(f"**Confidence:** {symbol.confidence:.2f}")
-        st.markdown(f"**Tree Path:** `{symbol.tree_path}`")
-        st.markdown(f"**Depth:** {symbol.depth}")
+        st.markdown(f"**{t('symbol_explorer.confidence')}:** {symbol.confidence:.2f}")
+        st.markdown(f"**{t('symbol_explorer.tree_path')}:** `{symbol.tree_path}`")
+        st.markdown(f"**{t('symbol_explorer.depth')}:** {symbol.depth}")
         
         if symbol.composition:
             st.markdown("**Composition:**")
@@ -188,7 +211,8 @@ def render_symbol_detail(symbol_id: str, symbols: dict, metadata: dict):
                 st.json(meta.vector_signature.to_dict() if hasattr(meta.vector_signature, 'to_dict') else str(meta.vector_signature))
             
             if hasattr(meta, 'provenance') and meta.provenance:
-                st.markdown(f"**Provenance:** {meta.provenance}")
+                prov = meta.provenance.value if hasattr(meta.provenance, 'value') else meta.provenance
+                st.markdown(f"**{t('symbol_explorer.provenance')}:** {prov}")
             
             if hasattr(meta, 'dependencies') and meta.dependencies:
                 st.markdown("**Dependencies:**")
@@ -266,8 +290,8 @@ def render_relation_graph(graph: RelationGraph, symbols: dict):
 
 
 def main():
-    st.title("🧠 Neuralese ULL Explorer")
-    st.markdown("Interactive explorer for the **Unified Logic Layer (ULL)** and **Phylogenetic Vector Map**")
+    st.title(t("neuralese.1"))
+    st.markdown(t("neuralese.2"))
     
     # Load data
     tree = load_phylogenetic_tree()
@@ -282,7 +306,7 @@ def main():
     )
     
     if page == "🏠 Overview":
-        st.header("Welcome to the Neuralese ULL Explorer")
+        st.header(t("overview.title"))
         st.markdown("""
         This interactive explorer lets you explore the **Unified Logic Layer (ULL)** and the **Phylogenetic Vector Map** — 
         a structured representation of the ideal neuralese (internal representation language of neural networks).
@@ -300,16 +324,16 @@ def main():
         # Quick stats
         col1, col2, col3, col4 = st.columns(4)
         with col1:
-            st.metric("Total Symbols", len(st.session_state.get('symbols', {})))
+            st.metric(t("overview.symbols"), len(symbols))
         with col2:
-            st.metric("Tree Nodes", len(st.session_state.get('tree', {}).nodes))
+            st.metric(t("overview.tree_nodes"), len(tree.nodes))
         with col3:
-            st.metric("Relations", len(st.session_state.get('graph', {}).edges))
+            st.metric(t("overview.relations"), len(graph.edges))
         with col4:
-            st.metric("Tree Depth", max([n.depth for n in st.session_state.get('tree', {}).nodes.values()]) if st.session_state.get('tree') else 0)
+            st.metric("Tree Depth", max([n.depth for n in tree.nodes.values()]) if tree.nodes else 0)
     
     elif page == "🌳 Phylogenetic Tree":
-        st.header("🌳 Phylogenetic Vector Map")
+        st.header(t("tree.title"))
         st.markdown("Interactive visualization of the phylogenetic tree of logical concepts.")
         
         tree = load_phylogenetic_tree()
@@ -326,7 +350,7 @@ def main():
         # Tree stats
         col1, col2, col3 = st.columns(3)
         with col1:
-            st.metric("Total Nodes", len(tree.nodes))
+            st.metric(t("tree.node_count"), len(tree.nodes))
         with col2:
             st.metric("Max Depth", max(n.depth for n in tree.nodes.values()))
         with col3:
@@ -349,8 +373,8 @@ def main():
         
         graph = load_relation_graph()
         symbols = load_symbols()
-        
-        fig = render_relation_graph(graph, {})
+
+        fig = render_relation_graph(graph, symbols)
         st.plotly_chart(fig, use_container_width=True)
         
         # Relation stats
@@ -369,7 +393,7 @@ def main():
                 st.markdown(f"- **{rt}**: {count} edges")
     
     elif page == "🔍 Symbol Explorer":
-        st.header("🔍 Symbol Explorer")
+        st.header(t("symbol_explorer.title"))
         st.markdown("Explore individual ULL symbols and their metadata.")
         
         symbols = load_symbols()
@@ -379,7 +403,9 @@ def main():
         selected = st.selectbox("Select symbol:", symbol_ids)
         
         if selected:
-            render_symbol_detail(selected, load_symbols(), {})
+            # Build metadata dict from symbol descriptions
+            meta_dict = {sid: {"description": s.description} for sid, s in symbols.items()}
+            render_symbol_detail(selected, symbols, meta_dict)
             
             # Show relations
             graph = load_relation_graph()
@@ -410,11 +436,11 @@ def main():
         
         col1, col2, col3, col4 = st.columns(4)
         with col1:
-            st.metric("Total Symbols", len(symbols))
+            st.metric(t("overview.symbols"), len(symbols))
         with col2:
-            st.metric("Tree Nodes", len(tree.nodes))
+            st.metric(t("overview.tree_nodes"), len(tree.nodes))
         with col3:
-            st.metric("Relations", len(graph.edges))
+            st.metric(t("overview.relations"), len(graph.edges))
         with col4:
             st.metric("Max Depth", max(n.depth for n in tree.nodes.values()))
         

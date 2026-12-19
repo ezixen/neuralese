@@ -74,17 +74,29 @@ class NeuraleseTranslator:
         """Rule-based translation using feature labels and attention patterns."""
         lines = []
 
-        # Position summary
-        pos = context.features[0].position if context.features else 0
+        # Group features by position
+        features_by_pos: dict[int, list] = {}
+        for feat in context.features:
+            features_by_pos.setdefault(feat.position, []).append(feat)
+
+        # Position summary — use first position with features, or 0
+        positions = sorted(features_by_pos.keys())
+        if positions:
+            pos = positions[0]
+        else:
+            pos = 0
         token = self._safe_token(context.tokens[pos]) if pos < len(context.tokens) else "?"
         lines.append(f"Position {pos}: token '{token}'")
 
-        # Active features
+        # Active features (grouped by position)
         if context.features:
             lines.append("  Active features:")
-            for feat in sorted(context.features, key=lambda f: -f.strength)[:10]:
-                label = self.feature_labels.get(feat.feature_id, f"feature_{feat.feature_id}")
-                lines.append(f"    - {label} (strength: {feat.strength:.3f})")
+            for p in positions:
+                feats = sorted(features_by_pos[p], key=lambda f: -f.strength)[:10]
+                lines.append(f"    Position {p}:")
+                for feat in feats:
+                    label = self.feature_labels.get(feat.feature_id, f"feature_{feat.feature_id}")
+                    lines.append(f"      - {label} (strength: {feat.strength:.3f})")
         else:
             lines.append("  Active features: (none significant)")
 
@@ -105,7 +117,17 @@ class NeuraleseTranslator:
         return "\n".join(lines)
 
     def _translate_with_llm(self, context: TranslationContext) -> str:
-        """LLM-backed translation (placeholder — requires model API access)."""
+        """LLM-backed translation (placeholder — requires model API access).
+
+        Falls back to rule-based translation with an explicit notice when
+        LLM mode is requested but no model is configured or offline.
+        """
+        if self.use_llm and not self.llm_model:
+            return (
+                "[LLM translation requested but no model configured. "
+                "Falling back to rule-based translation.]\n\n"
+                + self._translate_rule_based(context)
+            )
         # This would call the LLM model to generate an explanation
         # For now, fall back to rule-based
         return self._translate_rule_based(context)

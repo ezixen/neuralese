@@ -13,11 +13,21 @@ from __future__ import annotations
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
-from typing import Optional
+from transformers.modeling_utils import PreTrainedModel
+from transformers.tokenization_utils_base import PreTrainedTokenizerBase
+from typing import Optional, List
 
 
 class NeuraleseExtractor:
     """Extracts hidden-layer activations (neuralese) from a transformer model."""
+
+    # Hook patterns for different model architectures
+    # Each pattern is (name_substring, module_type_check) — hook on modules whose name contains the substring
+    HOOK_PATTERNS: List[str] = [
+        "layers",           # Llama, Qwen, Gemma, Mistral: model.layers.X
+        "h",                # GPT-2, GPT-NeoX: transformer.h.X
+        "encoder.layer",    # BERT: encoder.layer.X
+    ]
 
     def __init__(
         self,
@@ -31,8 +41,8 @@ class NeuraleseExtractor:
         self.torch_dtype = torch_dtype or (torch.float16 if device == "cuda" else torch.float32)
         self.trust_remote_code = trust_remote_code
 
-        self.tokenizer: Optional[AutoTokenizer] = None
-        self.model: Optional[AutoModelForCausalLM] = None
+        self.tokenizer: Optional[PreTrainedTokenizerBase] = None
+        self.model: Optional[PreTrainedModel] = None
         self.activations: dict[str, torch.Tensor] = {}
         self.attention_weights: dict[str, torch.Tensor] = {}
         self._hooks: list = []
@@ -47,13 +57,13 @@ class NeuraleseExtractor:
         )
         self.model = AutoModelForCausalLM.from_pretrained(
             self.model_name,
-            dtype=self.torch_dtype,
+            torch_dtype=self.torch_dtype,
             device_map="auto" if self.device == "cuda" else None,
             trust_remote_code=self.trust_remote_code,
             attn_implementation="eager",  # ensures attention weights are returned
         )
         if self.device == "cpu":
-            self.model = self.model.to(self.device)
+            self.model = self.model.to(self.device)  # type: ignore[arg-type]
         self.model.eval()
         print("[EXTRACTOR] Model loaded successfully.")
 
@@ -61,11 +71,23 @@ class NeuraleseExtractor:
         """Register forward hooks on transformer layers to capture activations."""
         assert self.model is not None
 
+        hook_count = 0
         for name, module in self.model.named_modules():
             # Capture post-attention layernorm output (after attention + residual)
-            if "layers" in name and "input_layernorm" in name:
+            # Support multiple architectures: Llama/Qwen/Gemma, GPT-2/GPT-NeoX, BERT/OPT
+            if any(pattern in name for pattern in self.HOOK_PATTERNS) and "layernorm" in name.lower():
                 hook = module.register_forward_hook(self._make_hook(name))
                 self._hooks.append(hook)
+                hook_count += 1
+
+        if hook_count == 0:
+            print(
+                f"[EXTRACTOR] WARNING: No hooks matched for model {self.model_name}. "
+                f"Tried patterns: {self.HOOK_PATTERNS}. "
+                f"Consider adding a custom hook pattern for this architecture."
+            )
+        else:
+            print(f"[EXTRACTOR] Registered {hook_count} hooks.")
 
     def _make_hook(self, name: str):
         def hook(module, input, output):
@@ -87,10 +109,11 @@ class NeuraleseExtractor:
         assert self.tokenizer is not None
 
         self.activations.clear()
+        self.attention_weights.clear()
         inputs = self.tokenizer(text, return_tensors="pt").to(self.model.device)
 
         with torch.no_grad():
-            outputs = self.model(**inputs)
+            outputs = self.model(**inputs, output_attentions=True)
 
         # Capture attention weights from model output
         if hasattr(outputs, "attentions") and outputs.attentions is not None:
@@ -103,7 +126,7 @@ class NeuraleseExtractor:
         """Decode input IDs to token strings."""
         assert self.tokenizer is not None
         input_ids = inputs["input_ids"][0]
-        return self.tokenizer.convert_ids_to_tokens(input_ids.tolist())
+        return self.tokenizer.convert_ids_to_tokens(input_ids.tolist())  # type: ignore[return-value]
 
     def get_layer_names(self) -> list[str]:
         """Return sorted list of captured layer names."""

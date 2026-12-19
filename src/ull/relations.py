@@ -64,6 +64,7 @@ class Relation:
     metadata: dict = field(default_factory=dict)  # Additional data
     provenance: str = ""         # Who/what established this relation
     bidirectional: bool = False  # Whether relation holds in reverse
+    auto_reverse: bool = False   # True if this edge was auto-generated as a reverse
 
     def __str__(self) -> str:
         return f"{self.source} --[{self.relation_type.value}]--> {self.target} ({self.confidence:.2f})"
@@ -102,6 +103,7 @@ class Relation:
             metadata=self.metadata,
             provenance=self.provenance,
             bidirectional=True,
+            auto_reverse=True,
         )
 
     def to_dict(self) -> dict:
@@ -114,6 +116,7 @@ class Relation:
             "metadata": self.metadata,
             "provenance": self.provenance,
             "bidirectional": self.bidirectional,
+            "auto_reverse": self.auto_reverse,
         }
 
     @classmethod
@@ -127,6 +130,7 @@ class Relation:
             metadata=data.get("metadata", {}),
             provenance=data.get("provenance", ""),
             bidirectional=data.get("bidirectional", False),
+            auto_reverse=data.get("auto_reverse", False),
         )
 
 
@@ -151,7 +155,7 @@ class RelationGraph:
         self._adjacency[relation.source].append(relation)
         self._reverse_adjacency[relation.target].append(relation)
 
-        if relation.bidirectional:
+        if relation.bidirectional and not relation.auto_reverse:
             rev = relation.reverse()
             self.edges.append(rev)
             self._adjacency[rev.source].append(rev)
@@ -223,7 +227,12 @@ class RelationGraph:
         for node in data.get("nodes", []):
             graph.add_symbol(node)
         for edge_data in data.get("edges", []):
-            graph.add_relation(Relation.from_dict(edge_data))
+            relation = Relation.from_dict(edge_data)
+            graph.nodes.add(relation.source)
+            graph.nodes.add(relation.target)
+            graph.edges.append(relation)
+            graph._adjacency[relation.source].append(relation)
+            graph._reverse_adjacency[relation.target].append(relation)
         return graph
 
 
