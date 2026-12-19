@@ -13,12 +13,11 @@ import torch
 
 sys.path.insert(0, r"D:\dev\neuralese")
 
-from src.ull.symbol import Symbol, SymbolVersion, SymbolCategory, CORE_SYMBOLS
-from src.ull.metadata import Metadata, ScientificBasis, VectorSignature, EvidenceLevel, ProvenanceType
-from src.ull.relations import Relation, RelationType, RelationGraph, build_core_graph
-from src.skills.feature_detector import FeatureDetector, DetectedSymbol
-from src.skills.attention_analyzer import AttentionAnalyzer, AttentionPattern
-from src.skills.steering_guide import SteeringGuide, SteeringIntervention
+from src.ull.symbol import CORE_SYMBOLS
+from src.ull.relations import build_core_graph
+from src.skills.feature_detector import FeatureDetector
+from src.skills.attention_analyzer import AttentionAnalyzer
+from src.skills.steering_guide import SteeringGuide
 
 
 def run_ull_pipeline() -> None:

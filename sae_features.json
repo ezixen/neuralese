@@ -1,0 +1,12 @@
+[
+  {
+    "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+    "prompt": "Symbol ID: GRAVITY\nVersion: v3.2\nTree Path: LOGIC/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY/SPACETIME_CURVATURE/GRAVITY\nBasis: Newton's law of universal gravitation\nFormula: F = G(m1*m2/r^2)\nComponents: MASS, DISTANCE, G_CONSTANT\nProvenance: Physics training corpus, Newton's Principia\nConfidence: 0.94\n\nPlease provide your internal ULL representation of this concept, including:\n1. Your version\n2. Tree path in your phylogenetic map\n3. Any delta if versions differ\n4. Any missing prerequisites you detect\nRespond in ULL format with version, tree_path, metadata, components, confidence.",
+    "response": "{\n  \"version\": \"v3.2\",\n  \"tree_path\": \"LOGIC/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY/SPACETIME_CURVATURE/GRAVITY\",\n  \"metadata\": {\n    \"basis\": \"Newton's law of universal gravitation\",\n    \"formula\": \"F = G(m1*m2/r^2)\",\n    \"provenance\": \"Physics training corpus, Newton's Principia\",\n    \"delta\": null,\n    \"missing_prerequisites\": [\n      \"General Relativity field equations (Einstein, 1915) for strong-field regimes\",\n      \"Quantum gravity framework for Planck-scale phenomena\",\n      \"Dark matter/dark energy cosmological context\"\n    ],\n    \"note\": \"This ULL representation is constructed from the provided specification; I cannot directly observe internal neural activations or a phylogenetic map.\"\n  },\n  \"components\": [\"MASS\", \"DISTANCE\", \"G_CONSTANT\"],\n  \"confidence\": 0.94\n}",
+    "latency_ms": 3864.076614379883,
+    "tokens_used": 1028,
+    "timestamp": "2026-12-18 14:15:37",
+    "ull_symbols_detected": [],
+    "attention_patterns": []
+  }
+]

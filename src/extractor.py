@@ -55,7 +55,7 @@ class NeuraleseExtractor:
         if self.device == "cpu":
             self.model = self.model.to(self.device)
         self.model.eval()
-        print(f"[EXTRACTOR] Model loaded successfully.")
+        print("[EXTRACTOR] Model loaded successfully.")
 
     def _register_hooks(self) -> None:
         """Register forward hooks on transformer layers to capture activations."""

@@ -15,7 +15,6 @@ import sys
 sys.path.insert(0, r"D:\dev\neuralese")
 
 from src.ull.symbol import Symbol
-from src.ull.metadata import Metadata
 
 
 @dataclass

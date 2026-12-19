@@ -35,33 +35,36 @@ class OpenRouterClient:
 
     BASE_URL = "https://openrouter.ai/api/v1"
 
-    # Known free models on OpenRouter
-    # NOTE: Free model availability changes VERY frequently (weekly/daily).
-    # Check https://openrouter.ai/models for the CURRENT list of free models.
-    # Filter by "Free" in the pricing column.
-    # 
-    # As of Dec 2026, these models WERE free but may no longer be:
-    # - meta-llama/llama-3.2-1b-instruct:free
-    # - meta-llama/llama-3.2-3b-instruct:free
-    # - qwen/qwen-2.5-1.5b-instruct:free
-    # - qwen/qwen-2.5-3b-instruct:free
-    # - qwen/qwen-2.5-7b-instruct:free
-    # - google/gemma-2-2b-it:free
-    # - google/gemma-2-9b-it:free
-    # - mistralai/mistral-7b-instruct:free
-    # - microsoft/phi-3-mini-128k-instruct:free
-    # - microsoft/phi-3.5-mini-instruct:free
-    # - huggingfaceh4/zephyr-7b-beta:free
-    # - openchat/openchat-7b:free
-    #
-    # RECOMMENDATION: Check https://openrouter.ai/models and filter by "Free" pricing
-    # before running tests. The FREE_MODELS dict below is a template - update it
-    # with currently free models from the OpenRouter website.
+    # Known free models on OpenRouter (as of Dec 2026)
+    # Verified from OpenRouter models page - filter by "Free" pricing
     FREE_MODELS = {
-        # Add currently free models here from https://openrouter.ai/models
-        # Format: "friendly_name": "provider/model-name:free"
-        # Example:
-        # "llama-3.2-1b": "meta-llama/llama-3.2-1b-instruct:free",
+        # Nemotron models
+        "nemotron-3-ultra": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "nemotron-3.5-super-vl": "nvidia/nemotron-3.5-super-vl:free",
+        "nemotron-3.5-lightning": "nvidia/nemotron-3.5-lightning:free",
+        "nemotron-3-nano-omni": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        
+        # Z.ai models
+        "glm-5.3": "z-ai/glm-5.3:free",
+        "glm-latest": "z-ai/glm-latest:free",
+        
+        # Meta models
+        "muse-ember-1.1": "meta/muse-ember-1.1:free",
+        
+        # Google models
+        "gemma-4-31b": "google/gemma-4-31b-it:free",
+        "gemma-4-26b-a4b": "google/gemma-4-26b-a4b-it:free",
+        
+        # Recursive models
+        "flint-v1.1": "recursive/flint-v1.1:free",
+        "flint-latest": "recursive/flint-latest:free",
+        
+        # LiquidAI models
+        "lfm-3-1.7b": "liquid/lfm-3-1.7b:free",
+        
+        # Scaledown models
+        "toolcall": "scaledown/toolcall:free",
+        "toolcall-fast": "scaledown/toolcall-fast:free",
     }
 
     def __init__(self, api_key: Optional[str] = None):
@@ -195,7 +198,7 @@ class OpenRouterClient:
 def quick_test(api_key: Optional[str] = None) -> None:
     """Quick test: query a free model about GRAVITY."""
     client = OpenRouterClient(api_key=api_key)
-    print(f"[API] Testing free models...")
+    print("[API] Testing free models...")
     for name, model_id in client.FREE_MODELS.items():
         print(f"\n[API] Testing {name} ({model_id})...")
         try:

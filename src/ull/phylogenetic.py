@@ -8,7 +8,6 @@ Each node is a ULL symbol with metadata, versioned, and positioned by logical pr
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Optional
 from collections import defaultdict
 from enum import Enum
 import json

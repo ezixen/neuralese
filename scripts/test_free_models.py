@@ -25,7 +25,7 @@ import os
 # Add project root to path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from scripts.api_client import OpenRouterClient, quick_test
+from scripts.api_client import OpenRouterClient
 
 
 def get_models_to_test():
