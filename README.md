@@ -365,6 +365,18 @@ React Editor (:5173)  ──HTTP/JSON──  FastAPI (:8000)  ──Python──
 - **Node inspector** — edit name, category, tree_path, depth, position (x/y/z), and color domain per node
 - **Translate neuralese → English** via the rule-based translator
 - **Export 3D scene for Unity** — writes `ull_3d_scene.json` (nodes[], edges[], model_overlays[]) exactly per `ARCHITECTURE.md` §8, ready for the Unity viewer to load
+- **Self-map via API** — `POST /api/v1/self-map` (or `scripts/self_map_agent.py`) asks a model to map itself as a ULL map, saves it as a named map, and exports the 3D scene. `GET /api/v1/models` lists available free models. (OpenRouter free tier is rate-limited; use a kilo free model or run OpenRouter models the next day.)
+
+### Self-map example
+```bash
+# Agent self-map via API (saves "Kilo Free Agent Self-Map" + exports 3D scene)
+C:\.venv\Scripts\python.exe scripts/self_map_agent.py
+
+# Or via the API directly (OpenRouter, rate-limited on free tier today):
+curl -X POST http://127.0.0.1:8000/api/v1/self-map \
+  -H "Content-Type: application/json" \
+  -d '{"map_name":"Nemotron Self-Map"}'
+```
 
 ### Run it
 ```bash
