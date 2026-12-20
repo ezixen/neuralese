@@ -580,12 +580,14 @@ async def main():
         all_results["openrouter"] = {m: [] for m in openrouter_models}
 
     # ---- Ollama cloud models ----
-    # NOTE: Ollama cloud models require `ollama run <model>` which downloads
-    # the model locally. Per user constraint, we skip local model downloads.
-    # Uncomment to test:
-    # ollama_models = ["deepseek-r1:latest", "llama3.1:latest", "qwen2.5:latest"]
-    # all_results["ollama"] = run_ollama(ollama_models)
-    all_results["ollama"] = {}
+    # Cloud models run remotely via `ollama run <model>:cloud` — no local download.
+    ollama_cloud_models = [
+        "nemotron-3-super:cloud",
+        "nemotron-3-ultra:cloud",
+        "deepseek-v4-pro:cloud",
+    ]
+    ollama_results = run_ollama(ollama_cloud_models)
+    all_results["ollama"] = ollama_results
 
     # ---- Kilo models ----
     kilo_models = ["kilo/~recursive/flint-latest:free"]
