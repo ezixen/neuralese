@@ -245,14 +245,15 @@ class ULLService:
     # ------------------------------------------------------------------ #
     # OpenRouter / Nemotron self-mapping
     # ------------------------------------------------------------------ #
-    def self_map_nemotron(self, map_name: str | None = None) -> dict[str, Any]:
-        """Ask Nemotron 3.5 Super (via OpenRouter) to map itself as a ULL map.
+    def self_map_nemotron(self, map_name: str | None = None, model: str | None = None) -> dict[str, Any]:
+        """Ask a model via OpenRouter to map itself as a ULL map.
 
         The model describes its own architecture, concepts, and internal
         connections in ULL format. The response is parsed into symbols,
         nodes, and relations, saved as a named map, and returned.
         """
         client = self._openrouter()
+        active_model = model or self.nemotron_model
 
         system_prompt = (
             "You are Nemotron 3.5 Super, a large language model trained by NVIDIA "
@@ -301,7 +302,7 @@ class ULLService:
 
         try:
             resp = client.query(
-                model=self.nemotron_model,
+                model=active_model,
                 prompt=prompt,
                 system_prompt=system_prompt,
                 max_tokens=2500,
@@ -355,7 +356,7 @@ class ULLService:
             "map_edges": [],
             "model_overlays": [
                 {
-                    "model_name": self.nemotron_model,
+                    "model_name": active_model,
                     "version": "3.5-super",
                     "snapshot": {
                         "latency_ms": resp.latency_ms,
@@ -422,5 +423,5 @@ class ULLService:
             "saved": saved,
             "latency_ms": resp.latency_ms,
             "usage": resp.usage,
-            "model": self.nemotron_model,
+            "model": active_model,
         }

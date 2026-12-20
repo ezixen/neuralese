@@ -1,0 +1,1684 @@
+{
+  "name": "Kilo Free Agent Self-Map",
+  "description": "Self-map of the running agent (kilo-auto/free model) via the API access. Internal architecture, reasoning, agent loop, tool use, and how neuralese is translated into the Unified Logic Layer.",
+  "symbols": [
+    {
+      "id": "MODEL",
+      "name": "Running Model (Kilo Free)",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "The agent currently running this session, mapping itself.",
+      "composition": [],
+      "aliases": [
+        "KILO_AUTO_FREE"
+      ],
+      "confidence": 0.99,
+      "provenance": "Active session introspection",
+      "tags": [
+        "self",
+        "agent",
+        "running"
+      ],
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/AI/MODEL",
+      "depth": 4
+    },
+    {
+      "id": "NEURAL_NETWORK",
+      "name": "Neural Network",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "Computational model of interconnected neurons.",
+      "composition": [
+        "MATHEMATICS"
+      ],
+      "aliases": [
+        "NN"
+      ],
+      "confidence": 0.95,
+      "provenance": "McCulloch & Pitts",
+      "tags": [
+        "neuron",
+        "connectionism"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/NEURAL_NETWORK",
+      "depth": 4
+    },
+    {
+      "id": "TRANSFORMER",
+      "name": "Transformer",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "Attention-based sequence model architecture.",
+      "composition": [
+        "NEURAL_NETWORK",
+        "ATTENTION"
+      ],
+      "aliases": [],
+      "confidence": 0.94,
+      "provenance": "Vaswani et al., 2017",
+      "tags": [
+        "attention",
+        "architecture"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/TRANSFORMER",
+      "depth": 5
+    },
+    {
+      "id": "ATTENTION",
+      "name": "Attention",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "Weights relevant input parts differently.",
+      "composition": [
+        "NEURAL_NETWORK"
+      ],
+      "aliases": [
+        "SELF_ATTENTION"
+      ],
+      "confidence": 0.93,
+      "provenance": "Bahdanau; Vaswani et al.",
+      "tags": [
+        "weighting",
+        "focus"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/ATTENTION",
+      "depth": 5
+    },
+    {
+      "id": "TOKENIZATION",
+      "name": "Tokenization",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "Splitting text into tokens for the model.",
+      "composition": [
+        "TEXT",
+        "EMBEDDING"
+      ],
+      "aliases": [
+        "TOKENIZER"
+      ],
+      "confidence": 0.95,
+      "provenance": "Byte-pair encoding",
+      "tags": [
+        "text",
+        "token",
+        "input"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/LLM/TOKENIZATION",
+      "depth": 5
+    },
+    {
+      "id": "EMBEDDING",
+      "name": "Embedding",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "Dense vector representation of tokens.",
+      "composition": [
+        "VECTOR"
+      ],
+      "aliases": [
+        "EMBED"
+      ],
+      "confidence": 0.94,
+      "provenance": "Word2vec; transformer embeddings",
+      "tags": [
+        "vector",
+        "representation"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/LLM/EMBEDDING",
+      "depth": 5
+    },
+    {
+      "id": "LATENT_STATE",
+      "name": "Latent State",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "The internal hidden activation representation of the model.",
+      "composition": [
+        "EMBEDDING",
+        "NEURAL_NETWORK"
+      ],
+      "aliases": [
+        "ACTIVATION",
+        "HIDDEN_STATE"
+      ],
+      "confidence": 0.92,
+      "provenance": "Transformer hidden layers",
+      "tags": [
+        "internal",
+        "vector",
+        "neuralese"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/LLM/LATENT_STATE",
+      "depth": 6
+    },
+    {
+      "id": "NEURALESE",
+      "name": "Neuralese",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "Internal high-dimensional vector language of the model.",
+      "composition": [
+        "LATENT_STATE",
+        "VECTOR"
+      ],
+      "aliases": [
+        "HIDDEN_LANGUAGE"
+      ],
+      "confidence": 0.88,
+      "provenance": "Andreas et al., 2017",
+      "tags": [
+        "internal",
+        "opaque",
+        "vector"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/NEURALESE",
+      "depth": 6
+    },
+    {
+      "id": "SAE",
+      "name": "Sparse Autoencoder",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "Decomposes activations into sparse interpretable features.",
+      "composition": [
+        "LATENT_STATE",
+        "FEATURE"
+      ],
+      "aliases": [
+        "SAE"
+      ],
+      "confidence": 0.9,
+      "provenance": "Anthropic, Scaling Monosemanticity",
+      "tags": [
+        "interpretability",
+        "features",
+        "sparse"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/SAE",
+      "depth": 6
+    },
+    {
+      "id": "FEATURE",
+      "name": "Feature",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "A sparse, interpretable unit of internal representation.",
+      "composition": [
+        "LATENT_STATE"
+      ],
+      "aliases": [],
+      "confidence": 0.9,
+      "provenance": "SAE decomposition",
+      "tags": [
+        "interpretable",
+        "sparse"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/SAE/FEATURE",
+      "depth": 7
+    },
+    {
+      "id": "REASONING",
+      "name": "Reasoning",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "Multistep logical inference during generation.",
+      "composition": [
+        "LATENT_STATE",
+        "LOGIC"
+      ],
+      "aliases": [
+        "REASON"
+      ],
+      "confidence": 0.88,
+      "provenance": "Chain-of-thought; latent reasoning",
+      "tags": [
+        "inference",
+        "logic",
+        "generation"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/LLM/REASONING",
+      "depth": 6
+    },
+    {
+      "id": "GENERATION",
+      "name": "Generation",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "Producing output tokens from the model.",
+      "composition": [
+        "REASONING",
+        "LATENT_STATE"
+      ],
+      "aliases": [
+        "DECODE"
+      ],
+      "confidence": 0.94,
+      "provenance": "Autoregressive decoding",
+      "tags": [
+        "output",
+        "token",
+        "autoregressive"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/LLM/GENERATION",
+      "depth": 6
+    },
+    {
+      "id": "TOOL_USE",
+      "name": "Tool Use",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "Calling external tools/functions during a session.",
+      "composition": [
+        "GENERATION",
+        "AGENT_LOOP"
+      ],
+      "aliases": [
+        "TOOL_CALL"
+      ],
+      "confidence": 0.9,
+      "provenance": "Function calling / agent frameworks",
+      "tags": [
+        "tool",
+        "action",
+        "agent"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/AGENT/TOOL_USE",
+      "depth": 6
+    },
+    {
+      "id": "AGENT_LOOP",
+      "name": "Agent Loop",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "Iterative perceive-think-act cycle of an agent.",
+      "composition": [
+        "REASONING",
+        "TOOL_USE",
+        "GENERATION"
+      ],
+      "aliases": [
+        "LOOP"
+      ],
+      "confidence": 0.92,
+      "provenance": "Agent frameworks",
+      "tags": [
+        "agent",
+        "iterative",
+        "control"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/AGENT/LOOP",
+      "depth": 5
+    },
+    {
+      "id": "LOGIC",
+      "name": "Logic",
+      "version": "v1.0",
+      "category": "logic",
+      "description": "Foundation of valid inference.",
+      "composition": [],
+      "aliases": [
+        "FORMAL_LOGIC"
+      ],
+      "confidence": 0.99,
+      "provenance": "Aristotle; Boole",
+      "tags": [
+        "foundation"
+      ],
+      "tree_path": "LOGIC",
+      "depth": 0
+    },
+    {
+      "id": "MATHEMATICS",
+      "name": "Mathematics",
+      "version": "v1.0",
+      "category": "mathematics",
+      "description": "Science of structure, quantity, space, change.",
+      "composition": [
+        "LOGIC"
+      ],
+      "aliases": [
+        "MATH"
+      ],
+      "confidence": 0.98,
+      "provenance": "Euclid; calculus",
+      "tags": [
+        "formal-science"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS",
+      "depth": 1
+    },
+    {
+      "id": "VECTOR",
+      "name": "Vector",
+      "version": "v1.0",
+      "category": "mathematics",
+      "description": "An ordered list of numbers representing a point/direction.",
+      "composition": [
+        "MATHEMATICS"
+      ],
+      "aliases": [
+        "VECTOR_SPACE_POINT"
+      ],
+      "confidence": 0.98,
+      "provenance": "Linear algebra",
+      "tags": [
+        "representation",
+        "number"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/VECTOR",
+      "depth": 2
+    },
+    {
+      "id": "TEXT",
+      "name": "Text",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "Human-readable input/output language data.",
+      "composition": [
+        "TOKENIZATION"
+      ],
+      "aliases": [],
+      "confidence": 0.95,
+      "provenance": "Natural language",
+      "tags": [
+        "input",
+        "output"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/TEXT",
+      "depth": 2
+    },
+    {
+      "id": "UNIFIED_LOGIC_LAYER",
+      "name": "Unified Logic Layer",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "Shared semantic layer translating neuralese into symbols.",
+      "composition": [
+        "LOGIC",
+        "SYMBOL",
+        "RELATION"
+      ],
+      "aliases": [
+        "ULL"
+      ],
+      "confidence": 0.92,
+      "provenance": "Neuralese Translator project",
+      "tags": [
+        "translation",
+        "shared-language",
+        "audit"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/ULL",
+      "depth": 5
+    },
+    {
+      "id": "SYMBOL",
+      "name": "Symbol",
+      "version": "v1.0",
+      "category": "logic",
+      "description": "A logical concept group — versioned, composable, readable.",
+      "composition": [
+        "LOGIC"
+      ],
+      "aliases": [
+        "KANJI"
+      ],
+      "confidence": 0.96,
+      "provenance": "Neuralese Translator project",
+      "tags": [
+        "concept",
+        "versioned"
+      ],
+      "tree_path": "LOGIC/SYMBOL",
+      "depth": 1
+    },
+    {
+      "id": "RELATION",
+      "name": "Relation",
+      "version": "v1.0",
+      "category": "logic",
+      "description": "A typed link between two symbols.",
+      "composition": [
+        "LOGIC",
+        "SYMBOL"
+      ],
+      "aliases": [
+        "LINK"
+      ],
+      "confidence": 0.96,
+      "provenance": "Neuralese Translator project",
+      "tags": [
+        "link",
+        "typed"
+      ],
+      "tree_path": "LOGIC/RELATION",
+      "depth": 1
+    }
+  ],
+  "nodes": [
+    {
+      "symbol_id": "MODEL",
+      "name": "Running Model (Kilo Free)",
+      "prerequisites": [],
+      "dependents": [
+        "NEURALESE",
+        "AGENT_LOOP",
+        "REASONING",
+        "GENERATION"
+      ],
+      "status": "established",
+      "confidence": 0.99,
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/AI/MODEL",
+      "depth": 4,
+      "metadata": {
+        "description": "The agent currently running this session, mapping itself.",
+        "provenance": "Active session introspection"
+      }
+    },
+    {
+      "symbol_id": "NEURAL_NETWORK",
+      "name": "Neural Network",
+      "prerequisites": [
+        "MATHEMATICS"
+      ],
+      "dependents": [
+        "MATHEMATICS"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/NEURAL_NETWORK",
+      "depth": 4,
+      "metadata": {
+        "description": "Computational model of interconnected neurons.",
+        "provenance": "McCulloch & Pitts"
+      }
+    },
+    {
+      "symbol_id": "TRANSFORMER",
+      "name": "Transformer",
+      "prerequisites": [
+        "NEURAL_NETWORK",
+        "ATTENTION"
+      ],
+      "dependents": [
+        "ATTENTION",
+        "NEURAL_NETWORK"
+      ],
+      "status": "established",
+      "confidence": 0.94,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/TRANSFORMER",
+      "depth": 5,
+      "metadata": {
+        "description": "Attention-based sequence model architecture.",
+        "provenance": "Vaswani et al., 2017"
+      }
+    },
+    {
+      "symbol_id": "ATTENTION",
+      "name": "Attention",
+      "prerequisites": [
+        "NEURAL_NETWORK"
+      ],
+      "dependents": [
+        "VECTOR"
+      ],
+      "status": "established",
+      "confidence": 0.93,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/ATTENTION",
+      "depth": 5,
+      "metadata": {
+        "description": "Weights relevant input parts differently.",
+        "provenance": "Bahdanau; Vaswani et al."
+      }
+    },
+    {
+      "symbol_id": "TOKENIZATION",
+      "name": "Tokenization",
+      "prerequisites": [
+        "TEXT",
+        "EMBEDDING"
+      ],
+      "dependents": [
+        "EMBEDDING"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/LLM/TOKENIZATION",
+      "depth": 5,
+      "metadata": {
+        "description": "Splitting text into tokens for the model.",
+        "provenance": "Byte-pair encoding"
+      }
+    },
+    {
+      "symbol_id": "EMBEDDING",
+      "name": "Embedding",
+      "prerequisites": [
+        "VECTOR"
+      ],
+      "dependents": [
+        "VECTOR"
+      ],
+      "status": "established",
+      "confidence": 0.94,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/LLM/EMBEDDING",
+      "depth": 5,
+      "metadata": {
+        "description": "Dense vector representation of tokens.",
+        "provenance": "Word2vec; transformer embeddings"
+      }
+    },
+    {
+      "symbol_id": "LATENT_STATE",
+      "name": "Latent State",
+      "prerequisites": [
+        "EMBEDDING",
+        "NEURAL_NETWORK"
+      ],
+      "dependents": [
+        "NEURALESE",
+        "EMBEDDING",
+        "TRANSFORMER"
+      ],
+      "status": "established",
+      "confidence": 0.92,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/LLM/LATENT_STATE",
+      "depth": 6,
+      "metadata": {
+        "description": "The internal hidden activation representation of the model.",
+        "provenance": "Transformer hidden layers"
+      }
+    },
+    {
+      "symbol_id": "NEURALESE",
+      "name": "Neuralese",
+      "prerequisites": [
+        "LATENT_STATE",
+        "VECTOR"
+      ],
+      "dependents": [
+        "SAE"
+      ],
+      "status": "established",
+      "confidence": 0.88,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/NEURALESE",
+      "depth": 6,
+      "metadata": {
+        "description": "Internal high-dimensional vector language of the model.",
+        "provenance": "Andreas et al., 2017"
+      }
+    },
+    {
+      "symbol_id": "SAE",
+      "name": "Sparse Autoencoder",
+      "prerequisites": [
+        "LATENT_STATE",
+        "FEATURE"
+      ],
+      "dependents": [
+        "FEATURE",
+        "UNIFIED_LOGIC_LAYER"
+      ],
+      "status": "established",
+      "confidence": 0.9,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/SAE",
+      "depth": 6,
+      "metadata": {
+        "description": "Decomposes activations into sparse interpretable features.",
+        "provenance": "Anthropic, Scaling Monosemanticity"
+      }
+    },
+    {
+      "symbol_id": "FEATURE",
+      "name": "Feature",
+      "prerequisites": [
+        "LATENT_STATE"
+      ],
+      "dependents": [
+        "SYMBOL"
+      ],
+      "status": "established",
+      "confidence": 0.9,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/SAE/FEATURE",
+      "depth": 7,
+      "metadata": {
+        "description": "A sparse, interpretable unit of internal representation.",
+        "provenance": "SAE decomposition"
+      }
+    },
+    {
+      "symbol_id": "REASONING",
+      "name": "Reasoning",
+      "prerequisites": [
+        "LATENT_STATE",
+        "LOGIC"
+      ],
+      "dependents": [
+        "LATENT_STATE",
+        "GENERATION"
+      ],
+      "status": "established",
+      "confidence": 0.88,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/LLM/REASONING",
+      "depth": 6,
+      "metadata": {
+        "description": "Multistep logical inference during generation.",
+        "provenance": "Chain-of-thought; latent reasoning"
+      }
+    },
+    {
+      "symbol_id": "GENERATION",
+      "name": "Generation",
+      "prerequisites": [
+        "REASONING",
+        "LATENT_STATE"
+      ],
+      "dependents": [
+        "TEXT",
+        "TEXT"
+      ],
+      "status": "established",
+      "confidence": 0.94,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/LLM/GENERATION",
+      "depth": 6,
+      "metadata": {
+        "description": "Producing output tokens from the model.",
+        "provenance": "Autoregressive decoding"
+      }
+    },
+    {
+      "symbol_id": "TOOL_USE",
+      "name": "Tool Use",
+      "prerequisites": [
+        "GENERATION",
+        "AGENT_LOOP"
+      ],
+      "dependents": [
+        "TEXT"
+      ],
+      "status": "established",
+      "confidence": 0.9,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/AGENT/TOOL_USE",
+      "depth": 6,
+      "metadata": {
+        "description": "Calling external tools/functions during a session.",
+        "provenance": "Function calling / agent frameworks"
+      }
+    },
+    {
+      "symbol_id": "AGENT_LOOP",
+      "name": "Agent Loop",
+      "prerequisites": [
+        "REASONING",
+        "TOOL_USE",
+        "GENERATION"
+      ],
+      "dependents": [
+        "REASONING",
+        "TOOL_USE"
+      ],
+      "status": "established",
+      "confidence": 0.92,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/AGENT/LOOP",
+      "depth": 5,
+      "metadata": {
+        "description": "Iterative perceive-think-act cycle of an agent.",
+        "provenance": "Agent frameworks"
+      }
+    },
+    {
+      "symbol_id": "LOGIC",
+      "name": "Logic",
+      "prerequisites": [],
+      "dependents": [
+        "MATHEMATICS",
+        "REASONING",
+        "SYMBOL",
+        "RELATION"
+      ],
+      "status": "established",
+      "confidence": 0.99,
+      "tree_path": "LOGIC",
+      "depth": 0,
+      "metadata": {
+        "description": "Foundation of valid inference.",
+        "provenance": "Aristotle; Boole"
+      }
+    },
+    {
+      "symbol_id": "MATHEMATICS",
+      "name": "Mathematics",
+      "prerequisites": [
+        "LOGIC"
+      ],
+      "dependents": [
+        "VECTOR"
+      ],
+      "status": "established",
+      "confidence": 0.98,
+      "tree_path": "LOGIC/MATHEMATICS",
+      "depth": 1,
+      "metadata": {
+        "description": "Science of structure, quantity, space, change.",
+        "provenance": "Euclid; calculus"
+      }
+    },
+    {
+      "symbol_id": "VECTOR",
+      "name": "Vector",
+      "prerequisites": [
+        "MATHEMATICS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.98,
+      "tree_path": "LOGIC/MATHEMATICS/VECTOR",
+      "depth": 2,
+      "metadata": {
+        "description": "An ordered list of numbers representing a point/direction.",
+        "provenance": "Linear algebra"
+      }
+    },
+    {
+      "symbol_id": "TEXT",
+      "name": "Text",
+      "prerequisites": [
+        "TOKENIZATION"
+      ],
+      "dependents": [
+        "TOKENIZATION"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/TEXT",
+      "depth": 2,
+      "metadata": {
+        "description": "Human-readable input/output language data.",
+        "provenance": "Natural language"
+      }
+    },
+    {
+      "symbol_id": "UNIFIED_LOGIC_LAYER",
+      "name": "Unified Logic Layer",
+      "prerequisites": [
+        "LOGIC",
+        "SYMBOL",
+        "RELATION"
+      ],
+      "dependents": [
+        "NEURALESE"
+      ],
+      "status": "established",
+      "confidence": 0.92,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/ULL",
+      "depth": 5,
+      "metadata": {
+        "description": "Shared semantic layer translating neuralese into symbols.",
+        "provenance": "Neuralese Translator project"
+      }
+    },
+    {
+      "symbol_id": "SYMBOL",
+      "name": "Symbol",
+      "prerequisites": [
+        "LOGIC"
+      ],
+      "dependents": [
+        "UNIFIED_LOGIC_LAYER"
+      ],
+      "status": "established",
+      "confidence": 0.96,
+      "tree_path": "LOGIC/SYMBOL",
+      "depth": 1,
+      "metadata": {
+        "description": "A logical concept group — versioned, composable, readable.",
+        "provenance": "Neuralese Translator project"
+      }
+    },
+    {
+      "symbol_id": "RELATION",
+      "name": "Relation",
+      "prerequisites": [
+        "LOGIC",
+        "SYMBOL"
+      ],
+      "dependents": [
+        "UNIFIED_LOGIC_LAYER"
+      ],
+      "status": "established",
+      "confidence": 0.96,
+      "tree_path": "LOGIC/RELATION",
+      "depth": 1,
+      "metadata": {
+        "description": "A typed link between two symbols.",
+        "provenance": "Neuralese Translator project"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "source": "MODEL",
+      "target": "NEURALESE",
+      "relation_type": "produces",
+      "confidence": 0.95,
+      "evidence": "Model's internal reasoning is neuralese"
+    },
+    {
+      "source": "MODEL",
+      "target": "AGENT_LOOP",
+      "relation_type": "part_of",
+      "confidence": 0.95
+    },
+    {
+      "source": "MODEL",
+      "target": "REASONING",
+      "relation_type": "produces",
+      "confidence": 0.9
+    },
+    {
+      "source": "MODEL",
+      "target": "GENERATION",
+      "relation_type": "produces",
+      "confidence": 0.95
+    },
+    {
+      "source": "AGENT_LOOP",
+      "target": "REASONING",
+      "relation_type": "enables",
+      "confidence": 0.92
+    },
+    {
+      "source": "AGENT_LOOP",
+      "target": "TOOL_USE",
+      "relation_type": "enables",
+      "confidence": 0.92
+    },
+    {
+      "source": "REASONING",
+      "target": "LATENT_STATE",
+      "relation_type": "operates_on",
+      "confidence": 0.9
+    },
+    {
+      "source": "REASONING",
+      "target": "GENERATION",
+      "relation_type": "produces",
+      "confidence": 0.93
+    },
+    {
+      "source": "GENERATION",
+      "target": "TEXT",
+      "relation_type": "produces",
+      "confidence": 0.95
+    },
+    {
+      "source": "TOOL_USE",
+      "target": "TEXT",
+      "relation_type": "produces",
+      "confidence": 0.9
+    },
+    {
+      "source": "LATENT_STATE",
+      "target": "NEURALESE",
+      "relation_type": "is_encoded_as",
+      "confidence": 0.9
+    },
+    {
+      "source": "LATENT_STATE",
+      "target": "EMBEDDING",
+      "relation_type": "derived_from",
+      "confidence": 0.9
+    },
+    {
+      "source": "NEURALESE",
+      "target": "SAE",
+      "relation_type": "decomposed_by",
+      "confidence": 0.9
+    },
+    {
+      "source": "SAE",
+      "target": "FEATURE",
+      "relation_type": "produces",
+      "confidence": 0.9
+    },
+    {
+      "source": "LATENT_STATE",
+      "target": "TRANSFORMER",
+      "relation_type": "computed_by",
+      "confidence": 0.92
+    },
+    {
+      "source": "TRANSFORMER",
+      "target": "ATTENTION",
+      "relation_type": "uses",
+      "confidence": 0.94
+    },
+    {
+      "source": "TRANSFORMER",
+      "target": "NEURAL_NETWORK",
+      "relation_type": "part_of",
+      "confidence": 0.95
+    },
+    {
+      "source": "NEURAL_NETWORK",
+      "target": "MATHEMATICS",
+      "relation_type": "based_on",
+      "confidence": 0.95
+    },
+    {
+      "source": "ATTENTION",
+      "target": "VECTOR",
+      "relation_type": "operates_on",
+      "confidence": 0.9
+    },
+    {
+      "source": "EMBEDDING",
+      "target": "VECTOR",
+      "relation_type": "is_a",
+      "confidence": 0.95
+    },
+    {
+      "source": "TOKENIZATION",
+      "target": "EMBEDDING",
+      "relation_type": "produces",
+      "confidence": 0.92
+    },
+    {
+      "source": "TEXT",
+      "target": "TOKENIZATION",
+      "relation_type": "processed_by",
+      "confidence": 0.95
+    },
+    {
+      "source": "GENERATION",
+      "target": "TEXT",
+      "relation_type": "outputs",
+      "confidence": 0.95
+    },
+    {
+      "source": "LOGIC",
+      "target": "MATHEMATICS",
+      "relation_type": "enables",
+      "confidence": 0.99
+    },
+    {
+      "source": "LOGIC",
+      "target": "REASONING",
+      "relation_type": "enables",
+      "confidence": 0.95
+    },
+    {
+      "source": "LOGIC",
+      "target": "SYMBOL",
+      "relation_type": "part_of",
+      "confidence": 0.98
+    },
+    {
+      "source": "LOGIC",
+      "target": "RELATION",
+      "relation_type": "part_of",
+      "confidence": 0.98
+    },
+    {
+      "source": "SYMBOL",
+      "target": "UNIFIED_LOGIC_LAYER",
+      "relation_type": "component_of",
+      "confidence": 0.95
+    },
+    {
+      "source": "RELATION",
+      "target": "UNIFIED_LOGIC_LAYER",
+      "relation_type": "component_of",
+      "confidence": 0.95
+    },
+    {
+      "source": "UNIFIED_LOGIC_LAYER",
+      "target": "NEURALESE",
+      "relation_type": "translates",
+      "confidence": 0.9
+    },
+    {
+      "source": "MATHEMATICS",
+      "target": "VECTOR",
+      "relation_type": "includes",
+      "confidence": 0.98
+    },
+    {
+      "source": "FEATURE",
+      "target": "SYMBOL",
+      "relation_type": "maps_to",
+      "confidence": 0.85
+    },
+    {
+      "source": "SAE",
+      "target": "UNIFIED_LOGIC_LAYER",
+      "relation_type": "enables",
+      "confidence": 0.9
+    }
+  ],
+  "map_nodes": [
+    {
+      "id": "node-0",
+      "name": "Running Model (Kilo Free)",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/AI/MODEL",
+      "depth": 4,
+      "position": {
+        "x": 280.0,
+        "y": 0.0,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "The agent currently running this session, mapping itself.",
+        "confidence": 0.99
+      }
+    },
+    {
+      "id": "node-1",
+      "name": "Neural Network",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/NEURAL_NETWORK",
+      "depth": 4,
+      "position": {
+        "x": 344.00621008301067,
+        "y": 106.11186278792549,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "Computational model of interconnected neurons.",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "node-2",
+      "name": "Transformer",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/TRANSFORMER",
+      "depth": 5,
+      "position": {
+        "x": 363.5450606990378,
+        "y": 247.86082554799367,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "Attention-based sequence model architecture.",
+        "confidence": 0.94
+      }
+    },
+    {
+      "id": "node-3",
+      "name": "Attention",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/ATTENTION",
+      "depth": 5,
+      "position": {
+        "x": 324.21469696654145,
+        "y": 406.5523708833755,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "Weights relevant input parts differently.",
+        "confidence": 0.93
+      }
+    },
+    {
+      "id": "node-4",
+      "name": "Tokenization",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/LLM/TOKENIZATION",
+      "depth": 5,
+      "position": {
+        "x": 219.20461461983712,
+        "y": 558.5242491865225,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "Splitting text into tokens for the model.",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "node-5",
+      "name": "Embedding",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/LLM/EMBEDDING",
+      "depth": 5,
+      "position": {
+        "x": 20.92442620419883,
+        "y": 279.21706321073043,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "Dense vector representation of tokens.",
+        "confidence": 0.94
+      }
+    },
+    {
+      "id": "node-6",
+      "name": "Latent State",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/LLM/LATENT_STATE",
+      "depth": 6,
+      "position": {
+        "x": -80.10753622427316,
+        "y": 350.9740483854565,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "The internal hidden activation representation of the model.",
+        "confidence": 0.92
+      }
+    },
+    {
+      "id": "node-7",
+      "name": "Neuralese",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/NEURALESE",
+      "depth": 6,
+      "position": {
+        "x": -219.99999999999991,
+        "y": 381.05117766515303,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "Internal high-dimensional vector language of the model.",
+        "confidence": 0.88
+      }
+    },
+    {
+      "id": "node-8",
+      "name": "Sparse Autoencoder",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/SAE",
+      "depth": 6,
+      "position": {
+        "x": -381.18697335150955,
+        "y": 353.6898236408782,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "Decomposes activations into sparse interpretable features.",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "node-9",
+      "name": "Feature",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/SAE/FEATURE",
+      "depth": 7,
+      "position": {
+        "x": -540.5813207414515,
+        "y": 260.3302434705349,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "A sparse, interpretable unit of internal representation.",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "node-10",
+      "name": "Reasoning",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/LLM/REASONING",
+      "depth": 6,
+      "position": {
+        "x": -276.872631343036,
+        "y": 41.73183452932892,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "Multistep logical inference during generation.",
+        "confidence": 0.88
+      }
+    },
+    {
+      "id": "node-11",
+      "name": "Generation",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/LLM/GENERATION",
+      "depth": 6,
+      "position": {
+        "x": -355.9790974410463,
+        "y": -53.65521582342281,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "Producing output tokens from the model.",
+        "confidence": 0.94
+      }
+    },
+    {
+      "id": "node-12",
+      "name": "Tool Use",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/AGENT/TOOL_USE",
+      "depth": 6,
+      "position": {
+        "x": -396.4263018770644,
+        "y": -190.90884521172552,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "Calling external tools/functions during a session.",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "node-13",
+      "name": "Agent Loop",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/AGENT/LOOP",
+      "depth": 5,
+      "position": {
+        "x": -381.18697335150966,
+        "y": -353.6898236408781,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "Iterative perceive-think-act cycle of an agent.",
+        "confidence": 0.92
+      }
+    },
+    {
+      "id": "node-14",
+      "name": "Logic",
+      "version": "v1.0",
+      "category": "logic",
+      "tree_path": "LOGIC",
+      "depth": 0,
+      "position": {
+        "x": -300.0000000000003,
+        "y": -519.6152422706631,
+        "z": 0
+      },
+      "color_domain": "logic",
+      "metadata": {
+        "description": "Foundation of valid inference.",
+        "confidence": 0.99
+      }
+    },
+    {
+      "id": "node-15",
+      "name": "Mathematics",
+      "version": "v1.0",
+      "category": "mathematics",
+      "tree_path": "LOGIC/MATHEMATICS",
+      "depth": 1,
+      "position": {
+        "x": -62.305861507768086,
+        "y": -272.9798154109106,
+        "z": 0
+      },
+      "color_domain": "mathematics",
+      "metadata": {
+        "description": "Science of structure, quantity, space, change.",
+        "confidence": 0.98
+      }
+    },
+    {
+      "id": "node-16",
+      "name": "Vector",
+      "version": "v1.0",
+      "category": "mathematics",
+      "tree_path": "LOGIC/MATHEMATICS/VECTOR",
+      "depth": 2,
+      "position": {
+        "x": 26.902833691112452,
+        "y": -358.9933669852249,
+        "z": 0
+      },
+      "color_domain": "mathematics",
+      "metadata": {
+        "description": "An ordered list of numbers representing a point/direction.",
+        "confidence": 0.98
+      }
+    },
+    {
+      "id": "node-17",
+      "name": "Text",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/TEXT",
+      "depth": 2,
+      "position": {
+        "x": 160.7500507212136,
+        "y": -409.58444940345,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "Human-readable input/output language data.",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "node-18",
+      "name": "Unified Logic Layer",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/ULL",
+      "depth": 5,
+      "position": {
+        "x": 324.21469696654134,
+        "y": -406.55237088337554,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "Shared semantic layer translating neuralese into symbols.",
+        "confidence": 0.92
+      }
+    },
+    {
+      "id": "node-19",
+      "name": "Symbol",
+      "version": "v1.0",
+      "category": "logic",
+      "tree_path": "LOGIC/SYMBOL",
+      "depth": 1,
+      "position": {
+        "x": 495.74326458959695,
+        "y": -337.9920348381732,
+        "z": 0
+      },
+      "color_domain": "logic",
+      "metadata": {
+        "description": "A logical concept group — versioned, composable, readable.",
+        "confidence": 0.96
+      }
+    },
+    {
+      "id": "node-20",
+      "name": "Relation",
+      "version": "v1.0",
+      "category": "logic",
+      "tree_path": "LOGIC/RELATION",
+      "depth": 1,
+      "position": {
+        "x": 267.56038562011935,
+        "y": -82.53144883505331,
+        "z": 0
+      },
+      "color_domain": "logic",
+      "metadata": {
+        "description": "A typed link between two symbols.",
+        "confidence": 0.96
+      }
+    }
+  ],
+  "map_edges": [
+    {
+      "source": "MODEL",
+      "target": "NEURALESE",
+      "relation_type": "produces",
+      "confidence": 0.95,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "MODEL",
+      "target": "AGENT_LOOP",
+      "relation_type": "part_of",
+      "confidence": 0.95,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "MODEL",
+      "target": "REASONING",
+      "relation_type": "produces",
+      "confidence": 0.9,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "MODEL",
+      "target": "GENERATION",
+      "relation_type": "produces",
+      "confidence": 0.95,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "AGENT_LOOP",
+      "target": "REASONING",
+      "relation_type": "enables",
+      "confidence": 0.92,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "AGENT_LOOP",
+      "target": "TOOL_USE",
+      "relation_type": "enables",
+      "confidence": 0.92,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "REASONING",
+      "target": "LATENT_STATE",
+      "relation_type": "operates_on",
+      "confidence": 0.9,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "REASONING",
+      "target": "GENERATION",
+      "relation_type": "produces",
+      "confidence": 0.93,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "GENERATION",
+      "target": "TEXT",
+      "relation_type": "produces",
+      "confidence": 0.95,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "TOOL_USE",
+      "target": "TEXT",
+      "relation_type": "produces",
+      "confidence": 0.9,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "LATENT_STATE",
+      "target": "NEURALESE",
+      "relation_type": "is_encoded_as",
+      "confidence": 0.9,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "LATENT_STATE",
+      "target": "EMBEDDING",
+      "relation_type": "derived_from",
+      "confidence": 0.9,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "NEURALESE",
+      "target": "SAE",
+      "relation_type": "decomposed_by",
+      "confidence": 0.9,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "SAE",
+      "target": "FEATURE",
+      "relation_type": "produces",
+      "confidence": 0.9,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "LATENT_STATE",
+      "target": "TRANSFORMER",
+      "relation_type": "computed_by",
+      "confidence": 0.92,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "TRANSFORMER",
+      "target": "ATTENTION",
+      "relation_type": "uses",
+      "confidence": 0.94,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "TRANSFORMER",
+      "target": "NEURAL_NETWORK",
+      "relation_type": "part_of",
+      "confidence": 0.95,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "NEURAL_NETWORK",
+      "target": "MATHEMATICS",
+      "relation_type": "based_on",
+      "confidence": 0.95,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "ATTENTION",
+      "target": "VECTOR",
+      "relation_type": "operates_on",
+      "confidence": 0.9,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "EMBEDDING",
+      "target": "VECTOR",
+      "relation_type": "is_a",
+      "confidence": 0.95,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "TOKENIZATION",
+      "target": "EMBEDDING",
+      "relation_type": "produces",
+      "confidence": 0.92,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "TEXT",
+      "target": "TOKENIZATION",
+      "relation_type": "processed_by",
+      "confidence": 0.95,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "GENERATION",
+      "target": "TEXT",
+      "relation_type": "outputs",
+      "confidence": 0.95,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "LOGIC",
+      "target": "MATHEMATICS",
+      "relation_type": "enables",
+      "confidence": 0.99,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "LOGIC",
+      "target": "REASONING",
+      "relation_type": "enables",
+      "confidence": 0.95,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "LOGIC",
+      "target": "SYMBOL",
+      "relation_type": "part_of",
+      "confidence": 0.98,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "LOGIC",
+      "target": "RELATION",
+      "relation_type": "part_of",
+      "confidence": 0.98,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "SYMBOL",
+      "target": "UNIFIED_LOGIC_LAYER",
+      "relation_type": "component_of",
+      "confidence": 0.95,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "RELATION",
+      "target": "UNIFIED_LOGIC_LAYER",
+      "relation_type": "component_of",
+      "confidence": 0.95,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "UNIFIED_LOGIC_LAYER",
+      "target": "NEURALESE",
+      "relation_type": "translates",
+      "confidence": 0.9,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "MATHEMATICS",
+      "target": "VECTOR",
+      "relation_type": "includes",
+      "confidence": 0.98,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "FEATURE",
+      "target": "SYMBOL",
+      "relation_type": "maps_to",
+      "confidence": 0.85,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "SAE",
+      "target": "UNIFIED_LOGIC_LAYER",
+      "relation_type": "enables",
+      "confidence": 0.9,
+      "is_optimal_backbone": true
+    }
+  ],
+  "model_overlays": [
+    {
+      "model_name": "kilo-auto/free",
+      "version": "self",
+      "snapshot": {
+        "introspected_at": "2026-12-20T16:48:44Z"
+      }
+    }
+  ],
+  "created_at": "2026-12-20T16:48:44Z",
+  "updated_at": "2026-12-20T16:48:44Z"
+}

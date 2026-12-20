@@ -160,12 +160,13 @@ async def list_models() -> dict:
 # --------------------------------------------------------------------------- #
 class SelfMapRequest(BaseModel):
     map_name: str | None = None
+    model: str | None = None
 
 
 @app.post("/api/v1/self-map")
 async def self_map(req: SelfMapRequest) -> dict:
     try:
-        return service.self_map_nemotron(map_name=req.map_name)
+        return service.self_map_nemotron(map_name=req.map_name, model=req.model)
     except RuntimeError as exc:
         raise HTTPException(status_code=500, detail=str(exc))
 
