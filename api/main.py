@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+from typing import Any, Dict, List
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 
 from api.models import (
     Export3DRequest,
@@ -138,6 +141,33 @@ async def steer(req: SteerRequest) -> dict:
         symbol_id=req.symbol_id,
         effect=f"Applied intervention '{req.intervention}' (strength {req.strength}) to {symbol['name']}",
     )
+
+
+# --------------------------------------------------------------------------- #
+# OpenRouter models
+# --------------------------------------------------------------------------- #
+@app.get("/api/v1/models")
+async def list_models() -> dict:
+    try:
+        models = service._openrouter().list_free_models()
+    except RuntimeError as exc:
+        raise HTTPException(status_code=500, detail=str(exc))
+    return {"models": models, "default": service.nemotron_model}
+
+
+# --------------------------------------------------------------------------- #
+# Nemotron self-map
+# --------------------------------------------------------------------------- #
+class SelfMapRequest(BaseModel):
+    map_name: str | None = None
+
+
+@app.post("/api/v1/self-map")
+async def self_map(req: SelfMapRequest) -> dict:
+    try:
+        return service.self_map_nemotron(map_name=req.map_name)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=500, detail=str(exc))
 
 
 # --------------------------------------------------------------------------- #

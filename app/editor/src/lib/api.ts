@@ -46,6 +46,17 @@ export const api = {
       method: "POST",
       body: JSON.stringify(body),
     }),
+  selfMapNemotron: (body: { map_name?: string }) =>
+    request<{
+      map: any;
+      saved: any;
+      latency_ms: number;
+      usage: any;
+      model: string;
+    }>("/api/v1/self-map", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
 };
 
 // Types mirroring the Python pydantic models

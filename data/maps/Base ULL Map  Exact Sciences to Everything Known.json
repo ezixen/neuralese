@@ -1,0 +1,2639 @@
+{
+  "name": "Base ULL Map  Exact Sciences to Everything Known",
+  "description": "Base Unified Logic Layer map built from the exact sciences (LOGIC → MATHEMATICS → PHYSICS → CHEMISTRY → BIOLOGY) expanding outward to AI, neuralese, arts, history, and everything known to humans, with logical connections.",
+  "symbols": [
+    {
+      "id": "LOGIC",
+      "name": "Logic",
+      "version": "v1.0",
+      "category": "logic",
+      "description": "The foundation of all reasoning — valid inference and sound argument.",
+      "composition": [],
+      "aliases": [
+        "FORMAL_LOGIC"
+      ],
+      "confidence": 0.99,
+      "provenance": "Aristotle, Organon; Boole, Laws of Thought",
+      "tags": [
+        "foundation",
+        "reasoning",
+        "inference"
+      ],
+      "tree_path": "LOGIC",
+      "depth": 0
+    },
+    {
+      "id": "MATHEMATICS",
+      "name": "Mathematics",
+      "version": "v1.0",
+      "category": "mathematics",
+      "description": "The science of structure, quantity, space, and change — the language of exact science.",
+      "composition": [
+        "LOGIC"
+      ],
+      "aliases": [
+        "MATH"
+      ],
+      "confidence": 0.98,
+      "provenance": "Euclid, Elements; Newton/Leibniz, calculus",
+      "tags": [
+        "formal-science",
+        "language"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS",
+      "depth": 1
+    },
+    {
+      "id": "SET_THEORY",
+      "name": "Set Theory",
+      "version": "v1.0",
+      "category": "mathematics",
+      "description": "Study of sets — collections of objects; basis of modern mathematics.",
+      "composition": [
+        "LOGIC"
+      ],
+      "aliases": [],
+      "confidence": 0.97,
+      "provenance": "Georg Cantor, set theory",
+      "tags": [
+        "foundation",
+        "collection"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/SET_THEORY",
+      "depth": 2
+    },
+    {
+      "id": "PHYSICS",
+      "name": "Physics",
+      "version": "v1.0",
+      "category": "physics",
+      "description": "The natural science of matter, motion, energy, and force.",
+      "composition": [
+        "MATHEMATICS"
+      ],
+      "aliases": [
+        "NATURAL_PHILOSOPHY"
+      ],
+      "confidence": 0.98,
+      "provenance": "Galileo, Newton",
+      "tags": [
+        "exact-science",
+        "matter",
+        "energy"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS",
+      "depth": 2
+    },
+    {
+      "id": "CLASSICAL_MECHANICS",
+      "name": "Classical Mechanics",
+      "version": "v1.0",
+      "category": "physics",
+      "description": "Motion of bodies under forces — Newton's laws.",
+      "composition": [
+        "PHYSICS",
+        "MATHEMATICS"
+      ],
+      "aliases": [
+        "NEWTONIAN_MECHANICS"
+      ],
+      "confidence": 0.97,
+      "provenance": "Newton, Principia",
+      "tags": [
+        "motion",
+        "force",
+        "determinism"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/CLASSICAL_MECHANICS",
+      "depth": 3
+    },
+    {
+      "id": "GRAVITY",
+      "name": "Gravity",
+      "version": "v3.2",
+      "category": "physics",
+      "description": "Universal attractive force between masses.",
+      "composition": [
+        "MASS",
+        "DISTANCE",
+        "G_CONSTANT"
+      ],
+      "aliases": [
+        "UNIVERSAL_GRAVITATION"
+      ],
+      "confidence": 0.95,
+      "provenance": "Newton, Principia",
+      "tags": [
+        "force",
+        "inverse-square",
+        "fundamental"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/CLASSICAL_MECHANICS/GRAVITY",
+      "depth": 4
+    },
+    {
+      "id": "GENERAL_RELATIVITY",
+      "name": "General Relativity",
+      "version": "v3.0",
+      "category": "physics",
+      "description": "Gravity as spacetime curvature — Einstein's field equations.",
+      "composition": [
+        "SPACETIME_CURVATURE",
+        "STRESS_ENERGY_TENSOR",
+        "EINSTEIN_FIELD_EQUATIONS"
+      ],
+      "aliases": [
+        "GR",
+        "EINSTEIN_GRAVITY"
+      ],
+      "confidence": 0.95,
+      "provenance": "Einstein, 1915",
+      "tags": [
+        "relativity",
+        "spacetime",
+        "geometry"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY",
+      "depth": 3
+    },
+    {
+      "id": "QUANTUM_MECHANICS",
+      "name": "Quantum Mechanics",
+      "version": "v3.1",
+      "category": "physics",
+      "description": "Physics of the very small — quantized energy, wave-particle duality.",
+      "composition": [
+        "QUANTUM_STATE",
+        "SUPERPOSITION",
+        "UNCERTAINTY"
+      ],
+      "aliases": [
+        "QM"
+      ],
+      "confidence": 0.93,
+      "provenance": "Planck, Bohr, Heisenberg, Schrödinger",
+      "tags": [
+        "quantum",
+        "probabilistic",
+        "microscopic"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/QUANTUM_MECHANICS",
+      "depth": 3
+    },
+    {
+      "id": "THERMODYNAMICS",
+      "name": "Thermodynamics",
+      "version": "v1.0",
+      "category": "physics",
+      "description": "Heat, work, temperature, and energy transfer.",
+      "composition": [
+        "ENERGY",
+        "ENTROPY"
+      ],
+      "aliases": [],
+      "confidence": 0.96,
+      "provenance": "Carnot, Clausius, Kelvin",
+      "tags": [
+        "energy",
+        "entropy",
+        "laws"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/THERMODYNAMICS",
+      "depth": 3
+    },
+    {
+      "id": "ELECTROMAGNETISM",
+      "name": "Electromagnetism",
+      "version": "v1.0",
+      "category": "physics",
+      "description": "Electric and magnetic fields and their interactions.",
+      "composition": [
+        "CHARGE",
+        "FIELD"
+      ],
+      "aliases": [
+        "EM"
+      ],
+      "confidence": 0.97,
+      "provenance": "Maxwell, Maxwell's equations",
+      "tags": [
+        "field",
+        "force",
+        "unification"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/ELECTROMAGNETISM",
+      "depth": 3
+    },
+    {
+      "id": "CHEMISTRY",
+      "name": "Chemistry",
+      "version": "v1.0",
+      "category": "chemistry",
+      "description": "Study of matter, its properties, composition, and reactions.",
+      "composition": [
+        "PHYSICS"
+      ],
+      "aliases": [],
+      "confidence": 0.96,
+      "provenance": "Lavoisier, modern chemistry",
+      "tags": [
+        "matter",
+        "reaction",
+        "molecule"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/CHEMISTRY",
+      "depth": 3
+    },
+    {
+      "id": "ATOM",
+      "name": "Atom",
+      "version": "v1.0",
+      "category": "chemistry",
+      "description": "Smallest unit of an element retaining its properties.",
+      "composition": [
+        "NUCLEUS",
+        "ELECTRON"
+      ],
+      "aliases": [],
+      "confidence": 0.98,
+      "provenance": "Dalton, atomic theory",
+      "tags": [
+        "matter",
+        "particle"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/CHEMISTRY/ATOM",
+      "depth": 4
+    },
+    {
+      "id": "BIOLOGY",
+      "name": "Biology",
+      "version": "v1.0",
+      "category": "biology",
+      "description": "The study of life and living organisms.",
+      "composition": [
+        "CHEMISTRY",
+        "PHYSICS"
+      ],
+      "aliases": [
+        "LIFE_SCIENCES"
+      ],
+      "confidence": 0.95,
+      "provenance": "Darwin, evolution",
+      "tags": [
+        "life",
+        "organism",
+        "evolution"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/CHEMISTRY/BIOLOGY",
+      "depth": 4
+    },
+    {
+      "id": "EVOLUTION",
+      "name": "Evolution",
+      "version": "v1.0",
+      "category": "biology",
+      "description": "Change in heritable traits of populations over generations.",
+      "composition": [
+        "GENETICS",
+        "NATURAL_SELECTION"
+      ],
+      "aliases": [],
+      "confidence": 0.97,
+      "provenance": "Darwin, Wallace",
+      "tags": [
+        "change",
+        "heredity",
+        "species"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/CHEMISTRY/BIOLOGY/EVOLUTION",
+      "depth": 5
+    },
+    {
+      "id": "COMPUTER_SCIENCE",
+      "name": "Computer Science",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "Study of computation, algorithms, and information processing.",
+      "composition": [
+        "MATHEMATICS",
+        "LOGIC"
+      ],
+      "aliases": [
+        "CS"
+      ],
+      "confidence": 0.96,
+      "provenance": "Turing, von Neumann",
+      "tags": [
+        "computation",
+        "algorithm",
+        "information"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE",
+      "depth": 2
+    },
+    {
+      "id": "ARTIFICIAL_INTELLIGENCE",
+      "name": "Artificial Intelligence",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "Systems that perform tasks requiring human-like intelligence.",
+      "composition": [
+        "COMPUTER_SCIENCE",
+        "LOGIC",
+        "MATHEMATICS"
+      ],
+      "aliases": [
+        "AI"
+      ],
+      "confidence": 0.94,
+      "provenance": "Turing, McCarthy",
+      "tags": [
+        "intelligence",
+        "learning",
+        "automation"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI",
+      "depth": 3
+    },
+    {
+      "id": "LARGE_LANGUAGE_MODEL",
+      "name": "Large Language Model",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "AI trained on text to predict and generate language.",
+      "composition": [
+        "ARTIFICIAL_INTELLIGENCE",
+        "NEURAL_NETWORK",
+        "TRANSFORMER"
+      ],
+      "aliases": [
+        "LLM"
+      ],
+      "confidence": 0.92,
+      "provenance": "Vaswani et al., Transformer",
+      "tags": [
+        "language",
+        "neural",
+        "generative"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/LLM",
+      "depth": 4
+    },
+    {
+      "id": "NEURAL_NETWORK",
+      "name": "Neural Network",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "Computational model inspired by biological neurons.",
+      "composition": [
+        "ARTIFICIAL_INTELLIGENCE",
+        "MATHEMATICS"
+      ],
+      "aliases": [
+        "NN"
+      ],
+      "confidence": 0.95,
+      "provenance": "McCulloch & Pitts",
+      "tags": [
+        "neuron",
+        "connectionism",
+        "learning"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/NEURAL_NETWORK",
+      "depth": 4
+    },
+    {
+      "id": "TRANSFORMER",
+      "name": "Transformer",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "Neural network architecture using self-attention.",
+      "composition": [
+        "NEURAL_NETWORK",
+        "ATTENTION"
+      ],
+      "aliases": [],
+      "confidence": 0.94,
+      "provenance": "Vaswani et al., 2017",
+      "tags": [
+        "attention",
+        "architecture",
+        "sequence"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/TRANSFORMER",
+      "depth": 5
+    },
+    {
+      "id": "ATTENTION",
+      "name": "Attention",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "Mechanism to weight relevant parts of input differently.",
+      "composition": [
+        "NEURAL_NETWORK"
+      ],
+      "aliases": [
+        "SELF_ATTENTION"
+      ],
+      "confidence": 0.93,
+      "provenance": "Bahdanau; Vaswani et al.",
+      "tags": [
+        "weighting",
+        "focus"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/ATTENTION",
+      "depth": 5
+    },
+    {
+      "id": "NEURALESE",
+      "name": "Neuralese",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "The internal high-dimensional vector language of neural networks.",
+      "composition": [
+        "NEURAL_NETWORK",
+        "ACTIVATION",
+        "VECTOR"
+      ],
+      "aliases": [
+        "HIDDEN_LANGUAGE"
+      ],
+      "confidence": 0.85,
+      "provenance": "Andreas et al., 2017",
+      "tags": [
+        "internal",
+        "vector",
+        "opaque"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/NEURALESE",
+      "depth": 5
+    },
+    {
+      "id": "UNIFIED_LOGIC_LAYER",
+      "name": "Unified Logic Layer",
+      "version": "v1.0",
+      "category": "computer_science",
+      "description": "Shared semantic layer translating neuralese into human-understandable symbols.",
+      "composition": [
+        "LOGIC",
+        "SYMBOL",
+        "RELATION"
+      ],
+      "aliases": [
+        "ULL"
+      ],
+      "confidence": 0.9,
+      "provenance": "Neuralese Translator project",
+      "tags": [
+        "translation",
+        "shared-language",
+        "audit"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/ULL",
+      "depth": 5
+    },
+    {
+      "id": "SYMBOL",
+      "name": "Symbol",
+      "version": "v1.0",
+      "category": "logic",
+      "description": "A logical concept group — versioned, composable, human-readable.",
+      "composition": [
+        "LOGIC"
+      ],
+      "aliases": [
+        "KANJI"
+      ],
+      "confidence": 0.96,
+      "provenance": "Neuralese Translator project",
+      "tags": [
+        "concept",
+        "versioned",
+        "composable"
+      ],
+      "tree_path": "LOGIC/SYMBOL",
+      "depth": 1
+    },
+    {
+      "id": "RELATION",
+      "name": "Relation",
+      "version": "v1.0",
+      "category": "logic",
+      "description": "A typed link between two symbols.",
+      "composition": [
+        "LOGIC",
+        "SYMBOL"
+      ],
+      "aliases": [
+        "LINK"
+      ],
+      "confidence": 0.96,
+      "provenance": "Neuralese Translator project",
+      "tags": [
+        "link",
+        "typed",
+        "graph"
+      ],
+      "tree_path": "LOGIC/RELATION",
+      "depth": 1
+    },
+    {
+      "id": "ARTS",
+      "name": "Arts",
+      "version": "v1.0",
+      "category": "interdisciplinary",
+      "description": "Human creative expression — visual, musical, literary, performing.",
+      "composition": [
+        "LANGUAGE",
+        "COGNITION"
+      ],
+      "aliases": [],
+      "confidence": 0.8,
+      "provenance": "Human culture",
+      "tags": [
+        "creativity",
+        "expression",
+        "culture"
+      ],
+      "tree_path": "LOGIC/COGNITION/ARTS",
+      "depth": 3
+    },
+    {
+      "id": "HISTORY",
+      "name": "History",
+      "version": "v1.0",
+      "category": "interdisciplinary",
+      "description": "Study of past events and their causal connections.",
+      "composition": [
+        "TIME",
+        "HUMAN_SOCIETY",
+        "RECORD"
+      ],
+      "aliases": [],
+      "confidence": 0.85,
+      "provenance": "Herodotus, historiography",
+      "tags": [
+        "past",
+        "narrative",
+        "causality"
+      ],
+      "tree_path": "LOGIC/COGNITION/HISTORY",
+      "depth": 3
+    },
+    {
+      "id": "PHILOSOPHY",
+      "name": "Philosophy",
+      "version": "v1.0",
+      "category": "philosophy",
+      "description": "Study of fundamental questions about existence, knowledge, values.",
+      "composition": [
+        "LOGIC",
+        "COGNITION"
+      ],
+      "aliases": [],
+      "confidence": 0.9,
+      "provenance": "Socrates, Plato, Aristotle",
+      "tags": [
+        "wisdom",
+        "inquiry",
+        "ethics"
+      ],
+      "tree_path": "LOGIC/PHILOSOPHY",
+      "depth": 1
+    },
+    {
+      "id": "LANGUAGE",
+      "name": "Language",
+      "version": "v1.0",
+      "category": "linguistics",
+      "description": "System of communication using symbols and grammar.",
+      "composition": [
+        "COGNITION",
+        "SYMBOL"
+      ],
+      "aliases": [],
+      "confidence": 0.93,
+      "provenance": "Human cognition",
+      "tags": [
+        "communication",
+        "symbol",
+        "grammar"
+      ],
+      "tree_path": "LOGIC/COGNITION/LANGUAGE",
+      "depth": 2
+    },
+    {
+      "id": "COGNITION",
+      "name": "Cognition",
+      "version": "v1.0",
+      "category": "interdisciplinary",
+      "description": "Mental processes of knowing — perception, memory, reasoning.",
+      "composition": [
+        "NEURAL_NETWORK",
+        "PSYCHOLOGY"
+      ],
+      "aliases": [],
+      "confidence": 0.85,
+      "provenance": "Cognitive science",
+      "tags": [
+        "mind",
+        "thinking",
+        "process"
+      ],
+      "tree_path": "LOGIC/COGNITION",
+      "depth": 1
+    },
+    {
+      "id": "PSYCHOLOGY",
+      "name": "Psychology",
+      "version": "v1.0",
+      "category": "interdisciplinary",
+      "description": "Science of mind and behavior.",
+      "composition": [
+        "BIOLOGY",
+        "COGNITION"
+      ],
+      "aliases": [],
+      "confidence": 0.88,
+      "provenance": "Wundt, James",
+      "tags": [
+        "mind",
+        "behavior",
+        "science"
+      ],
+      "tree_path": "LOGIC/COGNITION/PSYCHOLOGY",
+      "depth": 2
+    },
+    {
+      "id": "HUMAN_SOCIETY",
+      "name": "Human Society",
+      "version": "v1.0",
+      "category": "interdisciplinary",
+      "description": "Organized groups of humans with shared culture and institutions.",
+      "composition": [
+        "LANGUAGE",
+        "PSYCHOLOGY"
+      ],
+      "aliases": [
+        "SOCIETY"
+      ],
+      "confidence": 0.85,
+      "provenance": "Sociology, anthropology",
+      "tags": [
+        "culture",
+        "institution",
+        "group"
+      ],
+      "tree_path": "LOGIC/COGNITION/HUMAN_SOCIETY",
+      "depth": 2
+    },
+    {
+      "id": "ECONOMICS",
+      "name": "Economics",
+      "version": "v1.0",
+      "category": "interdisciplinary",
+      "description": "Study of production, distribution, and consumption of goods/services.",
+      "composition": [
+        "MATHEMATICS",
+        "HUMAN_SOCIETY"
+      ],
+      "aliases": [],
+      "confidence": 0.85,
+      "provenance": "Smith, Ricardo",
+      "tags": [
+        "value",
+        "market",
+        "allocation"
+      ],
+      "tree_path": "LOGIC/MATHEMATICS/HUMAN_SOCIETY/ECONOMICS",
+      "depth": 4
+    },
+    {
+      "id": "ETHICS",
+      "name": "Ethics",
+      "version": "v1.0",
+      "category": "philosophy",
+      "description": "Moral principles governing behavior.",
+      "composition": [
+        "PHILOSOPHY",
+        "HUMAN_SOCIETY"
+      ],
+      "aliases": [
+        "MORALITY"
+      ],
+      "confidence": 0.88,
+      "provenance": "Aristotle, Kant",
+      "tags": [
+        "right",
+        "wrong",
+        "value"
+      ],
+      "tree_path": "LOGIC/PHILOSOPHY/ETHICS",
+      "depth": 3
+    }
+  ],
+  "nodes": [
+    {
+      "symbol_id": "LOGIC",
+      "name": "Logic",
+      "prerequisites": [],
+      "dependents": [
+        "MATHEMATICS",
+        "SET_THEORY",
+        "SYMBOL",
+        "RELATION",
+        "PHILOSOPHY",
+        "UNIFIED_LOGIC_LAYER",
+        "COGNITION"
+      ],
+      "status": "established",
+      "confidence": 0.99,
+      "tree_path": "LOGIC",
+      "depth": 0,
+      "metadata": {
+        "description": "The foundation of all reasoning — valid inference and sound argument.",
+        "provenance": "Aristotle, Organon; Boole, Laws of Thought",
+        "tags": [
+          "foundation",
+          "reasoning",
+          "inference"
+        ]
+      }
+    },
+    {
+      "symbol_id": "MATHEMATICS",
+      "name": "Mathematics",
+      "prerequisites": [
+        "LOGIC"
+      ],
+      "dependents": [
+        "PHYSICS",
+        "COMPUTER_SCIENCE",
+        "ECONOMICS"
+      ],
+      "status": "established",
+      "confidence": 0.98,
+      "tree_path": "LOGIC/MATHEMATICS",
+      "depth": 1,
+      "metadata": {
+        "description": "The science of structure, quantity, space, and change — the language of exact science.",
+        "provenance": "Euclid, Elements; Newton/Leibniz, calculus",
+        "tags": [
+          "formal-science",
+          "language"
+        ]
+      }
+    },
+    {
+      "symbol_id": "SET_THEORY",
+      "name": "Set Theory",
+      "prerequisites": [
+        "LOGIC"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.97,
+      "tree_path": "LOGIC/MATHEMATICS/SET_THEORY",
+      "depth": 2,
+      "metadata": {
+        "description": "Study of sets — collections of objects; basis of modern mathematics.",
+        "provenance": "Georg Cantor, set theory",
+        "tags": [
+          "foundation",
+          "collection"
+        ]
+      }
+    },
+    {
+      "symbol_id": "PHYSICS",
+      "name": "Physics",
+      "prerequisites": [
+        "MATHEMATICS"
+      ],
+      "dependents": [
+        "CHEMISTRY",
+        "CLASSICAL_MECHANICS",
+        "GENERAL_RELATIVITY",
+        "QUANTUM_MECHANICS",
+        "THERMODYNAMICS",
+        "ELECTROMAGNETISM"
+      ],
+      "status": "established",
+      "confidence": 0.98,
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS",
+      "depth": 2,
+      "metadata": {
+        "description": "The natural science of matter, motion, energy, and force.",
+        "provenance": "Galileo, Newton",
+        "tags": [
+          "exact-science",
+          "matter",
+          "energy"
+        ]
+      }
+    },
+    {
+      "symbol_id": "CLASSICAL_MECHANICS",
+      "name": "Classical Mechanics",
+      "prerequisites": [
+        "PHYSICS",
+        "MATHEMATICS"
+      ],
+      "dependents": [
+        "GRAVITY"
+      ],
+      "status": "established",
+      "confidence": 0.97,
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/CLASSICAL_MECHANICS",
+      "depth": 3,
+      "metadata": {
+        "description": "Motion of bodies under forces — Newton's laws.",
+        "provenance": "Newton, Principia",
+        "tags": [
+          "motion",
+          "force",
+          "determinism"
+        ]
+      }
+    },
+    {
+      "symbol_id": "GRAVITY",
+      "name": "Gravity",
+      "prerequisites": [
+        "MASS",
+        "DISTANCE",
+        "G_CONSTANT"
+      ],
+      "dependents": [
+        "GENERAL_RELATIVITY"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/CLASSICAL_MECHANICS/GRAVITY",
+      "depth": 4,
+      "metadata": {
+        "description": "Universal attractive force between masses.",
+        "provenance": "Newton, Principia",
+        "tags": [
+          "force",
+          "inverse-square",
+          "fundamental"
+        ]
+      }
+    },
+    {
+      "symbol_id": "GENERAL_RELATIVITY",
+      "name": "General Relativity",
+      "prerequisites": [
+        "SPACETIME_CURVATURE",
+        "STRESS_ENERGY_TENSOR",
+        "EINSTEIN_FIELD_EQUATIONS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY",
+      "depth": 3,
+      "metadata": {
+        "description": "Gravity as spacetime curvature — Einstein's field equations.",
+        "provenance": "Einstein, 1915",
+        "tags": [
+          "relativity",
+          "spacetime",
+          "geometry"
+        ]
+      }
+    },
+    {
+      "symbol_id": "QUANTUM_MECHANICS",
+      "name": "Quantum Mechanics",
+      "prerequisites": [
+        "QUANTUM_STATE",
+        "SUPERPOSITION",
+        "UNCERTAINTY"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.93,
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/QUANTUM_MECHANICS",
+      "depth": 3,
+      "metadata": {
+        "description": "Physics of the very small — quantized energy, wave-particle duality.",
+        "provenance": "Planck, Bohr, Heisenberg, Schrödinger",
+        "tags": [
+          "quantum",
+          "probabilistic",
+          "microscopic"
+        ]
+      }
+    },
+    {
+      "symbol_id": "THERMODYNAMICS",
+      "name": "Thermodynamics",
+      "prerequisites": [
+        "ENERGY",
+        "ENTROPY"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.96,
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/THERMODYNAMICS",
+      "depth": 3,
+      "metadata": {
+        "description": "Heat, work, temperature, and energy transfer.",
+        "provenance": "Carnot, Clausius, Kelvin",
+        "tags": [
+          "energy",
+          "entropy",
+          "laws"
+        ]
+      }
+    },
+    {
+      "symbol_id": "ELECTROMAGNETISM",
+      "name": "Electromagnetism",
+      "prerequisites": [
+        "CHARGE",
+        "FIELD"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.97,
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/ELECTROMAGNETISM",
+      "depth": 3,
+      "metadata": {
+        "description": "Electric and magnetic fields and their interactions.",
+        "provenance": "Maxwell, Maxwell's equations",
+        "tags": [
+          "field",
+          "force",
+          "unification"
+        ]
+      }
+    },
+    {
+      "symbol_id": "CHEMISTRY",
+      "name": "Chemistry",
+      "prerequisites": [
+        "PHYSICS"
+      ],
+      "dependents": [
+        "ATOM",
+        "BIOLOGY"
+      ],
+      "status": "established",
+      "confidence": 0.96,
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/CHEMISTRY",
+      "depth": 3,
+      "metadata": {
+        "description": "Study of matter, its properties, composition, and reactions.",
+        "provenance": "Lavoisier, modern chemistry",
+        "tags": [
+          "matter",
+          "reaction",
+          "molecule"
+        ]
+      }
+    },
+    {
+      "symbol_id": "ATOM",
+      "name": "Atom",
+      "prerequisites": [
+        "NUCLEUS",
+        "ELECTRON"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.98,
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/CHEMISTRY/ATOM",
+      "depth": 4,
+      "metadata": {
+        "description": "Smallest unit of an element retaining its properties.",
+        "provenance": "Dalton, atomic theory",
+        "tags": [
+          "matter",
+          "particle"
+        ]
+      }
+    },
+    {
+      "symbol_id": "BIOLOGY",
+      "name": "Biology",
+      "prerequisites": [
+        "CHEMISTRY",
+        "PHYSICS"
+      ],
+      "dependents": [
+        "EVOLUTION",
+        "PSYCHOLOGY"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/CHEMISTRY/BIOLOGY",
+      "depth": 4,
+      "metadata": {
+        "description": "The study of life and living organisms.",
+        "provenance": "Darwin, evolution",
+        "tags": [
+          "life",
+          "organism",
+          "evolution"
+        ]
+      }
+    },
+    {
+      "symbol_id": "EVOLUTION",
+      "name": "Evolution",
+      "prerequisites": [
+        "GENETICS",
+        "NATURAL_SELECTION"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.97,
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/CHEMISTRY/BIOLOGY/EVOLUTION",
+      "depth": 5,
+      "metadata": {
+        "description": "Change in heritable traits of populations over generations.",
+        "provenance": "Darwin, Wallace",
+        "tags": [
+          "change",
+          "heredity",
+          "species"
+        ]
+      }
+    },
+    {
+      "symbol_id": "COMPUTER_SCIENCE",
+      "name": "Computer Science",
+      "prerequisites": [
+        "MATHEMATICS",
+        "LOGIC"
+      ],
+      "dependents": [
+        "ARTIFICIAL_INTELLIGENCE"
+      ],
+      "status": "established",
+      "confidence": 0.96,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE",
+      "depth": 2,
+      "metadata": {
+        "description": "Study of computation, algorithms, and information processing.",
+        "provenance": "Turing, von Neumann",
+        "tags": [
+          "computation",
+          "algorithm",
+          "information"
+        ]
+      }
+    },
+    {
+      "symbol_id": "ARTIFICIAL_INTELLIGENCE",
+      "name": "Artificial Intelligence",
+      "prerequisites": [
+        "COMPUTER_SCIENCE",
+        "LOGIC",
+        "MATHEMATICS"
+      ],
+      "dependents": [
+        "NEURAL_NETWORK",
+        "LARGE_LANGUAGE_MODEL"
+      ],
+      "status": "established",
+      "confidence": 0.94,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI",
+      "depth": 3,
+      "metadata": {
+        "description": "Systems that perform tasks requiring human-like intelligence.",
+        "provenance": "Turing, McCarthy",
+        "tags": [
+          "intelligence",
+          "learning",
+          "automation"
+        ]
+      }
+    },
+    {
+      "symbol_id": "LARGE_LANGUAGE_MODEL",
+      "name": "Large Language Model",
+      "prerequisites": [
+        "ARTIFICIAL_INTELLIGENCE",
+        "NEURAL_NETWORK",
+        "TRANSFORMER"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.92,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/LLM",
+      "depth": 4,
+      "metadata": {
+        "description": "AI trained on text to predict and generate language.",
+        "provenance": "Vaswani et al., Transformer",
+        "tags": [
+          "language",
+          "neural",
+          "generative"
+        ]
+      }
+    },
+    {
+      "symbol_id": "NEURAL_NETWORK",
+      "name": "Neural Network",
+      "prerequisites": [
+        "ARTIFICIAL_INTELLIGENCE",
+        "MATHEMATICS"
+      ],
+      "dependents": [
+        "TRANSFORMER",
+        "ATTENTION",
+        "NEURALESE"
+      ],
+      "status": "established",
+      "confidence": 0.95,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/NEURAL_NETWORK",
+      "depth": 4,
+      "metadata": {
+        "description": "Computational model inspired by biological neurons.",
+        "provenance": "McCulloch & Pitts",
+        "tags": [
+          "neuron",
+          "connectionism",
+          "learning"
+        ]
+      }
+    },
+    {
+      "symbol_id": "TRANSFORMER",
+      "name": "Transformer",
+      "prerequisites": [
+        "NEURAL_NETWORK",
+        "ATTENTION"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.94,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/TRANSFORMER",
+      "depth": 5,
+      "metadata": {
+        "description": "Neural network architecture using self-attention.",
+        "provenance": "Vaswani et al., 2017",
+        "tags": [
+          "attention",
+          "architecture",
+          "sequence"
+        ]
+      }
+    },
+    {
+      "symbol_id": "ATTENTION",
+      "name": "Attention",
+      "prerequisites": [
+        "NEURAL_NETWORK"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.93,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/ATTENTION",
+      "depth": 5,
+      "metadata": {
+        "description": "Mechanism to weight relevant parts of input differently.",
+        "provenance": "Bahdanau; Vaswani et al.",
+        "tags": [
+          "weighting",
+          "focus"
+        ]
+      }
+    },
+    {
+      "symbol_id": "NEURALESE",
+      "name": "Neuralese",
+      "prerequisites": [
+        "NEURAL_NETWORK",
+        "ACTIVATION",
+        "VECTOR"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.85,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/NEURALESE",
+      "depth": 5,
+      "metadata": {
+        "description": "The internal high-dimensional vector language of neural networks.",
+        "provenance": "Andreas et al., 2017",
+        "tags": [
+          "internal",
+          "vector",
+          "opaque"
+        ]
+      }
+    },
+    {
+      "symbol_id": "UNIFIED_LOGIC_LAYER",
+      "name": "Unified Logic Layer",
+      "prerequisites": [
+        "LOGIC",
+        "SYMBOL",
+        "RELATION"
+      ],
+      "dependents": [
+        "NEURALESE"
+      ],
+      "status": "established",
+      "confidence": 0.9,
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/ULL",
+      "depth": 5,
+      "metadata": {
+        "description": "Shared semantic layer translating neuralese into human-understandable symbols.",
+        "provenance": "Neuralese Translator project",
+        "tags": [
+          "translation",
+          "shared-language",
+          "audit"
+        ]
+      }
+    },
+    {
+      "symbol_id": "SYMBOL",
+      "name": "Symbol",
+      "prerequisites": [
+        "LOGIC"
+      ],
+      "dependents": [
+        "UNIFIED_LOGIC_LAYER"
+      ],
+      "status": "established",
+      "confidence": 0.96,
+      "tree_path": "LOGIC/SYMBOL",
+      "depth": 1,
+      "metadata": {
+        "description": "A logical concept group — versioned, composable, human-readable.",
+        "provenance": "Neuralese Translator project",
+        "tags": [
+          "concept",
+          "versioned",
+          "composable"
+        ]
+      }
+    },
+    {
+      "symbol_id": "RELATION",
+      "name": "Relation",
+      "prerequisites": [
+        "LOGIC",
+        "SYMBOL"
+      ],
+      "dependents": [
+        "UNIFIED_LOGIC_LAYER"
+      ],
+      "status": "established",
+      "confidence": 0.96,
+      "tree_path": "LOGIC/RELATION",
+      "depth": 1,
+      "metadata": {
+        "description": "A typed link between two symbols.",
+        "provenance": "Neuralese Translator project",
+        "tags": [
+          "link",
+          "typed",
+          "graph"
+        ]
+      }
+    },
+    {
+      "symbol_id": "ARTS",
+      "name": "Arts",
+      "prerequisites": [
+        "LANGUAGE",
+        "COGNITION"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.8,
+      "tree_path": "LOGIC/COGNITION/ARTS",
+      "depth": 3,
+      "metadata": {
+        "description": "Human creative expression — visual, musical, literary, performing.",
+        "provenance": "Human culture",
+        "tags": [
+          "creativity",
+          "expression",
+          "culture"
+        ]
+      }
+    },
+    {
+      "symbol_id": "HISTORY",
+      "name": "History",
+      "prerequisites": [
+        "TIME",
+        "HUMAN_SOCIETY",
+        "RECORD"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.85,
+      "tree_path": "LOGIC/COGNITION/HISTORY",
+      "depth": 3,
+      "metadata": {
+        "description": "Study of past events and their causal connections.",
+        "provenance": "Herodotus, historiography",
+        "tags": [
+          "past",
+          "narrative",
+          "causality"
+        ]
+      }
+    },
+    {
+      "symbol_id": "PHILOSOPHY",
+      "name": "Philosophy",
+      "prerequisites": [
+        "LOGIC",
+        "COGNITION"
+      ],
+      "dependents": [
+        "ETHICS"
+      ],
+      "status": "established",
+      "confidence": 0.9,
+      "tree_path": "LOGIC/PHILOSOPHY",
+      "depth": 1,
+      "metadata": {
+        "description": "Study of fundamental questions about existence, knowledge, values.",
+        "provenance": "Socrates, Plato, Aristotle",
+        "tags": [
+          "wisdom",
+          "inquiry",
+          "ethics"
+        ]
+      }
+    },
+    {
+      "symbol_id": "LANGUAGE",
+      "name": "Language",
+      "prerequisites": [
+        "COGNITION",
+        "SYMBOL"
+      ],
+      "dependents": [
+        "ARTS"
+      ],
+      "status": "established",
+      "confidence": 0.93,
+      "tree_path": "LOGIC/COGNITION/LANGUAGE",
+      "depth": 2,
+      "metadata": {
+        "description": "System of communication using symbols and grammar.",
+        "provenance": "Human cognition",
+        "tags": [
+          "communication",
+          "symbol",
+          "grammar"
+        ]
+      }
+    },
+    {
+      "symbol_id": "COGNITION",
+      "name": "Cognition",
+      "prerequisites": [
+        "NEURAL_NETWORK",
+        "PSYCHOLOGY"
+      ],
+      "dependents": [
+        "PSYCHOLOGY",
+        "LANGUAGE",
+        "ARTS",
+        "HISTORY"
+      ],
+      "status": "established",
+      "confidence": 0.85,
+      "tree_path": "LOGIC/COGNITION",
+      "depth": 1,
+      "metadata": {
+        "description": "Mental processes of knowing — perception, memory, reasoning.",
+        "provenance": "Cognitive science",
+        "tags": [
+          "mind",
+          "thinking",
+          "process"
+        ]
+      }
+    },
+    {
+      "symbol_id": "PSYCHOLOGY",
+      "name": "Psychology",
+      "prerequisites": [
+        "BIOLOGY",
+        "COGNITION"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.88,
+      "tree_path": "LOGIC/COGNITION/PSYCHOLOGY",
+      "depth": 2,
+      "metadata": {
+        "description": "Science of mind and behavior.",
+        "provenance": "Wundt, James",
+        "tags": [
+          "mind",
+          "behavior",
+          "science"
+        ]
+      }
+    },
+    {
+      "symbol_id": "HUMAN_SOCIETY",
+      "name": "Human Society",
+      "prerequisites": [
+        "LANGUAGE",
+        "PSYCHOLOGY"
+      ],
+      "dependents": [
+        "HISTORY",
+        "ECONOMICS",
+        "ETHICS"
+      ],
+      "status": "established",
+      "confidence": 0.85,
+      "tree_path": "LOGIC/COGNITION/HUMAN_SOCIETY",
+      "depth": 2,
+      "metadata": {
+        "description": "Organized groups of humans with shared culture and institutions.",
+        "provenance": "Sociology, anthropology",
+        "tags": [
+          "culture",
+          "institution",
+          "group"
+        ]
+      }
+    },
+    {
+      "symbol_id": "ECONOMICS",
+      "name": "Economics",
+      "prerequisites": [
+        "MATHEMATICS",
+        "HUMAN_SOCIETY"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.85,
+      "tree_path": "LOGIC/MATHEMATICS/HUMAN_SOCIETY/ECONOMICS",
+      "depth": 4,
+      "metadata": {
+        "description": "Study of production, distribution, and consumption of goods/services.",
+        "provenance": "Smith, Ricardo",
+        "tags": [
+          "value",
+          "market",
+          "allocation"
+        ]
+      }
+    },
+    {
+      "symbol_id": "ETHICS",
+      "name": "Ethics",
+      "prerequisites": [
+        "PHILOSOPHY",
+        "HUMAN_SOCIETY"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.88,
+      "tree_path": "LOGIC/PHILOSOPHY/ETHICS",
+      "depth": 3,
+      "metadata": {
+        "description": "Moral principles governing behavior.",
+        "provenance": "Aristotle, Kant",
+        "tags": [
+          "right",
+          "wrong",
+          "value"
+        ]
+      }
+    }
+  ],
+  "relations": [
+    {
+      "source": "LOGIC",
+      "target": "MATHEMATICS",
+      "relation_type": "enables",
+      "confidence": 0.99,
+      "evidence": "Mathematics built on formal logic"
+    },
+    {
+      "source": "LOGIC",
+      "target": "SET_THEORY",
+      "relation_type": "part_of",
+      "confidence": 0.97
+    },
+    {
+      "source": "LOGIC",
+      "target": "SYMBOL",
+      "relation_type": "part_of",
+      "confidence": 0.98
+    },
+    {
+      "source": "LOGIC",
+      "target": "RELATION",
+      "relation_type": "part_of",
+      "confidence": 0.98
+    },
+    {
+      "source": "LOGIC",
+      "target": "PHILOSOPHY",
+      "relation_type": "enables",
+      "confidence": 0.9
+    },
+    {
+      "source": "MATHEMATICS",
+      "target": "PHYSICS",
+      "relation_type": "enables",
+      "confidence": 0.99
+    },
+    {
+      "source": "MATHEMATICS",
+      "target": "COMPUTER_SCIENCE",
+      "relation_type": "enables",
+      "confidence": 0.98
+    },
+    {
+      "source": "MATHEMATICS",
+      "target": "ECONOMICS",
+      "relation_type": "enables",
+      "confidence": 0.85
+    },
+    {
+      "source": "PHYSICS",
+      "target": "CHEMISTRY",
+      "relation_type": "enables",
+      "confidence": 0.96
+    },
+    {
+      "source": "PHYSICS",
+      "target": "CLASSICAL_MECHANICS",
+      "relation_type": "part_of",
+      "confidence": 0.98
+    },
+    {
+      "source": "CLASSICAL_MECHANICS",
+      "target": "GRAVITY",
+      "relation_type": "includes",
+      "confidence": 0.97
+    },
+    {
+      "source": "GRAVITY",
+      "target": "GENERAL_RELATIVITY",
+      "relation_type": "evolves_into",
+      "confidence": 0.9
+    },
+    {
+      "source": "PHYSICS",
+      "target": "GENERAL_RELATIVITY",
+      "relation_type": "includes",
+      "confidence": 0.95
+    },
+    {
+      "source": "PHYSICS",
+      "target": "QUANTUM_MECHANICS",
+      "relation_type": "includes",
+      "confidence": 0.94
+    },
+    {
+      "source": "PHYSICS",
+      "target": "THERMODYNAMICS",
+      "relation_type": "includes",
+      "confidence": 0.95
+    },
+    {
+      "source": "PHYSICS",
+      "target": "ELECTROMAGNETISM",
+      "relation_type": "includes",
+      "confidence": 0.95
+    },
+    {
+      "source": "CHEMISTRY",
+      "target": "ATOM",
+      "relation_type": "includes",
+      "confidence": 0.98
+    },
+    {
+      "source": "CHEMISTRY",
+      "target": "BIOLOGY",
+      "relation_type": "enables",
+      "confidence": 0.94
+    },
+    {
+      "source": "BIOLOGY",
+      "target": "EVOLUTION",
+      "relation_type": "includes",
+      "confidence": 0.97
+    },
+    {
+      "source": "BIOLOGY",
+      "target": "PSYCHOLOGY",
+      "relation_type": "enables",
+      "confidence": 0.85
+    },
+    {
+      "source": "COMPUTER_SCIENCE",
+      "target": "ARTIFICIAL_INTELLIGENCE",
+      "relation_type": "includes",
+      "confidence": 0.97
+    },
+    {
+      "source": "ARTIFICIAL_INTELLIGENCE",
+      "target": "NEURAL_NETWORK",
+      "relation_type": "includes",
+      "confidence": 0.96
+    },
+    {
+      "source": "ARTIFICIAL_INTELLIGENCE",
+      "target": "LARGE_LANGUAGE_MODEL",
+      "relation_type": "includes",
+      "confidence": 0.93
+    },
+    {
+      "source": "NEURAL_NETWORK",
+      "target": "TRANSFORMER",
+      "relation_type": "evolves_into",
+      "confidence": 0.94
+    },
+    {
+      "source": "NEURAL_NETWORK",
+      "target": "ATTENTION",
+      "relation_type": "includes",
+      "confidence": 0.95
+    },
+    {
+      "source": "NEURAL_NETWORK",
+      "target": "NEURALESE",
+      "relation_type": "produces",
+      "confidence": 0.88
+    },
+    {
+      "source": "LOGIC",
+      "target": "UNIFIED_LOGIC_LAYER",
+      "relation_type": "enables",
+      "confidence": 0.92
+    },
+    {
+      "source": "SYMBOL",
+      "target": "UNIFIED_LOGIC_LAYER",
+      "relation_type": "component_of",
+      "confidence": 0.95
+    },
+    {
+      "source": "RELATION",
+      "target": "UNIFIED_LOGIC_LAYER",
+      "relation_type": "component_of",
+      "confidence": 0.95
+    },
+    {
+      "source": "UNIFIED_LOGIC_LAYER",
+      "target": "NEURALESE",
+      "relation_type": "translates",
+      "confidence": 0.9
+    },
+    {
+      "source": "LOGIC",
+      "target": "COGNITION",
+      "relation_type": "enables",
+      "confidence": 0.85
+    },
+    {
+      "source": "COGNITION",
+      "target": "PSYCHOLOGY",
+      "relation_type": "part_of",
+      "confidence": 0.9
+    },
+    {
+      "source": "COGNITION",
+      "target": "LANGUAGE",
+      "relation_type": "produces",
+      "confidence": 0.92
+    },
+    {
+      "source": "LANGUAGE",
+      "target": "ARTS",
+      "relation_type": "enables",
+      "confidence": 0.85
+    },
+    {
+      "source": "COGNITION",
+      "target": "ARTS",
+      "relation_type": "enables",
+      "confidence": 0.8
+    },
+    {
+      "source": "COGNITION",
+      "target": "HISTORY",
+      "relation_type": "enables",
+      "confidence": 0.82
+    },
+    {
+      "source": "HUMAN_SOCIETY",
+      "target": "HISTORY",
+      "relation_type": "produces",
+      "confidence": 0.9
+    },
+    {
+      "source": "HUMAN_SOCIETY",
+      "target": "ECONOMICS",
+      "relation_type": "produces",
+      "confidence": 0.88
+    },
+    {
+      "source": "PHILOSOPHY",
+      "target": "ETHICS",
+      "relation_type": "includes",
+      "confidence": 0.95
+    },
+    {
+      "source": "HUMAN_SOCIETY",
+      "target": "ETHICS",
+      "relation_type": "enables",
+      "confidence": 0.85
+    }
+  ],
+  "map_nodes": [
+    {
+      "id": "node-0",
+      "name": "Logic",
+      "version": "v1.0",
+      "category": "logic",
+      "tree_path": "LOGIC",
+      "depth": 0,
+      "position": {
+        "x": 260.0,
+        "y": 0.0,
+        "z": 0
+      },
+      "color_domain": "logic",
+      "metadata": {
+        "description": "The foundation of all reasoning — valid inference and sound argument.",
+        "confidence": 0.99
+      }
+    },
+    {
+      "id": "node-1",
+      "name": "Mathematics",
+      "version": "v1.0",
+      "category": "mathematics",
+      "tree_path": "LOGIC/MATHEMATICS",
+      "depth": 1,
+      "position": {
+        "x": 324.0364700966932,
+        "y": 62.452910638935364,
+        "z": 0
+      },
+      "color_domain": "mathematics",
+      "metadata": {
+        "description": "The science of structure, quantity, space, and change — the language of exact science.",
+        "confidence": 0.98
+      }
+    },
+    {
+      "id": "node-2",
+      "name": "Set Theory",
+      "version": "v1.0",
+      "category": "mathematics",
+      "tree_path": "LOGIC/MATHEMATICS/SET_THEORY",
+      "depth": 2,
+      "position": {
+        "x": 371.3471732064291,
+        "y": 148.664982264131,
+        "z": 0
+      },
+      "color_domain": "mathematics",
+      "metadata": {
+        "description": "Study of sets — collections of objects; basis of modern mathematics.",
+        "confidence": 0.97
+      }
+    },
+    {
+      "id": "node-3",
+      "name": "Physics",
+      "version": "v1.0",
+      "category": "physics",
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS",
+      "depth": 2,
+      "position": {
+        "x": 395.3891604306552,
+        "y": 254.10118420413085,
+        "z": 0
+      },
+      "color_domain": "physics",
+      "metadata": {
+        "description": "The natural science of matter, motion, energy, and force.",
+        "confidence": 0.98
+      }
+    },
+    {
+      "id": "node-4",
+      "name": "Classical Mechanics",
+      "version": "v1.0",
+      "category": "physics",
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/CLASSICAL_MECHANICS",
+      "depth": 3,
+      "position": {
+        "x": 390.8163805767379,
+        "y": 372.64266620034044,
+        "z": 0
+      },
+      "color_domain": "physics",
+      "metadata": {
+        "description": "Motion of bodies under forces — Newton's laws.",
+        "confidence": 0.97
+      }
+    },
+    {
+      "id": "node-5",
+      "name": "Gravity",
+      "version": "v3.2",
+      "category": "physics",
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/CLASSICAL_MECHANICS/GRAVITY",
+      "depth": 4,
+      "position": {
+        "x": 150.81479648851152,
+        "y": 211.78974753308728,
+        "z": 0
+      },
+      "color_domain": "physics",
+      "metadata": {
+        "description": "Universal attractive force between masses.",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "node-6",
+      "name": "General Relativity",
+      "version": "v3.0",
+      "category": "physics",
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY",
+      "depth": 3,
+      "position": {
+        "x": 137.08695429062251,
+        "y": 300.17855846699103,
+        "z": 0
+      },
+      "color_domain": "physics",
+      "metadata": {
+        "description": "Gravity as spacetime curvature — Einstein's field equations.",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "node-7",
+      "name": "Quantum Mechanics",
+      "version": "v3.1",
+      "category": "physics",
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/QUANTUM_MECHANICS",
+      "depth": 3,
+      "position": {
+        "x": 94.3035742037709,
+        "y": 388.72462732941665,
+        "z": 0
+      },
+      "color_domain": "physics",
+      "metadata": {
+        "description": "Physics of the very small — quantized energy, wave-particle duality.",
+        "confidence": 0.93
+      }
+    },
+    {
+      "id": "node-8",
+      "name": "Thermodynamics",
+      "version": "v1.0",
+      "category": "physics",
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/THERMODYNAMICS",
+      "depth": 3,
+      "position": {
+        "x": 22.36350043715893,
+        "y": 469.4676494160137,
+        "z": 0
+      },
+      "color_domain": "physics",
+      "metadata": {
+        "description": "Heat, work, temperature, and energy transfer.",
+        "confidence": 0.96
+      }
+    },
+    {
+      "id": "node-9",
+      "name": "Electromagnetism",
+      "version": "v1.0",
+      "category": "physics",
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/ELECTROMAGNETISM",
+      "depth": 3,
+      "position": {
+        "x": -76.8500126675739,
+        "y": 534.5035786157038,
+        "z": 0
+      },
+      "color_domain": "physics",
+      "metadata": {
+        "description": "Electric and magnetic fields and their interactions.",
+        "confidence": 0.97
+      }
+    },
+    {
+      "id": "node-10",
+      "name": "Chemistry",
+      "version": "v1.0",
+      "category": "chemistry",
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/CHEMISTRY",
+      "depth": 3,
+      "position": {
+        "x": -85.03767046252963,
+        "y": 245.7002128658138,
+        "z": 0
+      },
+      "color_domain": "chemistry",
+      "metadata": {
+        "description": "Study of matter, its properties, composition, and reactions.",
+        "confidence": 0.96
+      }
+    },
+    {
+      "id": "node-11",
+      "name": "Atom",
+      "version": "v1.0",
+      "category": "chemistry",
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/CHEMISTRY/ATOM",
+      "depth": 4,
+      "position": {
+        "x": -164.99999999999991,
+        "y": 285.78838324886476,
+        "z": 0
+      },
+      "color_domain": "chemistry",
+      "metadata": {
+        "description": "Smallest unit of an element retaining its properties.",
+        "confidence": 0.98
+      }
+    },
+    {
+      "id": "node-12",
+      "name": "Biology",
+      "version": "v1.0",
+      "category": "biology",
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/CHEMISTRY/BIOLOGY",
+      "depth": 4,
+      "position": {
+        "x": -261.944293578114,
+        "y": 302.2998297417033,
+        "z": 0
+      },
+      "color_domain": "biology",
+      "metadata": {
+        "description": "The study of life and living organisms.",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "node-13",
+      "name": "Evolution",
+      "version": "v1.0",
+      "category": "biology",
+      "tree_path": "LOGIC/MATHEMATICS/PHYSICS/CHEMISTRY/BIOLOGY/EVOLUTION",
+      "depth": 5,
+      "position": {
+        "x": -369.44495452911,
+        "y": 290.5347235236846,
+        "z": 0
+      },
+      "color_domain": "biology",
+      "metadata": {
+        "description": "Change in heritable traits of populations over generations.",
+        "confidence": 0.97
+      }
+    },
+    {
+      "id": "node-14",
+      "name": "Computer Science",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE",
+      "depth": 2,
+      "position": {
+        "x": -479.97114227365864,
+        "y": 247.44232173280167,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "Study of computation, algorithms, and information processing.",
+        "confidence": 0.96
+      }
+    },
+    {
+      "id": "node-15",
+      "name": "Artificial Intelligence",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI",
+      "depth": 3,
+      "position": {
+        "x": -249.46817313976928,
+        "y": 73.25046477877181,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "Systems that perform tasks requiring human-like intelligence.",
+        "confidence": 0.94
+      }
+    },
+    {
+      "id": "node-16",
+      "name": "Large Language Model",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/LLM",
+      "depth": 4,
+      "position": {
+        "x": -328.50573444911794,
+        "y": 31.36849429038035,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "AI trained on text to predict and generate language.",
+        "confidence": 0.92
+      }
+    },
+    {
+      "id": "node-17",
+      "name": "Neural Network",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/NEURAL_NETWORK",
+      "depth": 4,
+      "position": {
+        "x": -398.1887690292338,
+        "y": -38.02241732167305,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "Computational model inspired by biological neurons.",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "node-18",
+      "name": "Transformer",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/TRANSFORMER",
+      "depth": 5,
+      "position": {
+        "x": -450.9616975988138,
+        "y": -132.41430171547182,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "Neural network architecture using self-attention.",
+        "confidence": 0.94
+      }
+    },
+    {
+      "id": "node-19",
+      "name": "Attention",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/ATTENTION",
+      "depth": 5,
+      "position": {
+        "x": -479.97114227365864,
+        "y": -247.44232173280176,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "Mechanism to weight relevant parts of input differently.",
+        "confidence": 0.93
+      }
+    },
+    {
+      "id": "node-20",
+      "name": "Neuralese",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/NEURALESE",
+      "depth": 5,
+      "position": {
+        "x": -204.37380463312473,
+        "y": -160.72133641735738,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "The internal high-dimensional vector language of neural networks.",
+        "confidence": 0.85
+      }
+    },
+    {
+      "id": "node-21",
+      "name": "Unified Logic Layer",
+      "version": "v1.0",
+      "category": "computer_science",
+      "tree_path": "LOGIC/MATHEMATICS/COMPUTER_SCIENCE/AI/ULL",
+      "depth": 5,
+      "position": {
+        "x": -216.1040422019441,
+        "y": -249.39735953690518,
+        "z": 0
+      },
+      "color_domain": "computer_science",
+      "metadata": {
+        "description": "Shared semantic layer translating neuralese into human-understandable symbols.",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "node-22",
+      "name": "Symbol",
+      "version": "v1.0",
+      "category": "logic",
+      "tree_path": "LOGIC/SYMBOL",
+      "depth": 1,
+      "position": {
+        "x": -200.00000000000017,
+        "y": -346.4101615137754,
+        "z": 0
+      },
+      "color_domain": "logic",
+      "metadata": {
+        "description": "A logical concept group — versioned, composable, human-readable.",
+        "confidence": 0.96
+      }
+    },
+    {
+      "id": "node-23",
+      "name": "Relation",
+      "version": "v1.0",
+      "category": "logic",
+      "tree_path": "LOGIC/RELATION",
+      "depth": 1,
+      "position": {
+        "x": -153.7219427591883,
+        "y": -444.1503847958941,
+        "z": 0
+      },
+      "color_domain": "logic",
+      "metadata": {
+        "description": "A typed link between two symbols.",
+        "confidence": 0.96
+      }
+    },
+    {
+      "id": "node-24",
+      "name": "Arts",
+      "version": "v1.0",
+      "category": "interdisciplinary",
+      "tree_path": "LOGIC/COGNITION/ARTS",
+      "depth": 3,
+      "position": {
+        "x": -76.85001266757402,
+        "y": -534.5035786157036,
+        "z": 0
+      },
+      "color_domain": "interdisciplinary",
+      "metadata": {
+        "description": "Human creative expression — visual, musical, literary, performing.",
+        "confidence": 0.8
+      }
+    },
+    {
+      "id": "node-25",
+      "name": "History",
+      "version": "v1.0",
+      "category": "interdisciplinary",
+      "tree_path": "LOGIC/COGNITION/HISTORY",
+      "depth": 3,
+      "position": {
+        "x": 12.371298114173019,
+        "y": -259.7055081875821,
+        "z": 0
+      },
+      "color_domain": "interdisciplinary",
+      "metadata": {
+        "description": "Study of past events and their causal connections.",
+        "confidence": 0.85
+      }
+    },
+    {
+      "id": "node-26",
+      "name": "Philosophy",
+      "version": "v1.0",
+      "category": "philosophy",
+      "tree_path": "LOGIC/PHILOSOPHY",
+      "depth": 1,
+      "position": {
+        "x": 77.80044871811079,
+        "y": -320.6978175467688,
+        "z": 0
+      },
+      "color_domain": "philosophy",
+      "metadata": {
+        "description": "Study of fundamental questions about existence, knowledge, values.",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "node-27",
+      "name": "Language",
+      "version": "v1.0",
+      "category": "linguistics",
+      "tree_path": "LOGIC/COGNITION/LANGUAGE",
+      "depth": 2,
+      "position": {
+        "x": 166.16600520075474,
+        "y": -363.8527981418073,
+        "z": 0
+      },
+      "color_domain": "linguistics",
+      "metadata": {
+        "description": "System of communication using symbols and grammar.",
+        "confidence": 0.93
+      }
+    },
+    {
+      "id": "node-28",
+      "name": "Cognition",
+      "version": "v1.0",
+      "category": "interdisciplinary",
+      "tree_path": "LOGIC/COGNITION",
+      "depth": 1,
+      "position": {
+        "x": 272.62674749846303,
+        "y": -382.85069746365787,
+        "z": 0
+      },
+      "color_domain": "interdisciplinary",
+      "metadata": {
+        "description": "Mental processes of knowing — perception, memory, reasoning.",
+        "confidence": 0.85
+      }
+    },
+    {
+      "id": "node-29",
+      "name": "Psychology",
+      "version": "v1.0",
+      "category": "interdisciplinary",
+      "tree_path": "LOGIC/COGNITION/PSYCHOLOGY",
+      "depth": 2,
+      "position": {
+        "x": 390.81638057673786,
+        "y": -372.6426662003405,
+        "z": 0
+      },
+      "color_domain": "interdisciplinary",
+      "metadata": {
+        "description": "Science of mind and behavior.",
+        "confidence": 0.88
+      }
+    },
+    {
+      "id": "node-30",
+      "name": "Human Society",
+      "version": "v1.0",
+      "category": "interdisciplinary",
+      "tree_path": "LOGIC/COGNITION/HUMAN_SOCIETY",
+      "depth": 2,
+      "position": {
+        "x": 218.725918536107,
+        "y": -140.56661253845553,
+        "z": 0
+      },
+      "color_domain": "interdisciplinary",
+      "metadata": {
+        "description": "Organized groups of humans with shared culture and institutions.",
+        "confidence": 0.85
+      }
+    },
+    {
+      "id": "node-31",
+      "name": "Economics",
+      "version": "v1.0",
+      "category": "interdisciplinary",
+      "tree_path": "LOGIC/MATHEMATICS/HUMAN_SOCIETY/ECONOMICS",
+      "depth": 4,
+      "position": {
+        "x": 306.361417895304,
+        "y": -122.64861036790799,
+        "z": 0
+      },
+      "color_domain": "interdisciplinary",
+      "metadata": {
+        "description": "Study of production, distribution, and consumption of goods/services.",
+        "confidence": 0.85
+      }
+    },
+    {
+      "id": "node-32",
+      "name": "Ethics",
+      "version": "v1.0",
+      "category": "philosophy",
+      "tree_path": "LOGIC/PHILOSOPHY/ETHICS",
+      "depth": 3,
+      "position": {
+        "x": 392.77147890508263,
+        "y": -75.70049774416425,
+        "z": 0
+      },
+      "color_domain": "philosophy",
+      "metadata": {
+        "description": "Moral principles governing behavior.",
+        "confidence": 0.88
+      }
+    }
+  ],
+  "map_edges": [
+    {
+      "source": "LOGIC",
+      "target": "MATHEMATICS",
+      "relation_type": "enables",
+      "confidence": 0.99,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "LOGIC",
+      "target": "SET_THEORY",
+      "relation_type": "part_of",
+      "confidence": 0.97,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "LOGIC",
+      "target": "SYMBOL",
+      "relation_type": "part_of",
+      "confidence": 0.98,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "LOGIC",
+      "target": "RELATION",
+      "relation_type": "part_of",
+      "confidence": 0.98,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "LOGIC",
+      "target": "PHILOSOPHY",
+      "relation_type": "enables",
+      "confidence": 0.9,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "MATHEMATICS",
+      "target": "PHYSICS",
+      "relation_type": "enables",
+      "confidence": 0.99,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "MATHEMATICS",
+      "target": "COMPUTER_SCIENCE",
+      "relation_type": "enables",
+      "confidence": 0.98,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "MATHEMATICS",
+      "target": "ECONOMICS",
+      "relation_type": "enables",
+      "confidence": 0.85,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "PHYSICS",
+      "target": "CHEMISTRY",
+      "relation_type": "enables",
+      "confidence": 0.96,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "PHYSICS",
+      "target": "CLASSICAL_MECHANICS",
+      "relation_type": "part_of",
+      "confidence": 0.98,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "CLASSICAL_MECHANICS",
+      "target": "GRAVITY",
+      "relation_type": "includes",
+      "confidence": 0.97,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "GRAVITY",
+      "target": "GENERAL_RELATIVITY",
+      "relation_type": "evolves_into",
+      "confidence": 0.9,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "PHYSICS",
+      "target": "GENERAL_RELATIVITY",
+      "relation_type": "includes",
+      "confidence": 0.95,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "PHYSICS",
+      "target": "QUANTUM_MECHANICS",
+      "relation_type": "includes",
+      "confidence": 0.94,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "PHYSICS",
+      "target": "THERMODYNAMICS",
+      "relation_type": "includes",
+      "confidence": 0.95,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "PHYSICS",
+      "target": "ELECTROMAGNETISM",
+      "relation_type": "includes",
+      "confidence": 0.95,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "CHEMISTRY",
+      "target": "ATOM",
+      "relation_type": "includes",
+      "confidence": 0.98,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "CHEMISTRY",
+      "target": "BIOLOGY",
+      "relation_type": "enables",
+      "confidence": 0.94,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "BIOLOGY",
+      "target": "EVOLUTION",
+      "relation_type": "includes",
+      "confidence": 0.97,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "BIOLOGY",
+      "target": "PSYCHOLOGY",
+      "relation_type": "enables",
+      "confidence": 0.85,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "COMPUTER_SCIENCE",
+      "target": "ARTIFICIAL_INTELLIGENCE",
+      "relation_type": "includes",
+      "confidence": 0.97,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "ARTIFICIAL_INTELLIGENCE",
+      "target": "NEURAL_NETWORK",
+      "relation_type": "includes",
+      "confidence": 0.96,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "ARTIFICIAL_INTELLIGENCE",
+      "target": "LARGE_LANGUAGE_MODEL",
+      "relation_type": "includes",
+      "confidence": 0.93,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "NEURAL_NETWORK",
+      "target": "TRANSFORMER",
+      "relation_type": "evolves_into",
+      "confidence": 0.94,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "NEURAL_NETWORK",
+      "target": "ATTENTION",
+      "relation_type": "includes",
+      "confidence": 0.95,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "NEURAL_NETWORK",
+      "target": "NEURALESE",
+      "relation_type": "produces",
+      "confidence": 0.88,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "LOGIC",
+      "target": "UNIFIED_LOGIC_LAYER",
+      "relation_type": "enables",
+      "confidence": 0.92,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "SYMBOL",
+      "target": "UNIFIED_LOGIC_LAYER",
+      "relation_type": "component_of",
+      "confidence": 0.95,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "RELATION",
+      "target": "UNIFIED_LOGIC_LAYER",
+      "relation_type": "component_of",
+      "confidence": 0.95,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "UNIFIED_LOGIC_LAYER",
+      "target": "NEURALESE",
+      "relation_type": "translates",
+      "confidence": 0.9,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "LOGIC",
+      "target": "COGNITION",
+      "relation_type": "enables",
+      "confidence": 0.85,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "COGNITION",
+      "target": "PSYCHOLOGY",
+      "relation_type": "part_of",
+      "confidence": 0.9,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "COGNITION",
+      "target": "LANGUAGE",
+      "relation_type": "produces",
+      "confidence": 0.92,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "LANGUAGE",
+      "target": "ARTS",
+      "relation_type": "enables",
+      "confidence": 0.85,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "COGNITION",
+      "target": "ARTS",
+      "relation_type": "enables",
+      "confidence": 0.8,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "COGNITION",
+      "target": "HISTORY",
+      "relation_type": "enables",
+      "confidence": 0.82,
+      "is_optimal_backbone": true
+    },
+    {
+      "source": "HUMAN_SOCIETY",
+      "target": "HISTORY",
+      "relation_type": "produces",
+      "confidence": 0.9,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "HUMAN_SOCIETY",
+      "target": "ECONOMICS",
+      "relation_type": "produces",
+      "confidence": 0.88,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "PHILOSOPHY",
+      "target": "ETHICS",
+      "relation_type": "includes",
+      "confidence": 0.95,
+      "is_optimal_backbone": false
+    },
+    {
+      "source": "HUMAN_SOCIETY",
+      "target": "ETHICS",
+      "relation_type": "enables",
+      "confidence": 0.85,
+      "is_optimal_backbone": true
+    }
+  ],
+  "model_overlays": [],
+  "created_at": "2026-12-20T15:17:35Z",
+  "updated_at": "2026-12-20T15:17:35Z"
+}

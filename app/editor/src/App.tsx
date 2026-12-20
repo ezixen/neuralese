@@ -57,6 +57,8 @@ export default function App() {
   const [newMapName, setNewMapName] = useState("");
   const [statusMsg, setStatusMsg] = useState("");
   const [connectMode, setConnectMode] = useState<{ source: string | null }>({ source: null });
+  const [selfMapping, setSelfMapping] = useState<boolean>(false);
+  const [selfMapResult, setSelfMapResult] = useState<any>(null);
 
   const svgRef = useRef<SVGSVGElement>(null);
 
@@ -201,6 +203,26 @@ export default function App() {
     }
   };
 
+  const selfMapNemotron = async () => {
+    setSelfMapping(true);
+    setSelfMapResult(null);
+    setStatusMsg("Asking Nemotron 3.5 Super to map itself…");
+    try {
+      const res = await api.selfMapNemotron({ map_name: "Nemotron 3.5 Super Self-Map" });
+      setSelfMapResult(res);
+      setCurrentMap(res.map);
+      setSelectedNodeId(null);
+      setStatusMsg(
+        `Nemotron self-map complete — ${res.map.map_nodes.length} nodes, ${res.map.map_edges.length} edges (${res.latency_ms.toFixed(0)}ms)`
+      );
+      saveCurrent();
+    } catch (e: any) {
+      setStatusMsg("Self-map failed: " + e.message);
+    } finally {
+      setSelfMapping(false);
+    }
+  };
+
   const nodes = useMemo(() => currentMap?.map_nodes ?? [], [currentMap]);
   const edges = useMemo(() => currentMap?.map_edges ?? [], [currentMap]);
   const selectedNode = useMemo(() => nodes.find((n) => n.id === selectedNodeId), [nodes, selectedNodeId]);
@@ -321,6 +343,19 @@ export default function App() {
                 <button className="btn" onClick={translate}>
                   Translate neuralese → English
                 </button>
+                <button
+                  className="btn"
+                  onClick={selfMapNemotron}
+                  disabled={selfMapping}
+                >
+                  {selfMapping ? "Mapping self…" : "Self-map via Nemotron"}
+                </button>
+                {selfMapResult && (
+                  <div style={{ marginTop: 8, fontSize: 11, color: "var(--text-muted)" }}>
+                    Model: {selfMapResult.model} • {selfMapResult.latency_ms.toFixed(0)}ms •{" "}
+                    {selfMapResult.usage.total_tokens ?? "?"} tokens
+                  </div>
+                )}
               </div>
             </>
           )}
