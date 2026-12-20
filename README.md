@@ -332,6 +332,25 @@ Right now, the Unified Logic Layer (ULL) and Phylogenetic Vector Map live primar
 
 ---
 
+## 🌈 Future Idea: Rainbow Table Color Compression for Kanji
+
+> **This is just an idea — not planned for implementation.**
+
+One possible future direction: compress ULL kanji symbols into a **rainbow table of colors**, where each kanji (newly assigned or old) is assigned a distinct color. Computers could then communicate using **spectrum-analysis-style images** — color-coded visual patterns — instead of text or raw vectors. The receiver would retranslate the colors back to ULL symbols, then to English.
+
+For now, though, **humanly understandable kanji** (newly assigned and old) may be the more efficient path. The priority remains building the **"perfect" ULL in Unity** so every model can:
+
+- Use the shared ULL
+- Show its own vectors
+- Explain its logic for connections
+- Find mistakes
+- Understand new logic for models
+- Create new, clean models based on the ULL
+
+Once we achieve a good enough ULL, we'd have clean, good vectoring for efficient communication — so humans can understand neuralese once again, if it's based on this logic.
+
+---
+
 ## 🔧 VS Code OpenRouter Integration
 
 VS Code has built-in OpenRouter support via extensions. Here's how to use it for neuralese testing:
