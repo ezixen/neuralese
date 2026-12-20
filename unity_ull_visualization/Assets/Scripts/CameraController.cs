@@ -21,8 +21,6 @@ public class CameraController : MonoBehaviour
     [Header("Limits")]
     public float minYAngle = -80f;
     public float maxYAngle = 80f;
-    public float minDistance = 5f;
-    public float maxDistance = 200f;
     
     [Header("Smoothing")]
     public float positionSmoothTime = 0.2f;
@@ -140,7 +138,7 @@ public class CameraController : MonoBehaviour
         }
     }
     
-    void LateUpdate()
+    void UpdateCamera()
     {
         // Smooth distance
         currentDistance = Mathf.SmoothDamp(currentDistance, targetDistance, ref velocityDistance, zoomSmoothTime);
@@ -256,8 +254,6 @@ public class CameraController : MonoBehaviour
     
     public void LoadCameraState(CameraState state)
     {
-        if (state == null) return;
-        
         targetPosition = state.targetPosition;
         targetDistance = state.distance;
         targetXRotation = state.xRotation;

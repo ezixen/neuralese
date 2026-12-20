@@ -24,13 +24,11 @@ public class NodeInfoPanel : MonoBehaviour
     [SerializeField] private TextMeshProUGUI formulaText;
     [SerializeField] private TextMeshProUGUI basisText;
     [SerializeField] private TextMeshProUGUI provenanceText;
-    [SerializeField] private TextMeshProUGUI confidenceText;
     [SerializeField] private TextMeshProUGUI metadataText;
     
     [Header("Metadata Sections")]
     [SerializeField] private GameObject scientificBasisSection;
     [SerializeField] private TextMeshProUGUI theoryText;
-    [SerializeField] private TextMeshProUGUI formulaText;
     [SerializeField] private TextMeshProUGUI referencesText;
     [SerializeField] private TextMeshProUGUI evidenceLevelText;
     [SerializeField] private TextMeshProUGUI domainText;
@@ -54,8 +52,7 @@ public class NodeInfoPanel : MonoBehaviour
     [SerializeField] private TextMeshProUGUI dependenciesText;
     [SerializeField] private TextMeshProUGUI relatedSymbolsText;
     [SerializeField] private TextMeshProUGUI tagsText;
-    
-    [SerializeField] private GameObject versionHistoryContainer;
+
     [SerializeField] private GameObject versionEntryPrefab;
     
     private PhylogeneticDataLoader treeLoader;

@@ -79,3 +79,23 @@ artifacts/module_test_cache/
 .idea/
 *.swp
 *.swo
+
+# Unity build artifacts (local-only, never commit)
+unity_ull_visualization/Library/
+unity_ull_visualization/ProjectSettings/
+unity_ull_visualization/UserSettings/
+unity_ull_visualization/Temp/
+unity_ull_visualization/Build/
+unity_ull_visualization/Builds/
+unity_ull_visualization/*.sln
+unity_ull_visualization/*.csproj
+unity_ull_visualization/*.csproj.user
+unity_ull_visualization/Packages/packages-lock.json
+# Generated editor output
+data/exports/
+
+# React/Vite editor build artifacts
+app/editor/node_modules/
+app/editor/dist/
+app/editor/.vite/
+*.log

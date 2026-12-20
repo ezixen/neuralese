@@ -88,28 +88,3 @@ public class TreeEdgeData
     public string provenance;
     public bool bidirectional;
 }
-
-[System.Serializable]
-public class PhylogeneticTreeData
-{
-    public List<TreeNodeData> nodes = new List<TreeNodeData>();
-    public List<TreeEdgeData> edges = new List<TreeEdgeData>();
-    public List<string> roots = new List<string>();
-}
-
-[System.Serializable]
-public class TreeNodeData
-{
-    public string symbol_id;
-    public string name;
-    public string version;
-    public string tree_path;
-    public int depth;
-    public string category;
-    public string description;
-    public List<string> prerequisites = new List<string>();
-    public List<string> dependents = new List<string>();
-    public string status;
-    public float confidence;
-    public NodeMetadata metadata;
-}

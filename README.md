@@ -291,6 +291,19 @@ neuralese/
 ├── scripts/
 │   ├── test_pipeline.py         # Full ULL pipeline test
 │   └── api_client.py            # OpenRouter client for Nemotron
+├── api/                         # FastAPI bridge (React editor → Python core)
+│   ├── main.py                  # FastAPI app + endpoints
+│   ├── service.py               # Service layer wrapping src/ull + src/translator
+│   ├── models.py                # Pydantic models (Symbol, Map, Relation, …)
+│   └── routers/                 # (planned) route modules
+├── app/
+│   ├── streamlit_app.py         # Streamlit UI (legacy)
+│   └── editor/                  # React + Vite editor (primary)
+│       ├── src/
+│       │   ├── App.tsx          # Map canvas, inspector, symbol picker
+│       │   ├── lib/api.ts       # API client mirroring Pydantic models
+│       │   └── App.css          # Dark-theme styles
+│       └── dist/                # Production build
 └── notebooks/                   # Jupyter notebooks for exploration
 ```
 
@@ -329,6 +342,42 @@ Right now, the Unified Logic Layer (ULL) and Phylogenetic Vector Map live primar
 - **See the Most Optimal Connections in 3D**: Visualize concepts, logical prerequisites, and typed relations as an explorable 3D network so humans and researchers can inspect the cleanest, most optimal connection topology directly.
 - **Model-Specific Versions & Visual Comparison**: Any AI model can project **its own version** of the ULL onto this shared 3D structure. We can **save, load, and visually compare** different models' ULL maps side-by-side or overlaid — making it obvious how each model thinks, where concepts cluster, and where gaps or conflicting connections exist.
 - **Collaborative Optimal Basis for Shared Learning**: Instead of each model operating in an isolated dialect, models can **collaborate on refining the most optimal 3D ULL version** together — and then **learn from that shared optimal baseline** as a common visual and structural foundation for both humans and AIs.
+
+---
+
+## 🧩 React/Vite Editor + FastAPI Bridge (Primary Editor)
+
+For day-to-day map creation and editing, we added a **React + Vite editor** (`app/editor/`) served by a **FastAPI bridge** (`api/`) that wraps the Python core (`src/`). React is faster and simpler to iterate on than Unity, so it's now the primary editor; Unity remains the immersive 3D viewer on the side.
+
+### How it works
+
+```
+React Editor (:5173)  ──HTTP/JSON──  FastAPI (:8000)  ──Python──  src/ull, src/translator
+                                              │
+                                              └──► data/maps/*.json   (saved maps)
+                                              └──► data/exports/*_ull_3d_scene.json  (for Unity)
+```
+
+### Features
+- **Create, save, load, delete ULL maps** under a custom name — each map stores symbols, phylogenetic nodes, relations, 3D node positions, and model overlays
+- **Symbol library** — browse all 100 ULL symbols (GRAVITY, MASS, FORCE, GR_GRAVITY, etc.) and add them as nodes to a map
+- **3D canvas** — drag nodes to reposition, click two nodes to create a typed relation, see connections as a force-directed-style graph
+- **Node inspector** — edit name, category, tree_path, depth, position (x/y/z), and color domain per node
+- **Translate neuralese → English** via the rule-based translator
+- **Export 3D scene for Unity** — writes `ull_3d_scene.json` (nodes[], edges[], model_overlays[]) exactly per `ARCHITECTURE.md` §8, ready for the Unity viewer to load
+
+### Run it
+```bash
+# Terminal 1 — Python API bridge
+C:/.venv/Scripts/python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8000
+
+# Terminal 2 — React editor (requires Node.js)
+cd app/editor
+npm install
+npm run dev   # opens http://localhost:5173
+```
+
+You can build maps in React, export them as `ull_3d_scene.json`, then open them in Unity for immersive 3D exploration — both tools share the same map data.
 
 ---
 
@@ -434,6 +483,33 @@ cat results.json | jq '.[] | {model: .model_name, success: .success, understands
 The goal isn't just to understand what AIs are thinking. It's to give them (and us) a **better language for thinking** — one that's logical, compositional, universal, and grounded in human knowledge, and AI discovered as well for humans and AIs alike.
 
 The day has come when AIs develop their own internal languages, so let's make sure those languages are ones we can read, audit, and trust.
+
+---
+
+## 🙏 Thank You & Open Source References
+
+This project stands on the shoulders of many excellent open-source tools. We leaned on their ideas and patterns while building the Neuralese ULL editor:
+
+### 3D graph visualization & knowledge graphs
+- **[corbin-c/wiki-tree](https://github.com/corbin-c/wiki-tree)** — Interactive 3D force-directed visualization of Wikipedia articles (React / Redux / Three.js / Web workers). Pattern source for off-main-thread graph state and click-to-focus node inspection. (GPL-3.0)
+- **[cdeust/neural-graph-visualizer](https://github.com/cdeust/neural-graph-visualizer)** — Zero-dependency Three.js knowledge graph with pathway-aware layouts, bloom, and flow particles. Inspired our node/edge rendering and layout strategies. (MIT)
+- **[imadcat/knowledge-graph-visualizers](https://github.com/imadcat/knowledge-graph-visualizers)** — Wikidata 3D Explorer powered by 3d-force-graph; live SPARQL traversal and focus-mode camera. (MIT)
+- **[Louis3797/wikipedia-graph](https://github.com/Louis3797/wikipedia-graph)** — 3D Wikipedia graph with React Three Fiber and react-force-graph. (MIT)
+- **[briansunter/wikipedia-3d-embeddings](https://github.com/briansunter/wikipedia-3d-embeddings)** — Wikipedia articles in 3D via UMAP-reduced embeddings and @react-three/fiber. (MIT)
+- **[3ni8ma/Knowledge-Globe](https://github.com/3ni8ma/Knowledge-Globe)** — Interactive 3D encyclopedia on a rotating globe with bloom and neural view. (MIT)
+- **[lyon-industries/graphrag-workbench](https://github.com/lyon-industries/graphrag-workbench)** — 3D knowledge graph from GraphRAG with community detection and entity inspection. (MIT)
+
+### Neural network visualization (Unity)
+- **[stefsietz/nn-visualizer](https://github.com/stefsietz/nn-visualizer)** — Unity 3D neural network visualizer loading TensorFlow weights/activations as JSON. Closest prior art for our Unity↔Python activations bridge.
+- **[maderix/NetRunner](https://github.com/maderix/NetRunner)** — Unity3D neural net visualizer using Baracuda/ONNX. (MIT)
+- **[Criscraft/DeepVisionVR](https://github.com/Criscraft/DeepVisionVR)** — Immersive VR CNN visualization with a Python↔Unity bridge.
+
+### Core technologies we build on
+- **[React](https://react.dev/)**, **[Vite](https://vitejs.dev/)**, **[TypeScript](https://www.typescriptlang.org/)** — Editor frontend
+- **[FastAPI](https://fastapi.tiangol.com/)** — API bridge (`api/`)
+- **[Three.js](https://threejs.org/)** / **[react-force-graph](https://github.com/vasturiano/react-force-graph)** / **[3d-force-graph](https://github.com/vasturiano/3d-force-graph)** — 3D graph rendering
+- **[PyTorch](https://pytorch.org/)**, **[transformers](https://huggingface.co/docs/transformers)** — Python ML core
+- **[Unity](https://unity.com/)** — Immersive 3D viewer (`unity_ull_visualization/`)
 
 ---
 

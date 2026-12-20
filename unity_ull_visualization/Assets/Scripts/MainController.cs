@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -33,7 +33,6 @@ public class ULLVisualizationManager : MonoBehaviour
     [Header("Settings")]
     [SerializeField] private Toggle showNodeLabelsToggle;
     [SerializeField] private Toggle showEdgesToggle;
-    [SerializeField] private Toggle showNodeLabelsToggle;
     [SerializeField] private Slider nodeSizeSlider;
     [SerializeField] private Slider edgeWidthSlider;
     [SerializeField] private TMP_Dropdown colorSchemeDropdown;
@@ -48,10 +47,6 @@ public class ULLVisualizationManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI nodeCountText;
     [SerializeField] private TextMeshProUGUI edgeCountText;
     [SerializeField] private TextMeshProUGUI selectedNodeText;
-    
-    private PhylogeneticDataLoader treeLoader;
-    private CameraController cameraController;
-    private NodeInfoPanel nodeInfoPanel;
     
     public static ULLVisualizationManager Instance { get; private set; }
     
@@ -73,7 +68,6 @@ public class ULLVisualizationManager : MonoBehaviour
         InitializeComponents();
         await InitializeUIAsync();
         await LoadTreeDataAsync();
-        SetupEventHandlers();
     }
     
     private void InitializeComponents()
@@ -117,189 +111,6 @@ public class ULLVisualizationManager : MonoBehaviour
         
         if (importButton != null)
             importButton.onClick.AddListener(ImportTreeData);
-        
-        if (reloadButton != null)
-            reloadButton.onClick.AddListener(ReloadTreeAsync);
-        
-        // Settings toggles
-        if (showNodeLabelsToggle != null)
-            showNodeLabelsToggle.onValueChanged.AddListener(OnShowNodeLabelsChanged);
-        
-        if (showEdgesToggle != null)
-            showEdgesToggle.onValueChanged.AddListener(OnShowEdgesChanged);
-        
-        if (showNodeLabelsToggle != null)
-            showNodeLabelsToggle.onValueChanged.AddListener(OnShowNodeLabelsChanged);
-        
-        if (nodeSizeSlider != null)
-            nodeSizeSlider.onValueChanged.AddListener(OnNodeSizeChanged);
-        
-        if (edgeWidthSlider != null)
-            edgeWidthSlider.onValueChanged.AddListener(OnEdgeWidthChanged);
-        
-        if (colorSchemeDropdown != null)
-            colorSchemeDropdown.onValueChanged.AddListener(OnColorSchemeChanged);
-        
-        // Hide settings panel initially
-        if (settingsPanel != null)
-            settingsPanel.SetActive(false);
-        
-        UpdateStatusText("Ready");
-    }
-    
-    async UniTask InitializeUIAsync()
-    {
-        // Setup loading screen
-        if (loadingScreen != null)
-            loadingScreen.SetActive(true);
-        
-        if (loadingProgressBar != null)
-            loadingProgressBar.value = 0f;
-        
-        if (loadingStatusText != null)
-            loadingStatusText.text = "Initializing...";
-        
-        // Setup UI event handlers
-        if (searchButton != null)
-            searchButton.onClick.AddListener(OnSearchClicked);
-        
-        if (clearSearchButton != null)
-            clearSearchButton.onClick.AddListener(ClearSearch);
-        
-        if (searchInputField != null)
-            searchInputField.onValueChanged.AddListener(OnSearchTextChanged);
-        
-        if (reloadButton != null)
-            reloadButton.onClick.AddListener(ReloadTreeAsync);
-        
-        if (exportButton != null)
-            exportButton.onClick.AddListener(ExportTreeData);
-        
-        if (importButton != null)
-            importButton.onClick.AddListener(ImportTreeData);
-        
-        if (reloadButton != null)
-            reloadButton.onClick.AddListener(ReloadTreeAsync);
-        
-        // Settings toggles
-        if (showNodeLabelsToggle != null)
-            showNodeLabelsToggle.onValueChanged.AddListener(OnShowNodeLabelsChanged);
-        
-        if (showEdgesToggle != null)
-            showEdgesToggle.onValueChanged.AddListener(OnShowEdgesChanged);
-        
-        if (showNodeLabelsToggle != null)
-            showNodeLabelsToggle.onValueChanged.AddListener(OnShowNodeLabelsChanged);
-        
-        if (nodeSizeSlider != null)
-            nodeSizeSlider.onValueChanged.AddListener(OnNodeSizeChanged);
-        
-        if (edgeWidthSlider != null)
-            edgeWidthSlider.onValueChanged.AddListener(OnEdgeWidthChanged);
-        
-        if (colorSchemeDropdown != null)
-            colorSchemeDropdown.onValueChanged.AddListener(OnColorSchemeChanged);
-        
-        // Hide settings panel initially
-        if (settingsPanel != null)
-            settingsPanel.SetActive(false);
-        
-        UpdateStatusText("Ready");
-    }
-    
-    async UniTask InitializeUIAsync()
-    {
-        // Setup loading screen
-        if (loadingScreen != null)
-            loadingScreen.SetActive(true);
-        
-        if (loadingProgressBar != null)
-            loadingProgressBar.value = 0f;
-        
-        if (loadingStatusText != null)
-            loadingStatusText.text = "Initializing...";
-        
-        // Setup UI event handlers
-        if (searchButton != null)
-            searchButton.onClick.AddListener(OnSearchClicked);
-        
-        if (clearSearchButton != null)
-            clearSearchButton.onClick.AddListener(ClearSearch);
-        
-        if (searchInputField != null)
-            searchInputField.onValueChanged.AddListener(OnSearchTextChanged);
-        
-        if (reloadButton != null)
-            reloadButton.onClick.AddListener(ReloadTreeAsync);
-        
-        if (exportButton != null)
-            exportButton.onClick.AddListener(ExportTreeData);
-        
-        if (importButton != null)
-            importButton.onClick.AddListener(ImportTreeData);
-        
-        if (reloadButton != null)
-            reloadButton.onClick.AddListener(ReloadTreeAsync);
-        
-        // Settings toggles
-        if (showNodeLabelsToggle != null)
-            showNodeLabelsToggle.onValueChanged.AddListener(OnShowNodeLabelsChanged);
-        
-        if (showEdgesToggle != null)
-            showEdgesToggle.onValueChanged.AddListener(OnShowEdgesChanged);
-        
-        if (showNodeLabelsToggle != null)
-            showNodeLabelsToggle.onValueChanged.AddListener(OnShowNodeLabelsChanged);
-        
-        if (nodeSizeSlider != null)
-            nodeSizeSlider.onValueChanged.AddListener(OnNodeSizeChanged);
-        
-        if (edgeWidthSlider != null)
-            edgeWidthSlider.onValueChanged.AddListener(OnEdgeWidthChanged);
-        
-        if (colorSchemeDropdown != null)
-            colorSchemeDropdown.onValueChanged.AddListener(OnColorSchemeChanged);
-        
-        // Hide settings panel initially
-        if (settingsPanel != null)
-            settingsPanel.SetActive(false);
-        
-        UpdateStatusText("Ready");
-    }
-    
-    async UniTask InitializeUIAsync()
-    {
-        // Setup loading screen
-        if (loadingScreen != null)
-            loadingScreen.SetActive(true);
-        
-        if (loadingProgressBar != null)
-            loadingProgressBar.value = 0f;
-        
-        if (loadingStatusText != null)
-            loadingStatusText.text = "Initializing...";
-        
-        // Setup UI event handlers
-        if (searchButton != null)
-            searchButton.onClick.AddListener(OnSearchClicked);
-        
-        if (clearSearchButton != null)
-            clearSearchButton.onClick.AddListener(ClearSearch);
-        
-        if (searchInputField != null)
-            searchInputField.onValueChanged.AddListener(OnSearchTextChanged);
-        
-        if (reloadButton != null)
-            reloadButton.onClick.AddListener(ReloadTreeAsync);
-        
-        if (exportButton != null)
-            exportButton.onClick.AddListener(ExportTreeData);
-        
-        if (importButton != null)
-            importButton.onClick.AddListener(ImportTreeData);
-        
-        if (reloadButton != null)
-            reloadButton.onClick.AddListener(ReloadTreeAsync);
         
         // Settings toggles
         if (showNodeLabelsToggle != null)
@@ -386,7 +197,7 @@ public class ULLVisualizationManager : MonoBehaviour
     {
         if (nodeInfoPanel != null)
         {
-            nodeInfoPanel.ShowNodeInfo(nodeId, null);
+            nodeInfoPanel.ShowNodeInfoAsync(nodeId, null);
         }
         
         if (selectedNodeText != null)
@@ -423,7 +234,9 @@ public class ULLVisualizationManager : MonoBehaviour
         // PhylogeneticDataLoader.Instance?.ClearSearchHighlights();
     }
     
-    public async UniTaskVoid ReloadTreeAsync()
+    void UpdateStatsUI() { }
+
+    public async void ReloadTreeAsync()
     {
         if (loadingScreen != null)
             loadingScreen.SetActive(true);
@@ -468,12 +281,6 @@ public class ULLVisualizationManager : MonoBehaviour
     {
         // Toggle edges visibility
         // PhylogeneticDataLoader.Instance?.SetEdgesVisible(value);
-    }
-    
-    public void OnShowNodeLabelsChanged(bool value)
-    {
-        // Toggle node labels
-        // PhylogeneticDataLoader.Instance?.SetNodeLabelsVisible(value);
     }
     
     public void OnNodeSizeChanged(float value)
@@ -522,18 +329,4 @@ public class ULLVisualizationManager : MonoBehaviour
     }
     
     // Static instance for easy access
-    public static ULLVisualizationManager Instance { get; private set; }
-    
-    void Awake()
-    {
-        if (Instance == null)
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
-    }
 }

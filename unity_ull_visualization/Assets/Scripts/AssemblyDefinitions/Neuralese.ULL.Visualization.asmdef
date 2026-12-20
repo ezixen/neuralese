@@ -2,6 +2,7 @@
     "name": "Neuralese.ULL.Visualization",
     "references": [
         "Unity.TextMeshPro",
+        "Cysharp.Threading.Tasks",
         "Unity.Timeline",
         "UnityEngine.UI",
         "UnityEngine.UIElementsModule"
