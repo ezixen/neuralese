@@ -3,1254 +3,1787 @@
     "LOGIC": {
       "symbol_id": "LOGIC",
       "name": "Logic",
-      "prerequisites": [],
-      "dependents": [
-        "SET_THEORY",
-        "TYPE_THEORY",
-        "PROOF_THEORY",
-        "COMPUTABILITY",
-        "INFORMATION_THEORY",
-        "MATHEMATICS",
-        "PHYSICS",
-        "COMPUTER_SCIENCE",
-        "TYPE_SYSTEMS",
-        "SAFETY"
-      ],
-      "status": "established",
-      "confidence": 0.95,
+      "version": "v1.0",
       "tree_path": "LOGIC",
       "depth": 0,
-      "metadata": {
-        "description": "The foundation of all reasoning"
-      }
-    },
-    "SET_THEORY": {
-      "symbol_id": "SET_THEORY",
-      "name": "Set Theory",
-      "prerequisites": [
-        "LOGIC"
-      ],
+      "category": "logic",
+      "description": "The foundation of all reasoning — valid inference and sound argument.",
+      "prerequisites": [],
       "dependents": [
-        "TYPE_THEORY",
         "MATHEMATICS",
-        "ANALYSIS",
-        "LINEAR_ALGEBRA",
-        "PROBABILITY_THEORY"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY",
-      "depth": 1,
-      "metadata": {
-        "description": "Foundation of mathematics"
-      }
-    },
-    "TYPE_THEORY": {
-      "symbol_id": "TYPE_THEORY",
-      "name": "Type Theory",
-      "prerequisites": [
-        "LOGIC",
-        "SET_THEORY"
-      ],
-      "dependents": [
-        "TYPE_SYSTEMS"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/TYPE_THEORY",
-      "depth": 2,
-      "metadata": {
-        "description": "Foundation of programming languages"
-      }
-    },
-    "PROOF_THEORY": {
-      "symbol_id": "PROOF_THEORY",
-      "name": "Proof Theory",
-      "prerequisites": [
-        "LOGIC"
-      ],
-      "dependents": [
-        "COMPUTABILITY",
-        "INFORMATION_THEORY"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/PROOF_THEORY",
-      "depth": 1,
-      "metadata": {
-        "description": "Formal proofs and verification"
-      }
-    },
-    "COMPUTABILITY": {
-      "symbol_id": "COMPUTABILITY",
-      "name": "Computability Theory",
-      "prerequisites": [
-        "LOGIC",
-        "PROOF_THEORY"
-      ],
-      "dependents": [
-        "COMPLEXITY_THEORY"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/PROOF_THEORY/COMPUTABILITY",
-      "depth": 2,
-      "metadata": {
-        "description": "What can be computed"
-      }
-    },
-    "COMPLEXITY_THEORY": {
-      "symbol_id": "COMPLEXITY_THEORY",
-      "name": "Complexity Theory",
-      "prerequisites": [
-        "COMPUTABILITY"
-      ],
-      "dependents": [
-        "ALGORITHMS"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/PROOF_THEORY/COMPUTABILITY/COMPLEXITY_THEORY",
-      "depth": 3,
-      "metadata": {
-        "description": "Resource-bounded computation"
-      }
-    },
-    "INFORMATION_THEORY": {
-      "symbol_id": "INFORMATION_THEORY",
-      "name": "Information Theory",
-      "prerequisites": [
-        "LOGIC",
-        "PROOF_THEORY"
-      ],
-      "dependents": [
-        "ENTROPY",
-        "COMPRESSION",
+        "PHYSICS",
+        "CHEMISTRY",
+        "BIOLOGY",
         "COMPUTER_SCIENCE"
       ],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/PROOF_THEORY/INFORMATION_THEORY",
-      "depth": 2,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Entropy, compression, communication"
-      }
-    },
-    "ENTROPY": {
-      "symbol_id": "ENTROPY",
-      "name": "Entropy",
-      "prerequisites": [
-        "INFORMATION_THEORY"
-      ],
-      "dependents": [
-        "COMPRESSION"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/PROOF_THEORY/INFORMATION_THEORY/ENTROPY",
-      "depth": 3,
-      "metadata": {
-        "description": "Measure of uncertainty"
-      }
-    },
-    "COMPRESSION": {
-      "symbol_id": "COMPRESSION",
-      "name": "Compression",
-      "prerequisites": [
-        "INFORMATION_THEORY",
-        "ENTROPY"
-      ],
-      "dependents": [],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/PROOF_THEORY/INFORMATION_THEORY/ENTROPY/COMPRESSION",
-      "depth": 4,
-      "metadata": {
-        "description": "Efficient representation"
+        "scientific_basis": {
+          "theory": "Logic",
+          "formula": "",
+          "references": [
+            "Wikipedia Logic"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
     "MATHEMATICS": {
       "symbol_id": "MATHEMATICS",
       "name": "Mathematics",
+      "version": "v1.0",
+      "tree_path": "LOGIC/MATHEMATICS",
+      "depth": 1,
+      "category": "mathematics",
+      "description": "Mathematics — natural science organized by logical dependencies.",
       "prerequisites": [
-        "LOGIC",
-        "SET_THEORY"
+        "LOGIC"
       ],
       "dependents": [
-        "ANALYSIS",
-        "CALCULUS",
-        "LINEAR_ALGEBRA",
-        "STATISTICS",
-        "PHYSICS",
-        "COMPUTER_SCIENCE"
+        "FRONTIERMATH",
+        "LANGUAGE_OF_MATHEMATICS",
+        "MATHEMATICS_ANXIETY_RATING_SCALE",
+        "RECREATIONAL_MATHEMATICS",
+        "VUONG'S_CLOSENESS_TEST",
+        "YELLOW_BRICK_ROAD_(MATHEMATICS)",
+        "MATHEMATICS_BY_COUNTRY"
       ],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Mathematics",
+          "formula": "",
+          "references": [
+            "Wikipedia Mathematics"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "FRONTIERMATH": {
+      "symbol_id": "FRONTIERMATH",
+      "name": "FrontierMath",
+      "version": "v1.0",
+      "tree_path": "LOGIC/MATHEMATICS/FRONTIERMATH",
       "depth": 2,
-      "metadata": {
-        "description": "Abstract structures and patterns"
-      }
-    },
-    "ANALYSIS": {
-      "symbol_id": "ANALYSIS",
-      "name": "Mathematical Analysis",
+      "category": "mathematics",
+      "description": "FrontierMath is a test bed to benchmark various artificial intelligence systems in their attempts to solve 14 bespoke heretofore unexamined mathematical problems (none of which are on the scale of the Millennium Problems).  It was established by the non-profit research organization Epoch AI in Novem",
       "prerequisites": [
-        "MATHEMATICS",
-        "SET_THEORY"
+        "MATHEMATICS"
       ],
-      "dependents": [
-        "CALCULUS",
-        "PROBABILITY_THEORY"
-      ],
+      "dependents": [],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS",
-      "depth": 3,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Limits, continuity, convergence"
+        "scientific_basis": {
+          "theory": "FrontierMath",
+          "formula": "",
+          "references": [
+            "Wikipedia FrontierMath"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
-    "CALCULUS": {
-      "symbol_id": "CALCULUS",
-      "name": "Calculus",
+    "LANGUAGE_OF_MATHEMATICS": {
+      "symbol_id": "LANGUAGE_OF_MATHEMATICS",
+      "name": "Language of mathematics",
+      "version": "v1.0",
+      "tree_path": "LOGIC/MATHEMATICS/LANGUAGE_OF_MATHEMATICS",
+      "depth": 2,
+      "category": "mathematics",
+      "description": "The language of mathematics or mathematical language is an extension of the natural language (for example English) that is used in mathematics and in science for expressing results (scientific laws, theorems, proofs, logical deductions, etc.) with concision, precision and unambiguity.",
       "prerequisites": [
-        "MATHEMATICS",
-        "ANALYSIS"
+        "MATHEMATICS"
       ],
-      "dependents": [
-        "OPTIMIZATION",
-        "CLASSICAL_MECHANICS",
-        "LAGRANGIAN_MECHANICS",
-        "ELECTROMAGNETISM"
-      ],
+      "dependents": [],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS",
-      "depth": 4,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Rates of change and accumulation"
+        "scientific_basis": {
+          "theory": "Language of mathematics",
+          "formula": "",
+          "references": [
+            "Wikipedia Language of mathematics"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
-    "LINEAR_ALGEBRA": {
-      "symbol_id": "LINEAR_ALGEBRA",
-      "name": "Linear Algebra",
+    "MATHEMATICS_ANXIETY_RATING_SCALE": {
+      "symbol_id": "MATHEMATICS_ANXIETY_RATING_SCALE",
+      "name": "Mathematics Anxiety Rating Scale",
+      "version": "v1.0",
+      "tree_path": "LOGIC/MATHEMATICS/MATHEMATICS_ANXIETY_RATING_SCALE",
+      "depth": 2,
+      "category": "mathematics",
+      "description": "The Mathematics Anxiety Rating Scale (MARS) is a rating scale used to diagnose mathematical anxiety and test the effectiveness of different math anxiety treatment approaches. It is available in several different lengths, and for different age groups. MARS and its subtest R-MARS are considered to be ",
       "prerequisites": [
-        "MATHEMATICS",
-        "SET_THEORY"
+        "MATHEMATICS"
       ],
-      "dependents": [
-        "OPTIMIZATION",
-        "QUANTUM_MECHANICS",
-        "NEURAL_NETWORKS"
-      ],
+      "dependents": [],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/LINEAR_ALGEBRA",
-      "depth": 3,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Vector spaces and linear maps"
+        "scientific_basis": {
+          "theory": "Mathematics Anxiety Rating Scale",
+          "formula": "",
+          "references": [
+            "Wikipedia Mathematics Anxiety Rating Scale"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
-    "PROBABILITY_THEORY": {
-      "symbol_id": "PROBABILITY_THEORY",
-      "name": "Probability Theory",
+    "RECREATIONAL_MATHEMATICS": {
+      "symbol_id": "RECREATIONAL_MATHEMATICS",
+      "name": "Recreational mathematics",
+      "version": "v1.0",
+      "tree_path": "LOGIC/MATHEMATICS/RECREATIONAL_MATHEMATICS",
+      "depth": 2,
+      "category": "mathematics",
+      "description": "Recreational mathematics is mathematics carried out for recreation (entertainment) rather than as a strictly research-and-application-based professional activity or as a part of a student's formal education.\nThe Mathematical Association of America (MAA) has seventeen Special Interest Groups which in",
       "prerequisites": [
-        "ANALYSIS",
-        "SET_THEORY"
+        "MATHEMATICS"
       ],
-      "dependents": [
-        "STATISTICS"
-      ],
+      "dependents": [],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY",
-      "depth": 4,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Mathematical foundations of probability"
+        "scientific_basis": {
+          "theory": "Recreational mathematics",
+          "formula": "",
+          "references": [
+            "Wikipedia Recreational mathematics"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
-    "STATISTICS": {
-      "symbol_id": "STATISTICS",
-      "name": "Statistics",
+    "VUONG'S_CLOSENESS_TEST": {
+      "symbol_id": "VUONG'S_CLOSENESS_TEST",
+      "name": "Vuong's closeness test",
+      "version": "v1.0",
+      "tree_path": "LOGIC/MATHEMATICS/VUONG'S_CLOSENESS_TEST",
+      "depth": 2,
+      "category": "mathematics",
+      "description": "In statistics, the Vuong closeness test is a likelihood-ratio-based test for model selection using the Kullback–Leibler information criterion. This statistic makes probabilistic statements about two models. They can be nested, strictly non-nested or partially non-nested (also called overlapping). Th",
       "prerequisites": [
-        "PROBABILITY_THEORY",
+        "MATHEMATICS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Vuong's closeness test",
+          "formula": "",
+          "references": [
+            "Wikipedia Vuong's closeness test"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "YELLOW_BRICK_ROAD_(MATHEMATICS)": {
+      "symbol_id": "YELLOW_BRICK_ROAD_(MATHEMATICS)",
+      "name": "Yellow brick road (mathematics)",
+      "version": "v1.0",
+      "tree_path": "LOGIC/MATHEMATICS/YELLOW_BRICK_ROAD_(MATHEMATICS)",
+      "depth": 2,
+      "category": "mathematics",
+      "description": "A Yellow brick road is \"the unique simple closed path that solves the antisocial jogger problem for any of the Platonic solids. Such a path must (1) begin and end at a single vertex of the solid, and (2) be a straight line path that may cross over edges, but may not pass through any other vertices.\"",
+      "prerequisites": [
+        "MATHEMATICS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Yellow brick road (mathematics)",
+          "formula": "",
+          "references": [
+            "Wikipedia Yellow brick road (mathematics)"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "MATHEMATICS_BY_COUNTRY": {
+      "symbol_id": "MATHEMATICS_BY_COUNTRY",
+      "name": "Mathematics by country",
+      "version": "v1.0",
+      "tree_path": "LOGIC/MATHEMATICS/MATHEMATICS_BY_COUNTRY",
+      "depth": 2,
+      "category": "mathematics",
+      "description": "Mathematics by country — organized under LOGIC/MATHEMATICS/MATHEMATICS_BY_COUNTRY.",
+      "prerequisites": [
         "MATHEMATICS"
       ],
       "dependents": [
-        "MACHINE_LEARNING"
+        "FIELDS_OF_MATHEMATICS"
       ],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS",
-      "depth": 5,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Data analysis and inference"
+        "scientific_basis": {
+          "theory": "Mathematics by country",
+          "formula": "",
+          "references": [
+            "Wikipedia Mathematics by country"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
-    "OPTIMIZATION": {
-      "symbol_id": "OPTIMIZATION",
-      "name": "Optimization",
+    "FIELDS_OF_MATHEMATICS": {
+      "symbol_id": "FIELDS_OF_MATHEMATICS",
+      "name": "Fields of mathematics",
+      "version": "v1.0",
+      "tree_path": "LOGIC/MATHEMATICS/MATHEMATICS_BY_COUNTRY/FIELDS_OF_MATHEMATICS",
+      "depth": 3,
+      "category": "mathematics",
+      "description": "Fields of mathematics — organized under LOGIC/MATHEMATICS/MATHEMATICS_BY_COUNTRY/FIELDS_OF_MATHEMATICS.",
       "prerequisites": [
-        "CALCULUS",
-        "LINEAR_ALGEBRA"
+        "MATHEMATICS_BY_COUNTRY"
       ],
       "dependents": [
-        "MACHINE_LEARNING",
-        "NEURAL_NETWORKS"
+        "APPLIED_MATHEMATICS"
       ],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/OPTIMIZATION",
-      "depth": 5,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Finding optimal solutions"
+        "scientific_basis": {
+          "theory": "Fields of mathematics",
+          "formula": "",
+          "references": [
+            "Wikipedia Fields of mathematics"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "APPLIED_MATHEMATICS": {
+      "symbol_id": "APPLIED_MATHEMATICS",
+      "name": "Applied mathematics",
+      "version": "v1.0",
+      "tree_path": "LOGIC/MATHEMATICS/MATHEMATICS_BY_COUNTRY/FIELDS_OF_MATHEMATICS/APPLIED_MATHEMATICS",
+      "depth": 4,
+      "category": "mathematics",
+      "description": "Applied mathematics — organized under LOGIC/MATHEMATICS/MATHEMATICS_BY_COUNTRY/FIELDS_OF_MATHEMATICS/APPLIED_MATHEMATICS.",
+      "prerequisites": [
+        "FIELDS_OF_MATHEMATICS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Applied mathematics",
+          "formula": "",
+          "references": [
+            "Wikipedia Applied mathematics"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
     "PHYSICS": {
       "symbol_id": "PHYSICS",
       "name": "Physics",
+      "version": "v1.0",
+      "tree_path": "LOGIC/PHYSICS",
+      "depth": 2,
+      "category": "physics",
+      "description": "Physics — natural science organized by logical dependencies.",
       "prerequisites": [
-        "LOGIC",
-        "MATHEMATICS"
+        "LOGIC"
       ],
       "dependents": [
-        "CLASSICAL_MECHANICS",
-        "ELECTROMAGNETISM",
-        "SPECIAL_RELATIVITY",
-        "GENERAL_RELATIVITY",
-        "QUANTUM_MECHANICS"
+        "PORTAL:PHYSICS",
+        "AIC_JUDD_AWARD",
+        "ATOMINSTITUTE",
+        "EDGE_STATES",
+        "ELECTROSTATIC_SOLITARY_WAVE",
+        "FRENESY_(PHYSICS)",
+        "HUN-REN_WIGNER_RESEARCH_CENTRE_FOR_PHYSICS",
+        "JACCHIA_REFERENCE_ATMOSPHERE",
+        "LARGE_ENRICHED_GERMANIUM_EXPERIMENT_FOR_NEUTRINOLESS_BB_DECAY"
       ],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Physics",
+          "formula": "",
+          "references": [
+            "Wikipedia Physics"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "PORTAL:PHYSICS": {
+      "symbol_id": "PORTAL:PHYSICS",
+      "name": "Portal:Physics",
+      "version": "v1.0",
+      "tree_path": "LOGIC/PHYSICS/PORTAL:PHYSICS",
       "depth": 3,
-      "metadata": {
-        "description": "Study of matter, energy, and forces"
-      }
-    },
-    "CLASSICAL_MECHANICS": {
-      "symbol_id": "CLASSICAL_MECHANICS",
-      "name": "Classical Mechanics",
-      "prerequisites": [
-        "PHYSICS",
-        "CALCULUS"
-      ],
-      "dependents": [
-        "NEWTONIAN_GRAVITY",
-        "ORBITAL_MECHANICS",
-        "LAGRANGIAN_MECHANICS"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/CLASSICAL_MECHANICS",
-      "depth": 5,
-      "metadata": {
-        "description": "Motion of macroscopic objects"
-      }
-    },
-    "NEWTONIAN_GRAVITY": {
-      "symbol_id": "NEWTONIAN_GRAVITY",
-      "name": "Newtonian Gravity",
-      "prerequisites": [
-        "CLASSICAL_MECHANICS"
-      ],
-      "dependents": [
-        "ORBITAL_MECHANICS"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/CLASSICAL_MECHANICS/NEWTONIAN_GRAVITY",
-      "depth": 6,
-      "metadata": {
-        "description": "Universal gravitation as force"
-      }
-    },
-    "ORBITAL_MECHANICS": {
-      "symbol_id": "ORBITAL_MECHANICS",
-      "name": "Orbital Mechanics",
-      "prerequisites": [
-        "NEWTONIAN_GRAVITY",
-        "CLASSICAL_MECHANICS"
-      ],
-      "dependents": [],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/CLASSICAL_MECHANICS/NEWTONIAN_GRAVITY/ORBITAL_MECHANICS",
-      "depth": 7,
-      "metadata": {
-        "description": "Motion under gravity"
-      }
-    },
-    "LAGRANGIAN_MECHANICS": {
-      "symbol_id": "LAGRANGIAN_MECHANICS",
-      "name": "Lagrangian Mechanics",
-      "prerequisites": [
-        "CLASSICAL_MECHANICS",
-        "CALCULUS"
-      ],
-      "dependents": [
-        "HAMILTONIAN_MECHANICS"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/CLASSICAL_MECHANICS/LAGRANGIAN_MECHANICS",
-      "depth": 6,
-      "metadata": {
-        "description": "Variational principles"
-      }
-    },
-    "HAMILTONIAN_MECHANICS": {
-      "symbol_id": "HAMILTONIAN_MECHANICS",
-      "name": "Hamiltonian Mechanics",
-      "prerequisites": [
-        "LAGRANGIAN_MECHANICS"
-      ],
-      "dependents": [],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/CLASSICAL_MECHANICS/LAGRANGIAN_MECHANICS/HAMILTONIAN_MECHANICS",
-      "depth": 7,
-      "metadata": {
-        "description": "Phase space formulation"
-      }
-    },
-    "ELECTROMAGNETISM": {
-      "symbol_id": "ELECTROMAGNETISM",
-      "name": "Electromagnetism",
-      "prerequisites": [
-        "PHYSICS",
-        "CALCULUS"
-      ],
-      "dependents": [
-        "MAXWELL_EQUATIONS",
-        "SPECIAL_RELATIVITY"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/ELECTROMAGNETISM",
-      "depth": 5,
-      "metadata": {
-        "description": "Electric and magnetic fields"
-      }
-    },
-    "MAXWELL_EQUATIONS": {
-      "symbol_id": "MAXWELL_EQUATIONS",
-      "name": "Maxwell's Equations",
-      "prerequisites": [
-        "ELECTROMAGNETISM"
-      ],
-      "dependents": [
-        "ELECTROSTATICS",
-        "MAGNETOSTATICS",
-        "ELECTRODYNAMICS"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/ELECTROMAGNETISM/MAXWELL_EQUATIONS",
-      "depth": 6,
-      "metadata": {
-        "description": "Foundation of electromagnetism"
-      }
-    },
-    "ELECTROSTATICS": {
-      "symbol_id": "ELECTROSTATICS",
-      "name": "Electrostatics",
-      "prerequisites": [
-        "MAXWELL_EQUATIONS"
-      ],
-      "dependents": [],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/ELECTROMAGNETISM/MAXWELL_EQUATIONS/ELECTROSTATICS",
-      "depth": 7,
-      "metadata": {
-        "description": "Static electric fields"
-      }
-    },
-    "MAGNETOSTATICS": {
-      "symbol_id": "MAGNETOSTATICS",
-      "name": "Magnetostatics",
-      "prerequisites": [
-        "MAXWELL_EQUATIONS"
-      ],
-      "dependents": [],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/ELECTROMAGNETISM/MAXWELL_EQUATIONS/MAGNETOSTATICS",
-      "depth": 7,
-      "metadata": {
-        "description": "Static magnetic fields"
-      }
-    },
-    "ELECTRODYNAMICS": {
-      "symbol_id": "ELECTRODYNAMICS",
-      "name": "Electrodynamics",
-      "prerequisites": [
-        "MAXWELL_EQUATIONS"
-      ],
-      "dependents": [],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/ELECTROMAGNETISM/MAXWELL_EQUATIONS/ELECTRODYNAMICS",
-      "depth": 7,
-      "metadata": {
-        "description": "Time-varying fields"
-      }
-    },
-    "SPECIAL_RELATIVITY": {
-      "symbol_id": "SPECIAL_RELATIVITY",
-      "name": "Special Relativity",
-      "prerequisites": [
-        "PHYSICS",
-        "ELECTROMAGNETISM"
-      ],
-      "dependents": [
-        "LORENTZ_TRANSFORMATIONS",
-        "QUANTUM_FIELD_THEORY"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/ELECTROMAGNETISM/SPECIAL_RELATIVITY",
-      "depth": 6,
-      "metadata": {
-        "description": "Invariant spacetime interval"
-      }
-    },
-    "LORENTZ_TRANSFORMATIONS": {
-      "symbol_id": "LORENTZ_TRANSFORMATIONS",
-      "name": "Lorentz Transformations",
-      "prerequisites": [
-        "SPECIAL_RELATIVITY"
-      ],
-      "dependents": [],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/ELECTROMAGNETISM/SPECIAL_RELATIVITY/LORENTZ_TRANSFORMATIONS",
-      "depth": 7,
-      "metadata": {
-        "description": "Spacetime coordinate changes"
-      }
-    },
-    "GENERAL_RELATIVITY": {
-      "symbol_id": "GENERAL_RELATIVITY",
-      "name": "General Relativity",
+      "category": "physics",
+      "description": "Portal:Physics — organized under LOGIC/PHYSICS/PORTAL:PHYSICS.",
       "prerequisites": [
         "PHYSICS"
       ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Portal:Physics",
+          "formula": "",
+          "references": [
+            "Wikipedia Portal:Physics"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "AIC_JUDD_AWARD": {
+      "symbol_id": "AIC_JUDD_AWARD",
+      "name": "AIC Judd Award",
+      "version": "v1.0",
+      "tree_path": "LOGIC/PHYSICS/AIC_JUDD_AWARD",
+      "depth": 3,
+      "category": "physics",
+      "description": "The AIC - Deane B. Judd Award is an international prize, created in 1973 and instituted for the first time in 1975 by the International Colour Association (AIC). It is given to researchers or research groups in recognition of outstanding contributions to the field of color science. The award is name",
+      "prerequisites": [
+        "PHYSICS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "AIC Judd Award",
+          "formula": "",
+          "references": [
+            "Wikipedia AIC Judd Award"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "ATOMINSTITUTE": {
+      "symbol_id": "ATOMINSTITUTE",
+      "name": "Atominstitute",
+      "version": "v1.0",
+      "tree_path": "LOGIC/PHYSICS/ATOMINSTITUTE",
+      "depth": 3,
+      "category": "physics",
+      "description": "The Atominstitute (German: Atominstitut) is an Austrian University research facility with its own inhouse nuclear reactor located in Vienna. The institute most known member is 2022 Nobel laureate Anton Zeilinger.\nAdditional to the academic activities, the inspectors of the International Atomic Energ",
+      "prerequisites": [
+        "PHYSICS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Atominstitute",
+          "formula": "",
+          "references": [
+            "Wikipedia Atominstitute"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "EDGE_STATES": {
+      "symbol_id": "EDGE_STATES",
+      "name": "Edge states",
+      "version": "v1.0",
+      "tree_path": "LOGIC/PHYSICS/EDGE_STATES",
+      "depth": 3,
+      "category": "physics",
+      "description": "In solid state physics, edge states are the topologically protected electronic states that exist at the boundary of the material and cannot be removed without breaking the system's symmetry.",
+      "prerequisites": [
+        "PHYSICS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Edge states",
+          "formula": "",
+          "references": [
+            "Wikipedia Edge states"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "ELECTROSTATIC_SOLITARY_WAVE": {
+      "symbol_id": "ELECTROSTATIC_SOLITARY_WAVE",
+      "name": "Electrostatic solitary wave",
+      "version": "v1.0",
+      "tree_path": "LOGIC/PHYSICS/ELECTROSTATIC_SOLITARY_WAVE",
+      "depth": 3,
+      "category": "physics",
+      "description": "In space physics, an electrostatic solitary wave (ESW) is a type of electromagnetic soliton occurring during short time scales (when compared to the general time scales of variations in the average electric field) in plasma. When a rapid change occurs in the electric field in a direction parallel to",
+      "prerequisites": [
+        "PHYSICS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Electrostatic solitary wave",
+          "formula": "",
+          "references": [
+            "Wikipedia Electrostatic solitary wave"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "FRENESY_(PHYSICS)": {
+      "symbol_id": "FRENESY_(PHYSICS)",
+      "name": "Frenesy (physics)",
+      "version": "v1.0",
+      "tree_path": "LOGIC/PHYSICS/FRENESY_(PHYSICS)",
+      "depth": 3,
+      "category": "physics",
+      "description": "In statistical physics, frenesy is a measure of the dynamical activity of a system's microscopic trajectories under non-equilibrium conditions. Frenesy complements the notion of entropy production (which measures time-antisymmetric aspects associated with irreversibility), and represents how frequen",
+      "prerequisites": [
+        "PHYSICS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Frenesy (physics)",
+          "formula": "",
+          "references": [
+            "Wikipedia Frenesy (physics)"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "HUN-REN_WIGNER_RESEARCH_CENTRE_FOR_PHYSICS": {
+      "symbol_id": "HUN-REN_WIGNER_RESEARCH_CENTRE_FOR_PHYSICS",
+      "name": "HUN-REN Wigner Research Centre for Physics",
+      "version": "v1.0",
+      "tree_path": "LOGIC/PHYSICS/HUN-REN_WIGNER_RESEARCH_CENTRE_FOR_PHYSICS",
+      "depth": 3,
+      "category": "physics",
+      "description": "The HUN-REN Wigner Research Centre for Physics  is the largest Hungarian research institute studying physics. Formerly a research institute of the Hungarian Academy of Sciences, it became a member of the Eötvös Loránd Research Network  and after the ELKH's reorganisation it became part of the HUN-RE",
+      "prerequisites": [
+        "PHYSICS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "HUN-REN Wigner Research Centre for Physics",
+          "formula": "",
+          "references": [
+            "Wikipedia HUN-REN Wigner Research Centre for Physics"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "JACCHIA_REFERENCE_ATMOSPHERE": {
+      "symbol_id": "JACCHIA_REFERENCE_ATMOSPHERE",
+      "name": "Jacchia Reference Atmosphere",
+      "version": "v1.0",
+      "tree_path": "LOGIC/PHYSICS/JACCHIA_REFERENCE_ATMOSPHERE",
+      "depth": 3,
+      "category": "physics",
+      "description": "The Jacchia Reference Atmosphere is a reference atmospheric model that defines values of atmospheric temperature, density, pressure and composition at altitudes of 90 to 2500 km. It is widely used for spacecraft orbit determination, atmospheric entry modeling, and orbital decay prediction in aerospa",
+      "prerequisites": [
+        "PHYSICS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Jacchia Reference Atmosphere",
+          "formula": "",
+          "references": [
+            "Wikipedia Jacchia Reference Atmosphere"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "LARGE_ENRICHED_GERMANIUM_EXPERIMENT_FOR_NEUTRINOLESS_BB_DECAY": {
+      "symbol_id": "LARGE_ENRICHED_GERMANIUM_EXPERIMENT_FOR_NEUTRINOLESS_BB_DECAY",
+      "name": "Large Enriched Germanium Experiment for Neutrinoless BB Decay",
+      "version": "v1.0",
+      "tree_path": "LOGIC/PHYSICS/LARGE_ENRICHED_GERMANIUM_EXPERIMENT_FOR_NEUTRINOLESS_BB_DECAY",
+      "depth": 3,
+      "category": "physics",
+      "description": "The Large Enriched Germanium Experiment for Neutrinoless ββ Decay (LEGEND) is a physics experiment located at the Laboratori Nazionali del Gran Sasso (LNGS) in Italy. LEGEND is a phased experiment searching for neutrinoless double beta decay (0νββ) in 76Ge. The LEGEND collaboration combines the expe",
+      "prerequisites": [
+        "PHYSICS"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Large Enriched Germanium Experiment for Neutrinoless BB Decay",
+          "formula": "",
+          "references": [
+            "Wikipedia Large Enriched Germanium Experiment for Neutrinoless BB Decay"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "CHEMISTRY": {
+      "symbol_id": "CHEMISTRY",
+      "name": "Chemistry",
+      "version": "v1.0",
+      "tree_path": "LOGIC/CHEMISTRY",
+      "depth": 2,
+      "category": "chemistry",
+      "description": "Chemistry — natural science organized by logical dependencies.",
+      "prerequisites": [
+        "LOGIC"
+      ],
       "dependents": [
-        "SPACETIME_CURVATURE",
-        "METRIC_TENSOR",
-        "STRESS_ENERGY_TENSOR",
-        "EINSTEIN_FIELD_EQUATIONS",
-        "BLACK_HOLES"
+        "PORTAL:CHEMISTRY",
+        "ACTINIDE_CHEMISTRY",
+        "ALLOTROPY",
+        "ALLOY",
+        "AMATEUR_CHEMISTRY",
+        "ASTROCHEMISTRY",
+        "ATMOSPHERIC_CHEMISTRY",
+        "ATOM",
+        "BENZIMIDAZOLONE_PIGMENTS"
       ],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY",
-      "depth": 4,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Gravity as spacetime curvature"
+        "scientific_basis": {
+          "theory": "Chemistry",
+          "formula": "",
+          "references": [
+            "Wikipedia Chemistry"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
-    "SPACETIME_CURVATURE": {
-      "symbol_id": "SPACETIME_CURVATURE",
-      "name": "Spacetime Curvature",
+    "PORTAL:CHEMISTRY": {
+      "symbol_id": "PORTAL:CHEMISTRY",
+      "name": "Portal:Chemistry",
+      "version": "v1.0",
+      "tree_path": "LOGIC/CHEMISTRY/PORTAL:CHEMISTRY",
+      "depth": 3,
+      "category": "chemistry",
+      "description": "Portal:Chemistry — organized under LOGIC/CHEMISTRY/PORTAL:CHEMISTRY.",
       "prerequisites": [
-        "GENERAL_RELATIVITY"
+        "CHEMISTRY"
       ],
       "dependents": [],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY/SPACETIME_CURVATURE",
-      "depth": 5,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Geometric gravity"
+        "scientific_basis": {
+          "theory": "Portal:Chemistry",
+          "formula": "",
+          "references": [
+            "Wikipedia Portal:Chemistry"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
-    "METRIC_TENSOR": {
-      "symbol_id": "METRIC_TENSOR",
-      "name": "Metric Tensor",
+    "ACTINIDE_CHEMISTRY": {
+      "symbol_id": "ACTINIDE_CHEMISTRY",
+      "name": "Actinide chemistry",
+      "version": "v1.0",
+      "tree_path": "LOGIC/CHEMISTRY/ACTINIDE_CHEMISTRY",
+      "depth": 3,
+      "category": "chemistry",
+      "description": "Actinide chemistry (or actinoid chemistry) is one of the main branches of nuclear chemistry that investigates the processes and molecular systems of the actinides. The actinides derive their name from the group 3 element actinium. The informal chemical symbol An is used in general discussions of act",
       "prerequisites": [
-        "GENERAL_RELATIVITY"
+        "CHEMISTRY"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Actinide chemistry",
+          "formula": "",
+          "references": [
+            "Wikipedia Actinide chemistry"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "ALLOTROPY": {
+      "symbol_id": "ALLOTROPY",
+      "name": "Allotropy",
+      "version": "v1.0",
+      "tree_path": "LOGIC/CHEMISTRY/ALLOTROPY",
+      "depth": 3,
+      "category": "chemistry",
+      "description": "Allotropy or allotropism (from Ancient Greek  ἄλλος (allos) 'other' and  τρόπος (tropos) 'manner, form') is the property of some chemical elements to exist in two or more different forms, in the same physical state, known as allotropes of the elements. Allotropes are different structural modificatio",
+      "prerequisites": [
+        "CHEMISTRY"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Allotropy",
+          "formula": "",
+          "references": [
+            "Wikipedia Allotropy"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "ALLOY": {
+      "symbol_id": "ALLOY",
+      "name": "Alloy",
+      "version": "v1.0",
+      "tree_path": "LOGIC/CHEMISTRY/ALLOY",
+      "depth": 3,
+      "category": "chemistry",
+      "description": "An alloy is a mixture of chemical elements of which in most cases at least one is a metallic element, although the word is also sometimes used for mixtures of elements; herein only metallic alloys are described. Metallic alloys often have properties that differ from those of the pure elements from w",
+      "prerequisites": [
+        "CHEMISTRY"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Alloy",
+          "formula": "",
+          "references": [
+            "Wikipedia Alloy"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "AMATEUR_CHEMISTRY": {
+      "symbol_id": "AMATEUR_CHEMISTRY",
+      "name": "Amateur chemistry",
+      "version": "v1.0",
+      "tree_path": "LOGIC/CHEMISTRY/AMATEUR_CHEMISTRY",
+      "depth": 3,
+      "category": "chemistry",
+      "description": "Amateur chemistry or home chemistry is the pursuit of chemistry as a private hobby. Amateur chemistry is usually done with whatever chemicals are available at disposal at the privacy of one's home. It should not be confused with clandestine chemistry, which involves the illicit production of control",
+      "prerequisites": [
+        "CHEMISTRY"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Amateur chemistry",
+          "formula": "",
+          "references": [
+            "Wikipedia Amateur chemistry"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "ASTROCHEMISTRY": {
+      "symbol_id": "ASTROCHEMISTRY",
+      "name": "Astrochemistry",
+      "version": "v1.0",
+      "tree_path": "LOGIC/CHEMISTRY/ASTROCHEMISTRY",
+      "depth": 3,
+      "category": "chemistry",
+      "description": "Astrochemistry is the interdisciplinary scientific study of the abundance and reactions of molecules in space and their interaction with radiation. The discipline overlaps with astronomy and chemistry. The term may refer to studies within both the Solar System and the interstellar medium. The invest",
+      "prerequisites": [
+        "CHEMISTRY"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Astrochemistry",
+          "formula": "",
+          "references": [
+            "Wikipedia Astrochemistry"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "ATMOSPHERIC_CHEMISTRY": {
+      "symbol_id": "ATMOSPHERIC_CHEMISTRY",
+      "name": "Atmospheric chemistry",
+      "version": "v1.0",
+      "tree_path": "LOGIC/CHEMISTRY/ATMOSPHERIC_CHEMISTRY",
+      "depth": 3,
+      "category": "chemistry",
+      "description": "Atmospheric chemistry is a branch of atmospheric science that studies the chemistry of the Earth's atmosphere and that of other planets. This multidisciplinary approach of research draws on environmental chemistry, physics, meteorology, computer modeling, oceanography, geology and volcanology, clima",
+      "prerequisites": [
+        "CHEMISTRY"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Atmospheric chemistry",
+          "formula": "",
+          "references": [
+            "Wikipedia Atmospheric chemistry"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "ATOM": {
+      "symbol_id": "ATOM",
+      "name": "Atom",
+      "version": "v1.0",
+      "tree_path": "LOGIC/CHEMISTRY/ATOM",
+      "depth": 3,
+      "category": "chemistry",
+      "description": "Atoms are the basic particles of the chemical elements and the fundamental building blocks of matter. An atom consists of a nucleus of protons and generally neutrons, surrounded by an electromagnetically bound swarm of electrons. The chemical elements are distinguished from each other by the number ",
+      "prerequisites": [
+        "CHEMISTRY"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Atom",
+          "formula": "",
+          "references": [
+            "Wikipedia Atom"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "BENZIMIDAZOLONE_PIGMENTS": {
+      "symbol_id": "BENZIMIDAZOLONE_PIGMENTS",
+      "name": "Benzimidazolone pigments",
+      "version": "v1.0",
+      "tree_path": "LOGIC/CHEMISTRY/BENZIMIDAZOLONE_PIGMENTS",
+      "depth": 3,
+      "category": "chemistry",
+      "description": "Benzimidazolone pigments, or benzimidazolone azo pigments for short, are azo pigments named after the benzimidazolone group contained in the coupling component and are characterized by exceptional color fastness. Benzimidazolones were developed and manufactured by Hoechst and patented in 1960. They ",
+      "prerequisites": [
+        "CHEMISTRY"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Benzimidazolone pigments",
+          "formula": "",
+          "references": [
+            "Wikipedia Benzimidazolone pigments"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "BIOLOGY": {
+      "symbol_id": "BIOLOGY",
+      "name": "Biology",
+      "version": "v1.0",
+      "tree_path": "LOGIC/BIOLOGY",
+      "depth": 2,
+      "category": "biology",
+      "description": "Biology — natural science organized by logical dependencies.",
+      "prerequisites": [
+        "LOGIC"
       ],
       "dependents": [
-        "EINSTEIN_FIELD_EQUATIONS"
+        "PORTAL:BIOLOGY",
+        "BIOLOGIST",
+        "AVALON_EXPLOSION",
+        "BIBLIOGRAPHY_OF_ENCYCLOPEDIAS:_BIOLOGY",
+        "BIOACTIVE_TERRARIUM",
+        "BIOLITERACY",
+        "BIOLOGICAL_CONSTRAINTS",
+        "BIOLOGY_OF_ROMANTIC_LOVE",
+        "BIOSPELEOLOGY"
       ],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY/METRIC_TENSOR",
-      "depth": 5,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Spacetime geometry"
+        "scientific_basis": {
+          "theory": "Biology",
+          "formula": "",
+          "references": [
+            "Wikipedia Biology"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
-    "STRESS_ENERGY_TENSOR": {
-      "symbol_id": "STRESS_ENERGY_TENSOR",
-      "name": "Stress-Energy Tensor",
+    "PORTAL:BIOLOGY": {
+      "symbol_id": "PORTAL:BIOLOGY",
+      "name": "Portal:Biology",
+      "version": "v1.0",
+      "tree_path": "LOGIC/BIOLOGY/PORTAL:BIOLOGY",
+      "depth": 3,
+      "category": "biology",
+      "description": "Portal:Biology — organized under LOGIC/BIOLOGY/PORTAL:BIOLOGY.",
       "prerequisites": [
-        "GENERAL_RELATIVITY"
+        "BIOLOGY"
       ],
       "dependents": [],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY/STRESS_ENERGY_TENSOR",
-      "depth": 5,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Source of curvature"
+        "scientific_basis": {
+          "theory": "Portal:Biology",
+          "formula": "",
+          "references": [
+            "Wikipedia Portal:Biology"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
-    "EINSTEIN_FIELD_EQUATIONS": {
-      "symbol_id": "EINSTEIN_FIELD_EQUATIONS",
-      "name": "Einstein Field Equations",
+    "BIOLOGIST": {
+      "symbol_id": "BIOLOGIST",
+      "name": "Biologist",
+      "version": "v1.0",
+      "tree_path": "LOGIC/BIOLOGY/BIOLOGIST",
+      "depth": 3,
+      "category": "biology",
+      "description": "A biologist is a scientist who conducts research in biology. Biologists are interested in studying life on Earth, whether it is an individual cell, a multicellular organism, or a community of interacting populations. They usually specialize in a particular branch (e.g., molecular biology, zoology, a",
       "prerequisites": [
-        "GENERAL_RELATIVITY",
-        "METRIC_TENSOR"
+        "BIOLOGY"
       ],
       "dependents": [],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY/METRIC_TENSOR/EINSTEIN_FIELD_EQUATIONS",
-      "depth": 6,
+      "confidence": 0.9,
       "metadata": {
-        "description": "G_μν = 8πG T_μν"
+        "scientific_basis": {
+          "theory": "Biologist",
+          "formula": "",
+          "references": [
+            "Wikipedia Biologist"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
-    "BLACK_HOLES": {
-      "symbol_id": "BLACK_HOLES",
-      "name": "Black Holes",
+    "AVALON_EXPLOSION": {
+      "symbol_id": "AVALON_EXPLOSION",
+      "name": "Avalon explosion",
+      "version": "v1.0",
+      "tree_path": "LOGIC/BIOLOGY/AVALON_EXPLOSION",
+      "depth": 3,
+      "category": "biology",
+      "description": "The Avalon explosion is a proposed evolutionary radiation event of prehistoric animals about 575 million years ago during the Ediacaran period of the late Neoproterozoic, named after the mold and trace fossils of Precambrian macroscopic faunae discovered on the Avalon Peninsula in Newfoundland, east",
       "prerequisites": [
-        "GENERAL_RELATIVITY"
-      ],
-      "dependents": [
-        "EVENT_HORIZON",
-        "SINGULARITY"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY/BLACK_HOLES",
-      "depth": 5,
-      "metadata": {
-        "description": "Gravitational collapse"
-      }
-    },
-    "EVENT_HORIZON": {
-      "symbol_id": "EVENT_HORIZON",
-      "name": "Event Horizon",
-      "prerequisites": [
-        "BLACK_HOLES"
+        "BIOLOGY"
       ],
       "dependents": [],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY/BLACK_HOLES/EVENT_HORIZON",
-      "depth": 6,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Boundary of no return"
+        "scientific_basis": {
+          "theory": "Avalon explosion",
+          "formula": "",
+          "references": [
+            "Wikipedia Avalon explosion"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
-    "SINGULARITY": {
-      "symbol_id": "SINGULARITY",
-      "name": "Singularity",
+    "BIBLIOGRAPHY_OF_ENCYCLOPEDIAS:_BIOLOGY": {
+      "symbol_id": "BIBLIOGRAPHY_OF_ENCYCLOPEDIAS:_BIOLOGY",
+      "name": "Bibliography of encyclopedias: biology",
+      "version": "v1.0",
+      "tree_path": "LOGIC/BIOLOGY/BIBLIOGRAPHY_OF_ENCYCLOPEDIAS:_BIOLOGY",
+      "depth": 3,
+      "category": "biology",
+      "description": "This is a list of encyclopedias as well as encyclopedic and biographical dictionaries published on the subject of biology in any language.\n\nEntries are in the English language unless specifically stated as otherwise.",
       "prerequisites": [
-        "BLACK_HOLES"
+        "BIOLOGY"
       ],
       "dependents": [],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/GENERAL_RELATIVITY/BLACK_HOLES/SINGULARITY",
-      "depth": 6,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Breakdown of physics"
+        "scientific_basis": {
+          "theory": "Bibliography of encyclopedias: biology",
+          "formula": "",
+          "references": [
+            "Wikipedia Bibliography of encyclopedias: biology"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
-    "QUANTUM_MECHANICS": {
-      "symbol_id": "QUANTUM_MECHANICS",
-      "name": "Quantum Mechanics",
+    "BIOACTIVE_TERRARIUM": {
+      "symbol_id": "BIOACTIVE_TERRARIUM",
+      "name": "Bioactive terrarium",
+      "version": "v1.0",
+      "tree_path": "LOGIC/BIOLOGY/BIOACTIVE_TERRARIUM",
+      "depth": 3,
+      "category": "biology",
+      "description": "A bioactive terrarium (or vivarium) is a terrarium for housing one or more terrestrial animal species that includes live plants and populations of small invertebrates and microorganisms to consume and break down the waste products of the primary species. In a functional bioactive terrarium, the wast",
       "prerequisites": [
-        "PHYSICS",
-        "LINEAR_ALGEBRA"
-      ],
-      "dependents": [
-        "WAVE_FUNCTION",
-        "SCHRODINGER_EQUATION",
-        "QUANTUM_ENTANGLEMENT",
-        "BELL_INEQUALITIES",
-        "QUANTUM_FIELD_THEORY"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/QUANTUM_MECHANICS",
-      "depth": 4,
-      "metadata": {
-        "description": "Quantum behavior of matter"
-      }
-    },
-    "WAVE_FUNCTION": {
-      "symbol_id": "WAVE_FUNCTION",
-      "name": "Wave Function",
-      "prerequisites": [
-        "QUANTUM_MECHANICS"
+        "BIOLOGY"
       ],
       "dependents": [],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/QUANTUM_MECHANICS/WAVE_FUNCTION",
-      "depth": 5,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Quantum state representation"
+        "scientific_basis": {
+          "theory": "Bioactive terrarium",
+          "formula": "",
+          "references": [
+            "Wikipedia Bioactive terrarium"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
-    "SCHRODINGER_EQUATION": {
-      "symbol_id": "SCHRODINGER_EQUATION",
-      "name": "Schrödinger Equation",
+    "BIOLITERACY": {
+      "symbol_id": "BIOLITERACY",
+      "name": "Bioliteracy",
+      "version": "v1.0",
+      "tree_path": "LOGIC/BIOLOGY/BIOLITERACY",
+      "depth": 3,
+      "category": "biology",
+      "description": "Bioliteracy is the ability to understand and engage with biological topics. The concept is used particularly in the contexts of biotechnology and biodiversity.",
       "prerequisites": [
-        "QUANTUM_MECHANICS"
+        "BIOLOGY"
       ],
       "dependents": [],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/QUANTUM_MECHANICS/SCHRODINGER_EQUATION",
-      "depth": 5,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Time evolution of quantum states"
+        "scientific_basis": {
+          "theory": "Bioliteracy",
+          "formula": "",
+          "references": [
+            "Wikipedia Bioliteracy"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
-    "QUANTUM_ENTANGLEMENT": {
-      "symbol_id": "QUANTUM_ENTANGLEMENT",
-      "name": "Quantum Entanglement",
+    "BIOLOGICAL_CONSTRAINTS": {
+      "symbol_id": "BIOLOGICAL_CONSTRAINTS",
+      "name": "Biological constraints",
+      "version": "v1.0",
+      "tree_path": "LOGIC/BIOLOGY/BIOLOGICAL_CONSTRAINTS",
+      "depth": 3,
+      "category": "biology",
+      "description": "Biological constraints are factors which make populations resistant to evolutionary change. One proposed definition of constraint is \"A property of a trait that, although possibly adaptive in the environment in which it originally evolved, acts to place limits on the production of new phenotypic var",
       "prerequisites": [
-        "QUANTUM_MECHANICS"
+        "BIOLOGY"
       ],
       "dependents": [],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/QUANTUM_MECHANICS/QUANTUM_ENTANGLEMENT",
-      "depth": 5,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Non-local correlations"
+        "scientific_basis": {
+          "theory": "Biological constraints",
+          "formula": "",
+          "references": [
+            "Wikipedia Biological constraints"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
-    "BELL_INEQUALITIES": {
-      "symbol_id": "BELL_INEQUALITIES",
-      "name": "Bell Inequalities",
+    "BIOLOGY_OF_ROMANTIC_LOVE": {
+      "symbol_id": "BIOLOGY_OF_ROMANTIC_LOVE",
+      "name": "Biology of romantic love",
+      "version": "v1.0",
+      "tree_path": "LOGIC/BIOLOGY/BIOLOGY_OF_ROMANTIC_LOVE",
+      "depth": 3,
+      "category": "biology",
+      "description": "The biology of romantic love has been explored by such biological sciences as evolutionary psychology, evolutionary biology, anthropology, and neuroscience. Neurochemicals and hormones, such as dopamine and oxytocin, are studied along with a variety of interrelated brain systems (including the rewar",
       "prerequisites": [
-        "QUANTUM_MECHANICS"
+        "BIOLOGY"
       ],
       "dependents": [],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/PHYSICS/QUANTUM_MECHANICS/BELL_INEQUALITIES",
-      "depth": 5,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Tests of local realism"
+        "scientific_basis": {
+          "theory": "Biology of romantic love",
+          "formula": "",
+          "references": [
+            "Wikipedia Biology of romantic love"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
-    "QUANTUM_FIELD_THEORY": {
-      "symbol_id": "QUANTUM_FIELD_THEORY",
-      "name": "Quantum Field Theory",
+    "BIOSPELEOLOGY": {
+      "symbol_id": "BIOSPELEOLOGY",
+      "name": "Biospeleology",
+      "version": "v1.0",
+      "tree_path": "LOGIC/BIOLOGY/BIOSPELEOLOGY",
+      "depth": 3,
+      "category": "biology",
+      "description": "Biospeleology, also known as cave biology, is a branch of biology dedicated to the study of organisms that live in caves and are collectively referred to as troglofauna.",
       "prerequisites": [
-        "QUANTUM_MECHANICS",
-        "SPECIAL_RELATIVITY"
-      ],
-      "dependents": [
-        "STANDARD_MODEL"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/ELECTROMAGNETISM/SPECIAL_RELATIVITY/QUANTUM_FIELD_THEORY",
-      "depth": 7,
-      "metadata": {
-        "description": "Relativistic quantum theory"
-      }
-    },
-    "STANDARD_MODEL": {
-      "symbol_id": "STANDARD_MODEL",
-      "name": "Standard Model",
-      "prerequisites": [
-        "QUANTUM_FIELD_THEORY"
+        "BIOLOGY"
       ],
       "dependents": [],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/CALCULUS/ELECTROMAGNETISM/SPECIAL_RELATIVITY/QUANTUM_FIELD_THEORY/STANDARD_MODEL",
-      "depth": 8,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Particle physics framework"
+        "scientific_basis": {
+          "theory": "Biospeleology",
+          "formula": "",
+          "references": [
+            "Wikipedia Biospeleology"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
     "COMPUTER_SCIENCE": {
       "symbol_id": "COMPUTER_SCIENCE",
-      "name": "Computer Science",
+      "name": "Computer science",
+      "version": "v1.0",
+      "tree_path": "LOGIC/COMPUTER_SCIENCE",
+      "depth": 2,
+      "category": "computer_science",
+      "description": "Computer science — natural science organized by logical dependencies.",
       "prerequisites": [
-        "LOGIC",
-        "MATHEMATICS",
-        "INFORMATION_THEORY"
-      ],
-      "dependents": [
-        "ALGORITHMS",
-        "DATA_STRUCTURES",
-        "TYPE_SYSTEMS",
-        "MACHINE_LEARNING",
-        "SAFETY"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/COMPUTER_SCIENCE",
-      "depth": 3,
-      "metadata": {
-        "description": "Computation and information"
-      }
-    },
-    "ALGORITHMS": {
-      "symbol_id": "ALGORITHMS",
-      "name": "Algorithms",
-      "prerequisites": [
-        "COMPUTER_SCIENCE",
-        "COMPLEXITY_THEORY"
-      ],
-      "dependents": [
-        "DATA_STRUCTURES",
-        "COMPILERS"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/COMPUTER_SCIENCE/ALGORITHMS",
-      "depth": 4,
-      "metadata": {
-        "description": "Step-by-step procedures"
-      }
-    },
-    "DATA_STRUCTURES": {
-      "symbol_id": "DATA_STRUCTURES",
-      "name": "Data Structures",
-      "prerequisites": [
-        "ALGORITHMS",
-        "COMPUTER_SCIENCE"
-      ],
-      "dependents": [],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/COMPUTER_SCIENCE/ALGORITHMS/DATA_STRUCTURES",
-      "depth": 5,
-      "metadata": {
-        "description": "Organizing data"
-      }
-    },
-    "TYPE_SYSTEMS": {
-      "symbol_id": "TYPE_SYSTEMS",
-      "name": "Type Systems",
-      "prerequisites": [
-        "COMPUTER_SCIENCE",
-        "TYPE_THEORY",
         "LOGIC"
       ],
       "dependents": [
-        "PROGRAMMING_LANGUAGES"
+        "COMPUTER",
+        "GLOSSARY_OF_COMPUTER_SCIENCE",
+        "OUTLINE_OF_COMPUTER_SCIENCE",
+        "AGNOSTIC_(DATA)",
+        "BOOLEAN",
+        "CATALYTIC_COMPUTING",
+        "COMPUTATIONAL_GASTRONOMY",
+        "COMPUTER_SCIENCE_AND_ENGINEERING_BUILDING_(UC_SAN_DIEGO)",
+        "COMPUTER_SCIENCE_IN_SPORT"
       ],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/COMPUTER_SCIENCE/TYPE_SYSTEMS",
-      "depth": 4,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Static program verification"
+        "scientific_basis": {
+          "theory": "Computer science",
+          "formula": "",
+          "references": [
+            "Wikipedia Computer science"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
-    "PROGRAMMING_LANGUAGES": {
-      "symbol_id": "PROGRAMMING_LANGUAGES",
-      "name": "Programming Languages",
+    "COMPUTER": {
+      "symbol_id": "COMPUTER",
+      "name": "Computer",
+      "version": "v1.0",
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/COMPUTER",
+      "depth": 3,
+      "category": "computer_science",
+      "description": "A computer is a machine that can be programmed to automatically carry out sequences of arithmetic or logical operations (computation). Modern digital electronic computers can perform generic sets of operations known as programs, which enable computers to perform a wide range of tasks. The term compu",
       "prerequisites": [
-        "TYPE_SYSTEMS"
-      ],
-      "dependents": [
-        "COMPILERS"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/COMPUTER_SCIENCE/TYPE_SYSTEMS/PROGRAMMING_LANGUAGES",
-      "depth": 5,
-      "metadata": {
-        "description": "Formal languages for computation"
-      }
-    },
-    "COMPILERS": {
-      "symbol_id": "COMPILERS",
-      "name": "Compilers",
-      "prerequisites": [
-        "PROGRAMMING_LANGUAGES",
-        "ALGORITHMS"
-      ],
-      "dependents": [],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/COMPUTER_SCIENCE/TYPE_SYSTEMS/PROGRAMMING_LANGUAGES/COMPILERS",
-      "depth": 6,
-      "metadata": {
-        "description": "Translation to machine code"
-      }
-    },
-    "MACHINE_LEARNING": {
-      "symbol_id": "MACHINE_LEARNING",
-      "name": "Machine Learning",
-      "prerequisites": [
-        "COMPUTER_SCIENCE",
-        "STATISTICS",
-        "OPTIMIZATION"
-      ],
-      "dependents": [
-        "NEURAL_NETWORKS",
-        "SPARSE_AUTOENCODERS",
-        "INTERPRETABILITY",
-        "ALIGNMENT",
-        "NEURALESE"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING",
-      "depth": 6,
-      "metadata": {
-        "description": "Learning from data"
-      }
-    },
-    "NEURAL_NETWORKS": {
-      "symbol_id": "NEURAL_NETWORKS",
-      "name": "Neural Networks",
-      "prerequisites": [
-        "MACHINE_LEARNING",
-        "LINEAR_ALGEBRA",
-        "OPTIMIZATION"
-      ],
-      "dependents": [
-        "ATTENTION_MECHANISM",
-        "TRANSFORMERS",
-        "SUPERPOSITION"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS",
-      "depth": 7,
-      "metadata": {
-        "description": "Distributed representations"
-      }
-    },
-    "ATTENTION_MECHANISM": {
-      "symbol_id": "ATTENTION_MECHANISM",
-      "name": "Attention Mechanism",
-      "prerequisites": [
-        "NEURAL_NETWORKS"
-      ],
-      "dependents": [
-        "TRANSFORMERS"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS/ATTENTION_MECHANISM",
-      "depth": 8,
-      "metadata": {
-        "description": "Dynamic weighting"
-      }
-    },
-    "TRANSFORMERS": {
-      "symbol_id": "TRANSFORMERS",
-      "name": "Transformers",
-      "prerequisites": [
-        "NEURAL_NETWORKS",
-        "ATTENTION_MECHANISM"
-      ],
-      "dependents": [
-        "NEURALESE"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS/ATTENTION_MECHANISM/TRANSFORMERS",
-      "depth": 9,
-      "metadata": {
-        "description": "Sequence modeling with attention"
-      }
-    },
-    "SUPERPOSITION": {
-      "symbol_id": "SUPERPOSITION",
-      "name": "Superposition",
-      "prerequisites": [
-        "NEURAL_NETWORKS"
-      ],
-      "dependents": [
-        "POLYSEMANTICITY"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS/SUPERPOSITION",
-      "depth": 8,
-      "metadata": {
-        "description": "More features than neurons"
-      }
-    },
-    "POLYSEMANTICITY": {
-      "symbol_id": "POLYSEMANTICITY",
-      "name": "Polysemanticity",
-      "prerequisites": [
-        "SUPERPOSITION"
-      ],
-      "dependents": [],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS/SUPERPOSITION/POLYSEMANTICITY",
-      "depth": 9,
-      "metadata": {
-        "description": "One neuron, many concepts"
-      }
-    },
-    "MONOSEMANTICITY": {
-      "symbol_id": "MONOSEMANTICITY",
-      "name": "Monosemanticity",
-      "prerequisites": [
-        "INTERPRETABILITY"
-      ],
-      "dependents": [],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/INTERPRETABILITY/MONOSEMANTICITY",
-      "depth": 8,
-      "metadata": {
-        "description": "One feature, one concept"
-      }
-    },
-    "SPARSE_AUTOENCODERS": {
-      "symbol_id": "SPARSE_AUTOENCODERS",
-      "name": "Sparse Autoencoders",
-      "prerequisites": [
-        "MACHINE_LEARNING",
-        "INTERPRETABILITY"
-      ],
-      "dependents": [
-        "FEATURE_EXTRACTION"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/INTERPRETABILITY/SPARSE_AUTOENCODERS",
-      "depth": 8,
-      "metadata": {
-        "description": "Feature extraction"
-      }
-    },
-    "FEATURE_EXTRACTION": {
-      "symbol_id": "FEATURE_EXTRACTION",
-      "name": "Feature Extraction",
-      "prerequisites": [
-        "SPARSE_AUTOENCODERS"
-      ],
-      "dependents": [],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/INTERPRETABILITY/SPARSE_AUTOENCODERS/FEATURE_EXTRACTION",
-      "depth": 9,
-      "metadata": {
-        "description": "Monosemantic directions"
-      }
-    },
-    "INTERPRETABILITY": {
-      "symbol_id": "INTERPRETABILITY",
-      "name": "Interpretability",
-      "prerequisites": [
-        "MACHINE_LEARNING"
-      ],
-      "dependents": [
-        "REPRESENTATION_ENGINEERING",
-        "MONOSEMANTICITY",
-        "SPARSE_AUTOENCODERS"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/INTERPRETABILITY",
-      "depth": 7,
-      "metadata": {
-        "description": "Understanding model internals"
-      }
-    },
-    "REPRESENTATION_ENGINEERING": {
-      "symbol_id": "REPRESENTATION_ENGINEERING",
-      "name": "Representation Engineering",
-      "prerequisites": [
-        "INTERPRETABILITY"
-      ],
-      "dependents": [
-        "STEERING"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/INTERPRETABILITY/REPRESENTATION_ENGINEERING",
-      "depth": 8,
-      "metadata": {
-        "description": "Top-down transparency"
-      }
-    },
-    "STEERING": {
-      "symbol_id": "STEERING",
-      "name": "Activation Steering",
-      "prerequisites": [
-        "REPRESENTATION_ENGINEERING"
-      ],
-      "dependents": [],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/INTERPRETABILITY/REPRESENTATION_ENGINEERING/STEERING",
-      "depth": 9,
-      "metadata": {
-        "description": "Control model behavior"
-      }
-    },
-    "SAFETY": {
-      "symbol_id": "SAFETY",
-      "name": "Safety",
-      "prerequisites": [
-        "LOGIC",
         "COMPUTER_SCIENCE"
       ],
-      "dependents": [
-        "ALIGNMENT"
-      ],
+      "dependents": [],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/COMPUTER_SCIENCE/SAFETY",
-      "depth": 4,
+      "confidence": 0.9,
       "metadata": {
-        "description": "AI safety, alignment, and control"
+        "scientific_basis": {
+          "theory": "Computer",
+          "formula": "",
+          "references": [
+            "Wikipedia Computer"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
-    "ALIGNMENT": {
-      "symbol_id": "ALIGNMENT",
-      "name": "Alignment",
+    "GLOSSARY_OF_COMPUTER_SCIENCE": {
+      "symbol_id": "GLOSSARY_OF_COMPUTER_SCIENCE",
+      "name": "Glossary of computer science",
+      "version": "v1.0",
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/GLOSSARY_OF_COMPUTER_SCIENCE",
+      "depth": 3,
+      "category": "computer_science",
+      "description": "This glossary of computer science is a list of definitions of terms and concepts used in computer science, its sub-disciplines, and related fields, including terms relevant to software, data science, and computer programming.",
       "prerequisites": [
-        "MACHINE_LEARNING",
-        "SAFETY"
+        "COMPUTER_SCIENCE"
       ],
       "dependents": [],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/ALIGNMENT",
-      "depth": 7,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Model goals match human values"
+        "scientific_basis": {
+          "theory": "Glossary of computer science",
+          "formula": "",
+          "references": [
+            "Wikipedia Glossary of computer science"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
-    "NEURALESE": {
-      "symbol_id": "NEURALESE",
-      "name": "Neuralese",
+    "OUTLINE_OF_COMPUTER_SCIENCE": {
+      "symbol_id": "OUTLINE_OF_COMPUTER_SCIENCE",
+      "name": "Outline of computer science",
+      "version": "v1.0",
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/OUTLINE_OF_COMPUTER_SCIENCE",
+      "depth": 3,
+      "category": "computer_science",
+      "description": "Computer science (also called computing science) is the study of the theoretical foundations of information and computation and their implementation and application in computer systems. One well known subject classification system for computer science is the ACM Computing Classification System devis",
       "prerequisites": [
-        "MACHINE_LEARNING",
-        "TRANSFORMERS"
-      ],
-      "dependents": [
-        "UNIFIED_LOGIC_LAYER"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS/ATTENTION_MECHANISM/TRANSFORMERS/NEURALESE",
-      "depth": 10,
-      "metadata": {
-        "description": "Internal representation language"
-      }
-    },
-    "UNIFIED_LOGIC_LAYER": {
-      "symbol_id": "UNIFIED_LOGIC_LAYER",
-      "name": "Unified Logic Layer",
-      "prerequisites": [
-        "NEURALESE"
-      ],
-      "dependents": [
-        "SYMBOL",
-        "METADATA",
-        "RELATION",
-        "PHYLOGENETIC_TREE",
-        "PHYLOGENETIC_VECTOR_MAP"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS/ATTENTION_MECHANISM/TRANSFORMERS/NEURALESE/UNIFIED_LOGIC_LAYER",
-      "depth": 11,
-      "metadata": {
-        "description": "Shared semantic layer"
-      }
-    },
-    "SYMBOL": {
-      "symbol_id": "SYMBOL",
-      "name": "ULL Symbol",
-      "prerequisites": [
-        "UNIFIED_LOGIC_LAYER"
+        "COMPUTER_SCIENCE"
       ],
       "dependents": [],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS/ATTENTION_MECHANISM/TRANSFORMERS/NEURALESE/UNIFIED_LOGIC_LAYER/SYMBOL",
-      "depth": 12,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Kanji-like concept representation"
+        "scientific_basis": {
+          "theory": "Outline of computer science",
+          "formula": "",
+          "references": [
+            "Wikipedia Outline of computer science"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
-    "METADATA": {
-      "symbol_id": "METADATA",
-      "name": "ULL Metadata",
+    "AGNOSTIC_(DATA)": {
+      "symbol_id": "AGNOSTIC_(DATA)",
+      "name": "Agnostic (data)",
+      "version": "v1.0",
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/AGNOSTIC_(DATA)",
+      "depth": 3,
+      "category": "computer_science",
+      "description": "In computing, a device or software program is said to be agnostic or data agnostic if the method or format of data transmission is irrelevant to the device or program's function. This means that the device or program can receive data in multiple formats or from multiple sources, and still process th",
       "prerequisites": [
-        "UNIFIED_LOGIC_LAYER"
+        "COMPUTER_SCIENCE"
       ],
       "dependents": [],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS/ATTENTION_MECHANISM/TRANSFORMERS/NEURALESE/UNIFIED_LOGIC_LAYER/METADATA",
-      "depth": 12,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Why/what layer"
+        "scientific_basis": {
+          "theory": "Agnostic (data)",
+          "formula": "",
+          "references": [
+            "Wikipedia Agnostic (data)"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
-    "RELATION": {
-      "symbol_id": "RELATION",
-      "name": "ULL Relation",
+    "BOOLEAN": {
+      "symbol_id": "BOOLEAN",
+      "name": "Boolean",
+      "version": "v1.0",
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/BOOLEAN",
+      "depth": 3,
+      "category": "computer_science",
+      "description": "Any kind of logic, function, expression, or theory based on the work of George Boole is considered Boolean.  \nRelated to this, \"Boolean\" may refer to:\n\nBoolean data type, a form of data with only two possible values (usually \"true\" and \"false\")\nBoolean algebra, a logical calculus of truth values or ",
       "prerequisites": [
-        "UNIFIED_LOGIC_LAYER"
+        "COMPUTER_SCIENCE"
       ],
       "dependents": [],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS/ATTENTION_MECHANISM/TRANSFORMERS/NEURALESE/UNIFIED_LOGIC_LAYER/RELATION",
-      "depth": 12,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Links between symbols"
+        "scientific_basis": {
+          "theory": "Boolean",
+          "formula": "",
+          "references": [
+            "Wikipedia Boolean"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     },
-    "PHYLOGENETIC_TREE": {
-      "symbol_id": "PHYLOGENETIC_TREE",
-      "name": "Phylogenetic Tree",
+    "CATALYTIC_COMPUTING": {
+      "symbol_id": "CATALYTIC_COMPUTING",
+      "name": "Catalytic computing",
+      "version": "v1.0",
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/CATALYTIC_COMPUTING",
+      "depth": 3,
+      "category": "computer_science",
+      "description": "Catalytic computing is a technique in computer science, relevant to complexity theory, that uses full memory, as well as empty memory space, to perform computations. Full memory is memory that begins in an arbitrary state and must be returned to that state at the end of the computation, for example ",
       "prerequisites": [
-        "UNIFIED_LOGIC_LAYER"
-      ],
-      "dependents": [
-        "PHYLOGENETIC_VECTOR_MAP"
-      ],
-      "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS/ATTENTION_MECHANISM/TRANSFORMERS/NEURALESE/UNIFIED_LOGIC_LAYER/PHYLOGENETIC_TREE",
-      "depth": 12,
-      "metadata": {
-        "description": "Logical dependency tree"
-      }
-    },
-    "PHYLOGENETIC_VECTOR_MAP": {
-      "symbol_id": "PHYLOGENETIC_VECTOR_MAP",
-      "name": "Phylogenetic Vector Map",
-      "prerequisites": [
-        "UNIFIED_LOGIC_LAYER",
-        "PHYLOGENETIC_TREE"
+        "COMPUTER_SCIENCE"
       ],
       "dependents": [],
       "status": "established",
-      "confidence": 0.95,
-      "tree_path": "LOGIC/SET_THEORY/MATHEMATICS/ANALYSIS/PROBABILITY_THEORY/STATISTICS/MACHINE_LEARNING/NEURAL_NETWORKS/ATTENTION_MECHANISM/TRANSFORMERS/NEURALESE/UNIFIED_LOGIC_LAYER/PHYLOGENETIC_TREE/PHYLOGENETIC_VECTOR_MAP",
-      "depth": 13,
+      "confidence": 0.9,
       "metadata": {
-        "description": "Ideal neuralese structure"
+        "scientific_basis": {
+          "theory": "Catalytic computing",
+          "formula": "",
+          "references": [
+            "Wikipedia Catalytic computing"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "COMPUTATIONAL_GASTRONOMY": {
+      "symbol_id": "COMPUTATIONAL_GASTRONOMY",
+      "name": "Computational gastronomy",
+      "version": "v1.0",
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/COMPUTATIONAL_GASTRONOMY",
+      "depth": 3,
+      "category": "computer_science",
+      "description": "Computational gastronomy is an interdisciplinary field combining computational science with culinary studies. It applies data-driven techniques to analyze various aspects of food, including recipes, flavors, nutrition, and sustainability. The field utilizes advancements in data analytics, machine le",
+      "prerequisites": [
+        "COMPUTER_SCIENCE"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Computational gastronomy",
+          "formula": "",
+          "references": [
+            "Wikipedia Computational gastronomy"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "COMPUTER_SCIENCE_AND_ENGINEERING_BUILDING_(UC_SAN_DIEGO)": {
+      "symbol_id": "COMPUTER_SCIENCE_AND_ENGINEERING_BUILDING_(UC_SAN_DIEGO)",
+      "name": "Computer Science and Engineering Building (UC San Diego)",
+      "version": "v1.0",
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/COMPUTER_SCIENCE_AND_ENGINEERING_BUILDING_(UC_SAN_DIEGO)",
+      "depth": 3,
+      "category": "computer_science",
+      "description": "The Computer Science and Engineering (CSE) Building hosts most of the academic facilities and faculty offices associated with the Department of Computer Science and Engineering at the University of California, San Diego. Like many other academic departments within the Jacobs School of Engineering, t",
+      "prerequisites": [
+        "COMPUTER_SCIENCE"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Computer Science and Engineering Building (UC San Diego)",
+          "formula": "",
+          "references": [
+            "Wikipedia Computer Science and Engineering Building (UC San Diego)"
+          ]
+        },
+        "provenance": "Wikipedia category API"
+      }
+    },
+    "COMPUTER_SCIENCE_IN_SPORT": {
+      "symbol_id": "COMPUTER_SCIENCE_IN_SPORT",
+      "name": "Computer science in sport",
+      "version": "v1.0",
+      "tree_path": "LOGIC/COMPUTER_SCIENCE/COMPUTER_SCIENCE_IN_SPORT",
+      "depth": 3,
+      "category": "computer_science",
+      "description": "Computer science in sport is an interdisciplinary discipline that has its goal in combining the theoretical as well as practical aspects and methods of the areas of informatics and sport science. The main emphasis of the interdisciplinarity is placed on the application and use of computer-based, but",
+      "prerequisites": [
+        "COMPUTER_SCIENCE"
+      ],
+      "dependents": [],
+      "status": "established",
+      "confidence": 0.9,
+      "metadata": {
+        "scientific_basis": {
+          "theory": "Computer science in sport",
+          "formula": "",
+          "references": [
+            "Wikipedia Computer science in sport"
+          ]
+        },
+        "provenance": "Wikipedia category API"
       }
     }
   },
+  "edges": [
+    {
+      "source": "LOGIC",
+      "target": "MATHEMATICS",
+      "relation_type": "IS_A",
+      "confidence": 1.0,
+      "evidence": "MATHEMATICS is a branch under LOGIC",
+      "provenance": "Wikipedia category",
+      "bidirectional": false
+    },
+    {
+      "source": "MATHEMATICS",
+      "target": "FRONTIERMATH",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "FrontierMath is in Wikipedia Category:mathematics",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "MATHEMATICS",
+      "target": "LANGUAGE_OF_MATHEMATICS",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Language of mathematics is in Wikipedia Category:mathematics",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "MATHEMATICS",
+      "target": "MATHEMATICS_ANXIETY_RATING_SCALE",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Mathematics Anxiety Rating Scale is in Wikipedia Category:mathematics",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "MATHEMATICS",
+      "target": "RECREATIONAL_MATHEMATICS",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Recreational mathematics is in Wikipedia Category:mathematics",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "MATHEMATICS",
+      "target": "VUONG'S_CLOSENESS_TEST",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Vuong's closeness test is in Wikipedia Category:mathematics",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "MATHEMATICS",
+      "target": "YELLOW_BRICK_ROAD_(MATHEMATICS)",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Yellow brick road (mathematics) is in Wikipedia Category:mathematics",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "MATHEMATICS",
+      "target": "MATHEMATICS_BY_COUNTRY",
+      "relation_type": "IS_A",
+      "confidence": 0.9,
+      "evidence": "Mathematics by country is in Wikipedia Category:mathematics",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "MATHEMATICS_BY_COUNTRY",
+      "target": "FIELDS_OF_MATHEMATICS",
+      "relation_type": "IS_A",
+      "confidence": 0.9,
+      "evidence": "Fields of mathematics is in Wikipedia Category:mathematics",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "FIELDS_OF_MATHEMATICS",
+      "target": "APPLIED_MATHEMATICS",
+      "relation_type": "IS_A",
+      "confidence": 0.9,
+      "evidence": "Applied mathematics is in Wikipedia Category:mathematics",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "LOGIC",
+      "target": "PHYSICS",
+      "relation_type": "IS_A",
+      "confidence": 1.0,
+      "evidence": "PHYSICS is a branch under LOGIC",
+      "provenance": "Wikipedia category",
+      "bidirectional": false
+    },
+    {
+      "source": "PHYSICS",
+      "target": "PORTAL:PHYSICS",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Portal:Physics is in Wikipedia Category:physics",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "PHYSICS",
+      "target": "AIC_JUDD_AWARD",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "AIC Judd Award is in Wikipedia Category:physics",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "PHYSICS",
+      "target": "ATOMINSTITUTE",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Atominstitute is in Wikipedia Category:physics",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "PHYSICS",
+      "target": "EDGE_STATES",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Edge states is in Wikipedia Category:physics",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "PHYSICS",
+      "target": "ELECTROSTATIC_SOLITARY_WAVE",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Electrostatic solitary wave is in Wikipedia Category:physics",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "PHYSICS",
+      "target": "FRENESY_(PHYSICS)",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Frenesy (physics) is in Wikipedia Category:physics",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "PHYSICS",
+      "target": "HUN-REN_WIGNER_RESEARCH_CENTRE_FOR_PHYSICS",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "HUN-REN Wigner Research Centre for Physics is in Wikipedia Category:physics",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "PHYSICS",
+      "target": "JACCHIA_REFERENCE_ATMOSPHERE",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Jacchia Reference Atmosphere is in Wikipedia Category:physics",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "PHYSICS",
+      "target": "LARGE_ENRICHED_GERMANIUM_EXPERIMENT_FOR_NEUTRINOLESS_BB_DECAY",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Large Enriched Germanium Experiment for Neutrinoless BB Decay is in Wikipedia Category:physics",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "LOGIC",
+      "target": "CHEMISTRY",
+      "relation_type": "IS_A",
+      "confidence": 1.0,
+      "evidence": "CHEMISTRY is a branch under LOGIC",
+      "provenance": "Wikipedia category",
+      "bidirectional": false
+    },
+    {
+      "source": "CHEMISTRY",
+      "target": "PORTAL:CHEMISTRY",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Portal:Chemistry is in Wikipedia Category:chemistry",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "CHEMISTRY",
+      "target": "ACTINIDE_CHEMISTRY",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Actinide chemistry is in Wikipedia Category:chemistry",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "CHEMISTRY",
+      "target": "ALLOTROPY",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Allotropy is in Wikipedia Category:chemistry",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "CHEMISTRY",
+      "target": "ALLOY",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Alloy is in Wikipedia Category:chemistry",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "CHEMISTRY",
+      "target": "AMATEUR_CHEMISTRY",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Amateur chemistry is in Wikipedia Category:chemistry",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "CHEMISTRY",
+      "target": "ASTROCHEMISTRY",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Astrochemistry is in Wikipedia Category:chemistry",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "CHEMISTRY",
+      "target": "ATMOSPHERIC_CHEMISTRY",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Atmospheric chemistry is in Wikipedia Category:chemistry",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "CHEMISTRY",
+      "target": "ATOM",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Atom is in Wikipedia Category:chemistry",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "CHEMISTRY",
+      "target": "BENZIMIDAZOLONE_PIGMENTS",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Benzimidazolone pigments is in Wikipedia Category:chemistry",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "LOGIC",
+      "target": "BIOLOGY",
+      "relation_type": "IS_A",
+      "confidence": 1.0,
+      "evidence": "BIOLOGY is a branch under LOGIC",
+      "provenance": "Wikipedia category",
+      "bidirectional": false
+    },
+    {
+      "source": "BIOLOGY",
+      "target": "PORTAL:BIOLOGY",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Portal:Biology is in Wikipedia Category:biology",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "BIOLOGY",
+      "target": "BIOLOGIST",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Biologist is in Wikipedia Category:biology",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "BIOLOGY",
+      "target": "AVALON_EXPLOSION",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Avalon explosion is in Wikipedia Category:biology",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "BIOLOGY",
+      "target": "BIBLIOGRAPHY_OF_ENCYCLOPEDIAS:_BIOLOGY",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Bibliography of encyclopedias: biology is in Wikipedia Category:biology",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "BIOLOGY",
+      "target": "BIOACTIVE_TERRARIUM",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Bioactive terrarium is in Wikipedia Category:biology",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "BIOLOGY",
+      "target": "BIOLITERACY",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Bioliteracy is in Wikipedia Category:biology",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "BIOLOGY",
+      "target": "BIOLOGICAL_CONSTRAINTS",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Biological constraints is in Wikipedia Category:biology",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "BIOLOGY",
+      "target": "BIOLOGY_OF_ROMANTIC_LOVE",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Biology of romantic love is in Wikipedia Category:biology",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "BIOLOGY",
+      "target": "BIOSPELEOLOGY",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Biospeleology is in Wikipedia Category:biology",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "LOGIC",
+      "target": "COMPUTER_SCIENCE",
+      "relation_type": "IS_A",
+      "confidence": 1.0,
+      "evidence": "COMPUTER_SCIENCE is a branch under LOGIC",
+      "provenance": "Wikipedia category",
+      "bidirectional": false
+    },
+    {
+      "source": "COMPUTER_SCIENCE",
+      "target": "COMPUTER",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Computer is in Wikipedia Category:computer_science",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "COMPUTER_SCIENCE",
+      "target": "GLOSSARY_OF_COMPUTER_SCIENCE",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Glossary of computer science is in Wikipedia Category:computer_science",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "COMPUTER_SCIENCE",
+      "target": "OUTLINE_OF_COMPUTER_SCIENCE",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Outline of computer science is in Wikipedia Category:computer_science",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "COMPUTER_SCIENCE",
+      "target": "AGNOSTIC_(DATA)",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Agnostic (data) is in Wikipedia Category:computer_science",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "COMPUTER_SCIENCE",
+      "target": "BOOLEAN",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Boolean is in Wikipedia Category:computer_science",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "COMPUTER_SCIENCE",
+      "target": "CATALYTIC_COMPUTING",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Catalytic computing is in Wikipedia Category:computer_science",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "COMPUTER_SCIENCE",
+      "target": "COMPUTATIONAL_GASTRONOMY",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Computational gastronomy is in Wikipedia Category:computer_science",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "COMPUTER_SCIENCE",
+      "target": "COMPUTER_SCIENCE_AND_ENGINEERING_BUILDING_(UC_SAN_DIEGO)",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Computer Science and Engineering Building (UC San Diego) is in Wikipedia Category:computer_science",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    },
+    {
+      "source": "COMPUTER_SCIENCE",
+      "target": "COMPUTER_SCIENCE_IN_SPORT",
+      "relation_type": "RELATED_TO",
+      "confidence": 0.7,
+      "evidence": "Computer science in sport is in Wikipedia Category:computer_science",
+      "provenance": "Wikipedia categorymembers",
+      "bidirectional": false
+    }
+  ],
   "roots": [
     "LOGIC"
   ]
